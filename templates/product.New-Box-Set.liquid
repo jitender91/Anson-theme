@@ -1,0 +1,71 @@
+<div class="page-width">
+        <div class="belt-box">
+          <div class="announces">"Quality is top notch. Design is simple and sleek. Easy to adjust fit is amazing."<strong> - Sterling C.</strong></div>
+          <div class="belt-box-wrap">
+              <div id="stamped-reviews-widget" data-widget-type="site-badge" data-badge-type="minimal"></div>
+              <h2>Making The Belt Hole Obsolete®</h2>
+              <p>Enjoy the perfect fit every time, for life. Each belt is protected by our no-questions-asked Lifetime Guarantee, making Anson the last belt that you're ever going to need.</p>
+              <ul>
+                <li><strong>Mix & Buckles and Straps</strong> (giving you 6 unique belt combinations)</li>
+                <li><strong>Over A Dozen Materials To Choose From</strong> (a belt for each occasion)</li>
+                <li><strong>One Size Fits Most</strong> (trim to size up to 50" waist)</li>
+                <li><strong>Lifetime Guarantee</strong> (functionality convered for a Lifetime)</li>
+              </ul>
+              <a class="btn" href="#tittle-heading">Build Your Gift Box</a>
+          </div>
+        </div>
+</div>
+   
+   
+   {% section 'giftBoxV4' %}
+ 
+   {% render 'popup-box-set-Fb' %}
+<style>
+  .beltStrapButton.filter.vegan_leather {
+    display: none;
+}
+  @media screen and (max-width: 767px)
+{
+div#myModal4 .modal-content {
+    min-width: 96% !important;
+      margin: 5px !important;
+}
+}
+
+</style>
+{% assign current_variant = product.selected_or_first_available_variant %}
+<script type="application/ld+json">
+{
+       "@context": "http://schema.org/",
+       "@type": "Product",
+  	   "url": "{{shop.secure_url | escape}}{{ product.url | escape }}",
+  	   "name": "{{ product.title | escape }}",
+       "image": "https:{{ product.featured_image.src | img_url: 'master' }}",
+       "description": "{{ product.description | escape }}",
+       "brand": {
+           "name": "{{ product.vendor }}"
+       },           
+       "sku": "{{ product.variants.first.sku }}",
+       "mpn": "{{ product.variants.first.sku }}",
+       "offers": {
+           "@type": "Offer",
+           "priceCurrency": "{{ shop.currency }}",
+           "price": "{{ current_variant.price | money_without_currency }}",
+           "availability": "http://schema.org/{% if product.available %}InStock{% else %}OutOfStock{% endif %}",
+           "seller": {
+               "@type": "Organization",
+                "name": "{{ shop.name }}"
+           },
+           "url": "{{shop.secure_url | escape}}{{ product.url | escape }}"
+       }
+ {% if product.metafields.stamped.reviews_count and product.metafields.stamped.reviews_count != "0" %},"aggregateRating": {
+"@type": "AggregateRating",
+"ratingValue": {{ product.metafields.stamped.reviews_average | round:2 }},
+"reviewCount": {{ product.metafields.stamped.reviews_count }},
+"bestRating": 5,
+"worstRating": 1
+}
+{% endif %}
+
+}
+</script>

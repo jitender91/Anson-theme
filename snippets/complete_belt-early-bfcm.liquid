@@ -1,0 +1,88 @@
+<script src="{{ 'jquery.zoom.js' | asset_url }}" defer></script>
+
+{% assign current_variant = product.selected_or_first_available_variant %}
+{% assign box = all_products['complete-belts-early-bfcm'] %}
+<div id="finalBelt" class="grid grid--1-col grid--2-col-tablet final-product">
+    <div class="grid__item product__info-image">
+        <div class="combos">
+            <span class='zoom' id='ex3'>
+                <img class="zoom_img" alt='{{ box.title | escape }}'  src="https://cdn.shopify.com/s/files/1/0216/8904/files/blank.png ">
+            </span>
+        </div>
+    </div>
+    <script>
+      if ($(window).width() > 767)
+      {
+       $('#ex3').zoom();
+      }
+   </script>
+    <div class="grid__item product__info-content">
+        <h1 class="prod-title">Complete Belts</h1>
+        <h2 class="price"><span id="ProductPrice" class="price-item" itemprop="price" content="{{ current_variant.price | divided_by: 100.00 }}">{{ current_variant.price | money }}</span></h2>
+         {% render 'custom-klarna-placement-script' with box %}
+         <div class="cartWrapper">
+            <div class="buttonWrapper">
+                <div class="complete_belt_with_ajex">
+                     <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+            <div class="product-form__quantity"> 
+               <quantity-input class="quantity">
+                  <button class="quantity__button no-js-hidden" name="minus" type="button">
+                     <span class="visually-hidden">Decrease quantity for {{ product.title }}</span>
+                     <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" role="presentation" class="icon icon-minus" fill="none" viewBox="0 0 10 2">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M.5 1C.5.7.7.5 1 .5h8a.5.5 0 110 1H1A.5.5 0 01.5 1z" fill="currentColor"></path>
+                     </svg>
+                  </button>
+                  <input class="quantity__input" type="number" name="quantity" id="Quantity-{{ section.id }}" min="1" value="1" form="product-form-{{ section.id }}" aria-label="quantity" data-uw-rm-form="fx">
+                  <button class="quantity__button no-js-hidden" name="plus" type="button">
+                     <span class="visually-hidden">Increase quantity for {{ product.title }}</span>
+                     <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" role="presentation" class="icon icon-plus" fill="none" viewBox="0 0 10 10">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M1 4.51a.5.5 0 000 1h3.5l.01 3.5a.5.5 0 001-.01V5.5l3.5-.01a.5.5 0 00-.01-1H5.5L5.49.99a.5.5 0 00-1 .01v3.5l-3.5.01H1z" fill="currentColor"></path>
+                     </svg>
+                  </button>
+               </quantity-input>
+            </div>
+                    <product-form class="product-form">
+                      <form method="post" action="/cart/add" id="product-form-{{ section.id }}" accept-charset="UTF-8" class="form" enctype="multipart/form-data" novalidate="novalidate" data-type="add-to-cart-form">
+                        <div class="product-form__buttons">
+                           <button type="button" class="submit-fixed-cart90 AddToCart product-form__submit button button--full-width" onclick="myPopCheck();"><span>Add to cart
+                            </span></button>
+                           <button type="submit"  style="display:none !important;" name="add" class="submit-fixed-cart1 product-form__submit button button--full-width button--primary" aria-haspopup="dialog" data-uw-rm-form="submit">
+                            <span>Add to cart
+                            </span>
+                            <div class="loading-overlay__spinner hidden">
+                              <svg aria-hidden="true" focusable="false" role="presentation" class="spinner" viewBox="0 0 66 66" xmlns="http://www.w3.org/2000/svg">
+                                <circle class="path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle>
+                              </svg>
+                            </div>
+                          </button>
+                        </div>
+                        <input type="hidden" name="id" value="{{ box.variants[0].id | replace: "quot", "" }}">
+                         <input name="properties[Packaging]" class="picked-Packaging" type="hidden" value="">
+                        <input name="properties[Width]" class="picked-width" type="hidden" value="">
+                        <div class="attributes hidden"></div>
+                      </form>
+                    </product-form>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="myModal78" role="dialog">
+            <div class="modal-dialog">
+                <!-- Modal content-->
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" id="remove_ireme">X</button>
+                        <h4 class="modal__title" style="color:black">Anson Travel Bags</h4>
+                        <div class="modal__body rte">
+                            <div class="restbox_relative">
+                            </div>
+                            <p> For all international orders, by default, our Complete Belt Boxes ship in our Anson travel bags to reduce shipping cost. Our box packaging is available for free by checking the box above the add to cart button. Additional shipping charges may apply.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="product__description">
+            {% include 'completedescription-tab' %}
+        </div>
+    </div>
+</div>

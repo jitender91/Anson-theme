@@ -1,0 +1,176 @@
+<style>
+#MainContent > .shopify-section {
+    margin: 0;
+}
+div#yie-overlay-f0a6cc0d-b0f3-54bd-bd99-0c6e7dbd8263,
+.instagram{
+    display: none;
+}
+.instagram, #stamped-reviews-widget {
+    display: none !important;
+}
+div#shopify-section-header {
+    display: none !important;
+}
+.gift-banner-section {
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    display: inline-block;
+    width: 100%;
+    padding: 147px 0;
+}
+.gift-banner-section .container {
+    max-width: 1470px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+.gift-banner-section .section-content {
+    max-width: 680px;
+}
+.gift-banner-section .section-content > p {
+    font-size: 48px;
+    color: #FAF9F6;
+    line-height: 57.6px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0;
+    margin: 0 0 24px;
+}
+.gift-banner-section .section-content > p strong {
+    color: #936ACD;
+}
+.gift-banner-section .section-content .review {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 0 0 24px;
+}
+.gift-banner-section .section-content .review p {
+    font-size: 18px;
+    color: #fff;
+    line-height: 27px;
+}
+.gift-banner-section .section-content h3 {
+    margin: 0 0 40px;
+    font-size: 32px;
+    line-height: 48px;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: #fff;
+}
+.button {
+    background: transparent;
+    position: relative;
+    min-height: inherit;
+    min-width: inherit;
+    padding: 11.5px 0 11.5px 14.5px;
+    background-image: url(https://cdn.shopify.com/s/files/1/0216/8904/files/Subtract.svg?v=1716914203);
+    background-size: contain;
+    background-position: center left;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+.button:after,
+.button:before{
+    display: none;
+}
+.button a {
+    padding: 9px 32px;
+    background-color: #FFFFFF;
+    text-transform: uppercase;
+    font-size: 16px;
+    font-weight: 700;
+    color: #392C4A;
+    line-height: 24px;
+    letter-spacing: 2px;
+}
+@media screen and (max-width: 1024px){
+    .gift-banner-section{
+        padding: 100px 0;
+    }
+}
+@media screen and (max-width: 991px){
+    .gift-banner-section .section-content > p {
+        font-size: 40px;
+        line-height: 50px;
+    }
+}
+@media screen and (max-width: 767px){
+    .gift-banner-section .section-content > p {
+        font-size: 30px;
+        line-height: 40px;
+    }
+    .gift-banner-section .section-content h3 {
+        font-size: 20px;
+        line-height: 30px;
+    }
+}
+</style>
+
+<section class="gift-banner-section" style="background-image: url({{ section.settings.section_background_image | img_url: 'master' }});">
+    <div class="container">
+        <div class="section-content">
+            {{ section.settings.section_title }}
+            <div class="review">
+                <svg width="115" height="24" viewBox="0 0 115 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M10.7325 2.80456C10.9741 2.06105 12.0259 2.06105 12.2675 2.80456L13.9007 7.83105C14.0088 8.16356 14.3186 8.38869 14.6682 8.38869H19.9534C20.7352 8.38869 21.0602 9.38908 20.4278 9.8486L16.152 12.9551C15.8691 13.1606 15.7508 13.5249 15.8588 13.8574L17.492 18.8839C17.7336 19.6274 16.8826 20.2457 16.2501 19.7862L11.9744 16.6796C11.6915 16.4741 11.3085 16.4741 11.0256 16.6796L6.74986 19.7862C6.11739 20.2457 5.26641 19.6274 5.50799 18.8839L7.14119 13.8574C7.24923 13.5249 7.13088 13.1606 6.84803 12.9551L2.57224 9.8486C1.93977 9.38908 2.26482 8.38869 3.04659 8.38869H8.33176C8.68138 8.38869 8.99124 8.16356 9.09928 7.83105L10.7325 2.80456Z" fill="#EEDB31"/>
+                    <path d="M33.7325 2.80456C33.9741 2.06105 35.0259 2.06105 35.2675 2.80456L36.9007 7.83105C37.0088 8.16356 37.3186 8.38869 37.6682 8.38869H42.9534C43.7352 8.38869 44.0602 9.38908 43.4278 9.8486L39.152 12.9551C38.8691 13.1606 38.7508 13.5249 38.8588 13.8574L40.492 18.8839C40.7336 19.6274 39.8826 20.2457 39.2501 19.7862L34.9744 16.6796C34.6915 16.4741 34.3085 16.4741 34.0256 16.6796L29.7499 19.7862C29.1174 20.2457 28.2664 19.6274 28.508 18.8839L30.1412 13.8574C30.2492 13.5249 30.1309 13.1606 29.848 12.9551L25.5722 9.8486C24.9398 9.38908 25.2648 8.38869 26.0466 8.38869H31.3318C31.6814 8.38869 31.9912 8.16356 32.0993 7.83105L33.7325 2.80456Z" fill="#EEDB31"/>
+                    <path d="M56.7325 2.80456C56.9741 2.06105 58.0259 2.06105 58.2675 2.80456L59.9007 7.83105C60.0088 8.16356 60.3186 8.38869 60.6682 8.38869H65.9534C66.7352 8.38869 67.0602 9.38908 66.4278 9.8486L62.152 12.9551C61.8691 13.1606 61.7508 13.5249 61.8588 13.8574L63.492 18.8839C63.7336 19.6274 62.8826 20.2457 62.2501 19.7862L57.9744 16.6796C57.6915 16.4741 57.3085 16.4741 57.0256 16.6796L52.7499 19.7862C52.1174 20.2457 51.2664 19.6274 51.508 18.8839L53.1412 13.8574C53.2492 13.5249 53.1309 13.1606 52.848 12.9551L48.5722 9.8486C47.9398 9.38908 48.2648 8.38869 49.0466 8.38869H54.3318C54.6814 8.38869 54.9912 8.16356 55.0993 7.83105L56.7325 2.80456Z" fill="#EEDB31"/>
+                    <path d="M79.7325 2.80456C79.9741 2.06105 81.0259 2.06105 81.2675 2.80456L82.9007 7.83105C83.0088 8.16356 83.3186 8.38869 83.6682 8.38869H88.9534C89.7352 8.38869 90.0602 9.38908 89.4278 9.8486L85.152 12.9551C84.8691 13.1606 84.7508 13.5249 84.8588 13.8574L86.492 18.8839C86.7336 19.6274 85.8826 20.2457 85.2501 19.7862L80.9744 16.6796C80.6915 16.4741 80.3085 16.4741 80.0256 16.6796L75.7499 19.7862C75.1174 20.2457 74.2664 19.6274 74.508 18.8839L76.1412 13.8574C76.2492 13.5249 76.1309 13.1606 75.848 12.9551L71.5722 9.8486C70.9398 9.38908 71.2648 8.38869 72.0466 8.38869H77.3318C77.6814 8.38869 77.9912 8.16356 78.0993 7.83105L79.7325 2.80456Z" fill="#EEDB31"/>
+                    <path d="M102.732 2.80456C102.974 2.06105 104.026 2.06105 104.268 2.80456L105.901 7.83105C106.009 8.16356 106.319 8.38869 106.668 8.38869H111.953C112.735 8.38869 113.06 9.38908 112.428 9.8486L108.152 12.9551C107.869 13.1606 107.751 13.5249 107.859 13.8574L109.492 18.8839C109.734 19.6274 108.883 20.2457 108.25 19.7862L103.974 16.6796C103.692 16.4741 103.308 16.4741 103.026 16.6796L98.7499 19.7862C98.1174 20.2457 97.2664 19.6274 97.508 18.8839L99.1412 13.8574C99.2492 13.5249 99.1309 13.1606 98.848 12.9551L94.5722 9.8486C93.9398 9.38908 94.2648 8.38869 95.0466 8.38869H100.332C100.681 8.38869 100.991 8.16356 101.099 7.83105L102.732 2.80456Z" fill="#EEDB31"/>
+                </svg>
+                <p>{{ section.settings.review_details }}</p>
+            </div>
+            <h3>{{ section.settings.section_subtitle }}</h3>
+            <div class="button">
+                <a href="{{ section.settings.button_link }}">{{ section.settings.button_text }}</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% schema %}
+{
+    "name": "Gift Banner Section",
+    "settings": [
+        {
+            "id" : "section_background_image",
+            "type" : "image_picker",
+            "label" : "Section Background Image"
+        },
+        {
+            "id" : "section_title",
+            "type" : "richtext",
+            "label" : "Section Title"
+        },
+        {
+            "id" : "review_details",
+            "type" : "text",
+            "label" : "Review Details"
+        },
+        {
+            "id" : "section_subtitle",
+            "type" : "text",
+            "label" : "Section Subtitle"
+        },
+        {
+            "id" : "button_text",
+            "type" : "text",
+            "label" : "Button Text"
+        },
+        {
+            "id" : "button_link",
+            "type" : "url",
+            "label" : "Button Link"
+        }
+    ],
+    "presets": [
+        {
+            "name": "Gift Banner Section"
+        }
+    ]
+}
+{% endschema %}

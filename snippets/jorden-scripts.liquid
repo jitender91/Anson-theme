@@ -1,0 +1,758 @@
+<script type="lazyload2">
+  document.addEventListener("DOMContentLoaded", function() {
+  var hiddenDiv = document.querySelector(".dynamicPrice");
+  hiddenDiv.style.display = "flex"; // Change to "none" to hide the div initially
+    $(".dynamicPrice").html('<div class="subtotal">Subtotal</div><span class="dymoney">$99.99</span>');
+});
+  var limits = {
+      "straps": 3,
+      "buckles": 3,
+      "sizes": 1,
+      "combo": 6,
+      "minimum": 2
+  };
+  function DynamicPrice()
+  {
+var checkCountItems = $('button#atc_btn').attr('data-count');
+  var innerDivCountall=0;
+  var AddonCalculatePrice = 0;
+   var Comparetotal=0;
+    const parentDiv = document.getElementById("play_holder0");
+    const innerDivs = parentDiv.querySelectorAll(".item");
+    const innerDivCount = innerDivs.length;
+     const parentDiv1 = document.getElementById("play_holder1");
+     const innerDivs1 = parentDiv1.querySelectorAll(".item");
+     const innerDivCount2 = innerDivs1.length;
+     innerDivCountall=parseInt(innerDivCount2)+parseInt(innerDivCount);
+     var addonchck = false;
+     $('.finalSelection.straps .holder .item').each(function() {
+    var getBelt = $(this);
+    var addonPrice = getBelt.data('addonprice');
+    if (typeof addonPrice !== "undefined") {
+       $('span.dynamicPrice').show();
+       addonchck = true;
+      AddonCalculatePrice = AddonCalculatePrice + parseFloat(addonPrice); // Parse the addonPrice as a number
+    }
+  });
+    
+  if(checkCountItems>5)
+  {
+    if(innerDivCountall<1)
+    {
+      var actualFivePrice = parseFloat(114.98);
+      var compareAtprice = parseFloat(149.94);
+    }
+    else
+    {
+    var actualFivePrice = parseFloat(AddonCalculatePrice)+parseFloat(114.98);
+    var compareAtprice = parseFloat(AddonCalculatePrice)+parseFloat(149.94);
+    }
+  }
+  else
+  {
+    if(innerDivCountall<1)
+    {
+      var actualFivePrice = parseFloat(99.99);
+      var compareAtprice = parseFloat(124.95);
+    }
+    else
+    {
+       var actualFivePrice = parseFloat(AddonCalculatePrice)+parseFloat(99.99);
+       var compareAtprice = parseFloat(AddonCalculatePrice)+parseFloat(124.95);
+    }
+  }
+
+   $('span.dynamicPrice').html(`<div class='subtotal'>Subtotal</div><span class='dymoney'>$${actualFivePrice}</span>`);
+   $("span#ProductPrice").html(`$${actualFivePrice}`);
+   $('span#ComparePrice').html(`$${compareAtprice}`);
+  }
+  
+  var svg = '<span class="addplus"> (+$4<img src="https://cdn.shopify.com/s/files/1/0216/8904/files/question-icon_1.png?v=1695748114"/> )</span>';
+  $('#straps .add-item.enabled.ADDDON').html(`ADD<span class="addon">${svg}  <div class="addonTooltip" style="display: none;">PREMIUM STRAP +$4</div></span>`);
+ function calculatePrice() {
+  let AddonCalculatePrice = 0;
+  let productPrice = $("span#ProductPrice").html();
+   let compareAddonPrice = $("span#ComparePrice").html();
+  const productPriceWithoutSign = parseFloat(productPrice.replace(/\$/g, '')); // Parse the price as a number
+  let compareAddonPriceWithoutSign = parseFloat(compareAddonPrice.replace(/\$/g, ''));
+   
+  $('.finalSelection.straps .holder .item').each(function() {
+    var getBelt = $(this);
+    var addonPrice = getBelt.data('addonprice');
+    if (typeof addonPrice !== "undefined") {
+      AddonCalculatePrice = AddonCalculatePrice + parseFloat(addonPrice); // Parse the addonPrice as a number
+    }
+  });
+
+  var total = productPriceWithoutSign + AddonCalculatePrice;
+  var Comparetotal = compareAddonPriceWithoutSign + AddonCalculatePrice;
+   $('.product-form__quantity').hide();
+ // $("span#ProductPrice").html(`$${total.toFixed(2)}`); // Update the display of the product price with the new total (formatted with 2 decimal places)
+  //$("span#ComparePrice").html(`$${Comparetotal.toFixed(2)}`);
+ }
+  
+  var selectedsize = false;
+
+  function normalize() {
+      $('.add-item.enabled').html('ADD');
+  $('#straps .add-item.enabled.ADDDON').html(`ADD<span class="addon">${svg}  <div class="addonTooltip" style="display: none;">PREMIUM STRAP +$4</div></span>`);
+      $('.add-item').removeClass('highlight');
+  }
+  var page = '{{ product.handle }}';
+  var scrolled = 0;
+  var test = 0;
+  var num = 0;
+  function selectionCheck(remove) {
+      remove = remove || false;
+      var be = $('.finalSelection.straps .holder .item').length;
+      var bu = $('.finalSelection.buckles .holder .item').length;
+      var all = $('.finalSelection .holder .item').length;
+
+      var addCheck = '<img class="add-item enabled" style="background-color: transparent !important; padding: 0 !important; border: none !important;" src="{{ '
+      blackCheck.png ' | asset_url }}">';
+      if (be >= 2) {
+          $('#tab-three').attr('checked', true);
+      }
+
+      //alert(num);
+
+      if (test == 0) {
+          var all_val = 6;
+      } else {
+          var all_val = 5;
+      }
+
+      if (be >= limits['straps'] || all >= all_val) {
+          $('#straps .add-item').removeClass('enabled');
+          $('#straps .add-item').html('FULL');
+          $('#straps img.add-item').hide();
+          $('#straps .status').css('opacity', '1');
+           $('#buckles .status').css('opacity', '1');
+           $('section#buckles [data-type=straps]').show();
+          $('#tab-three').attr('checked', true);
+      } else {
+          $('#straps .add-item').addClass('enabled');
+
+          if (remove) {
+              $('#straps .add-item').html('ADD');
+  $('#straps .add-item.enabled.ADDDON').html(`ADD<span class="addon">${svg}  <div class="addonTooltip" style="display: none;">PREMIUM STRAP +$4</div></span>`);
+              $('#straps .status .add-item').show();
+              $('#straps .status').css('opacity', '1');
+             $('#buckles .status').css('opacity', '0');
+             $('section#buckles [data-type=straps]').hide();
+              $('#straps img.add-item').show();
+              // $('html,body').animate({scrollTop: $("#straps").offset().top -60 }, 1000);
+          }
+      }
+
+      if (test == 0) {
+          var all_val = 6;
+      } else {
+          var all_val = 5;
+      }
+
+      if (bu >= limits['buckles'] || all >= all_val) {
+          $('#buckles .add-item').removeClass('enabled');
+          $('#buckles img.add-item').hide();
+          $('#buckles .add-item').html('FULL');
+          $('#buckles .status').css('opacity', '1');
+         $('section#buckles [data-type=straps]').hide();
+      } else {
+          $('#buckles .add-item').addClass('enabled');
+
+          if (remove) {
+              $('#buckles .add-item').html('ADD');
+             $('#buckles img.add-item').show();
+              $('#buckles .status .add-item').remove();
+              $('#buckles .status').prepend(addCheck);
+              $('#buckles .status').css('opacity', '1');
+              $('#buckles').removeClass('test');
+             $('section#buckles [data-type=straps]').show();
+          }
+      }
+
+      if (test == 0) {
+          var all_val = 6;
+      } else {
+          var all_val = 5;
+      }
+
+      if (all >= all_val && selectedsize) {
+          $('#tab-four').attr('disabled', false);
+          $('#tab-four').attr('checked', true);
+          $('#tab-review').addClass('checked');
+        calculatePrice();
+          if (page != 'complete-belts' || scrolled == 1) {
+              if (scrolled == 1) {
+                  scrolled++;
+              }
+              console.log('Buckles: ' + scrolled);
+
+              $('html').animate({
+                  scrollTop: $("#review").offset().top - 60
+              }, 700);
+          }
+          var built = [];
+          //$('.addToCart').removeAttr('disabled');
+          $('.addToCart').removeClass('hidden');
+          $('.fixed').addClass('open closenew');
+
+          //$('.selections-animation').removeClass('text-animation1').addClass('text-animation');
+          //setTimeout(function(){$('.selections-animation').removeClass('text-animation');}, 6000);
+      
+
+          $('.finalSelection.straps .holder .item').each(function() {
+              var belt = $(this);
+              var belthandle = belt.data('handle');
+              var beltsize = selectedsize
+              $('.finalSelection.buckles .holder .item').each(function() {
+                  var bucklehandle = $(this).data('handle');
+                  console.log(bucklehandle)
+                  console.log(belthandle)
+                  var image = beltsize + '-' + belthandle + '-and-' + bucklehandle;
+                  console.log(image)
+                  if (built.indexOf(image) < 0) {
+                      built.push(image);
+                      $('.combos').append('<img src="//cdn.shopify.com/s/files/1/0216/8904/files/' + image + '.jpg' + '">');
+                        
+                      $('.combos').hide();
+                      setTimeout(function() {
+                          $('.combos').slideDown();
+                      }, 1500); 
+                  }
+              });
+          });
+
+      } else {
+
+          $('.fixed').removeClass('open');
+          $('.selections-animation').removeClass('text-animation');
+      }
+
+      if (remove) {
+          $('.addToCart').addClass('hidden');
+          // $('.addToCart').attr('disabled', true);
+          $('.combos').html('');
+          $('#tab-four').attr('disabled', true);
+          $('#tab-four').attr('checked', false);
+          $('#tab-review').removeClass('checked');
+      }
+
+      $('.overlay').removeClass('active');
+      var i = 1;
+      var prev = '';
+      $('.attributes').html('');
+      $('.finalSelection .holder .item').each(function() {
+          var handle = $(this).data('handle');
+          var name = $(this).data('name');
+          var type = $(this).data('type');
+          if (type == 'straps') {
+              type = 'Strap';
+          } else {
+              type = 'Buckle';
+          }
+          if (type != prev) {
+              prev = type;
+              i = 1;
+          }
+          var sku = $(this).data('sku');
+          $('.' + handle + ' .overlay').addClass('active');
+          $('.attributes').append('<input name="properties[' + type + ' ' + i + ': ' + name + ']" class="picked-' + handle + '" type="hidden" value="SKU: ' + sku + '">');
+          i++;
+      });
+
+      if (be < 3) {
+          $("#item").text("strap");
+      } else {
+          $("#item").text("buckle");
+      }
+
+      if (all == 5 && test == 0 && num == 0) {
+          $("body").addClass("js-popup-open");
+
+      }
+
+      $("#false").click(function() {
+          test++;
+          // alert(test);
+          $("body").removeClass("js-popup-open");
+          if (all == 5 && selectedsize) {
+              $('#tab-four').attr('disabled', false);
+              $('#tab-four').attr('checked', true);
+              $('#tab-review').addClass('checked');
+              $('#buckles .add-item').removeClass('enabled');
+              $('#buckles .add-item').html('FULL');
+              $('#buckles .status').css('opacity', '1');
+             $('section#buckles [data-type=straps]').hide();
+              $('#straps .add-item').removeClass('enabled');
+              $('#straps .add-item').html('FULL');
+              $('#straps .status').css('opacity', '1');
+               calculatePrice();
+              if (page != 'complete-belts' || scrolled == 1) {
+                  if (scrolled == 1) {
+                      scrolled++;
+                  }
+                  console.log('Buckles: ' + scrolled);
+                  $('html,body').animate({
+                      scrollTop: $("#review").offset().top - 60
+                  }, 700);
+              }
+              var built = [];
+              // $('.addToCart').removeAttr('disabled');
+              $('.addToCart').removeClass('hidden');
+              $('.fixed').addClass('open closenew');
+              $('.selections-animation').removeClass('text-animation1').addClass('text-animation');
+            //  setTimeout(function() {
+            //      $('.selections-animation').removeClass('text-animation');
+            //  }, 6000);
+              $('.finalSelection.straps .holder .item').each(function() {
+                  var belt = $(this);
+                  var belthandle = belt.data('handle');
+                  var beltsize = selectedsize
+                  $('.finalSelection.buckles .holder .item').each(function() {
+                      var bucklehandle = $(this).data('handle');
+                      console.log(bucklehandle)
+                      console.log(belthandle)
+                      var image = beltsize + '-' + belthandle + '-and-' + bucklehandle;
+                      console.log(image);
+
+                      if (built.indexOf(image) < 0) {
+                          built.push(image);
+                          var $page = $('.combos');
+                          if ($page.children().length < 12) {
+                              $('.combos').append('<img src="//cdn.shopify.com/s/files/1/0216/8904/files/' + image + '.jpg' + '">');
+                          }
+                      }
+                  });
+              });
+              $("#productSelect-option-0").val("5 Items").change();
+          } else {
+             $('#buckles .status').css('opacity', '1');
+             $('section#buckles [data-type=straps]').show();
+              $('.fixed').removeClass('open');
+              $('.selections-text').removeClass('text-animation');
+              $("#productSelect-option-0").val("6 Items").change();
+          }
+      });
+
+
+      if (all == 6) {
+
+
+          $("#productSelect-option-0").val("6 Items").change();
+      }
+
+      return false;
+
+  }
+/*==================Changing Sizes DOM Effects=======================*/
+  $('.beltSizeButton').on('click', function() {
+
+      selectedsize = $(this).data('filter');
+
+      $('.beltSizeButton').removeClass('size-highlight');
+      $(this).addClass('size-highlight');
+      $(this).addClass('selectedSize');
+
+      $('.beltWidthCallout').html($(this).data('value') + " in");
+      $('.beltWidthCallout').removeClass('hidden');
+
+      $('#tab-straps input').attr('checked', 'true');
+      $('.tabInput').attr('disabled', false);
+
+      $('html,body').animate({
+          scrollTop: $("#straps").offset().top - 60
+      }, 700);
+
+      $('.holder').html('');
+      $('.combos').html('');
+      $(".purpleCheck").remove();
+
+      $('#straps .add-item').addClass('enabled');
+      $('#straps .add-item').html('ADD');
+  $('#straps .add-item.enabled.ADDDON').html(`ADD<span class="addon">${svg}  <div class="addonTooltip" style="display: none;">PREMIUM STRAP +$4</div></span>`);
+      $('.addToCart').addClass('hidden');
+
+      $('.item.callout').removeClass('callout');
+
+      $('.picked-width').val(selectedsize);
+      $('#buckles .item').addClass('hidden');
+      $('#straps .item').addClass('hidden');
+      var bfilter = '';
+      var sfilter = '';
+      if ($('#buckles .filter.active').data('type') != 'all') {
+          bfilter = '.' + $('#buckles .filter.active').data('type')
+      }
+
+      if ($('#straps .filter.active').data('type') != 'all') {
+          sfilter = '.' + $('#straps .filter.active').data('type')
+      }
+
+      $('#buckles .item.' + selectedsize + bfilter).removeClass('hidden');
+      $('#straps .item.' + selectedsize + sfilter).removeClass('hidden');
+  });
+$(document).on('click', '#true', function() {
+  console.log("sdsdssdsdsds");
+  
+    $('#productSelect').val('40782925299797');
+    $('span.ProductPrice').text('$114.98');
+    $('span.ComparePrice').text('$149.94');
+    $('.finalSelection.buckles .holder').addClass('six_option_selected');
+      $("#atc_btn").attr('data-count', 6);
+      $("#atc_btn1").attr('data-count', 6);
+      $("body").removeClass("js-popup-open");
+      var be = $('.finalSelection.straps .holder .item').length;
+      var bu = $('.finalSelection.buckles .holder .item').length;
+      var all = $('.finalSelection .holder .item').length;
+      if (all == 5) {
+        console.log("sdsdsd");
+          $("#productSelect-option-0").val("5 Items").change();
+      } else {
+          $("#productSelect-option-0").val("6 Items").change();
+      }
+
+
+      if (be < 3) {
+
+          $('html,body').animate({
+              scrollTop: $("#straps").offset().top - 60
+          }, 700);
+          // alert("scroll to starp");
+          // $("#item").text("strap");
+      } else {
+
+          $('html,body').animate({
+              scrollTop: $("#buckles").offset().top - 60
+          }, 1000);
+          //alert("scroll to Buckle");
+          // $("#item").text("buckle");
+      }
+      num = 1;
+  });
+
+
+/*================Border To Item Box=========================*/
+
+var scroll = 0;
+  $('.strap .add-item.enabled').on('click', function() {
+      var be = $('.finalSelection.straps .holder .item').length;
+      var b = $('.finalSelection.buckles .holder .item').length;
+      var all = $('.finalSelection .holder .item').length;
+      var section = $(this).closest('section');
+      var next = section.data('next');
+
+      console.log(be, b, scroll, next);
+
+      if (be >= 2 && scroll > 0) {
+          if (b >= 2) {
+              $('html').animate({
+                  scrollTop: $('#review').offset().top - 60
+              }, 700);
+          } else {
+              $('html').animate({
+                  scrollTop: $('#' + next).offset().top - 60
+              }, 700);
+          }
+      } else if (be >= 2 && b<2  && scroll == 0) {
+          $('html').animate({
+              scrollTop: $('#' + next).offset().top - 60
+          }, 700);
+
+      }
+      if ($(window).width() < 767) {
+
+          $('.selections-animation').addClass('text-animation1');
+          setTimeout(function() {
+              $('.selections-animation').removeClass('text-animation1');
+          }, 1500);
+      }
+
+
+  });
+
+  $('.buckle .add-item.enabled').on('click', function() {
+      if ($(window).width() < 767) {
+          $('.selections-animation').addClass('text-animation1');
+          setTimeout(function() {
+              $('.selections-animation').removeClass('text-animation1');
+          }, 1500);
+      }
+  });
+
+  $('.finalSelection.buckles .holder').on('click', '.remove', function() {
+      $('.addToCart').addClass('hidden');
+      // $('.addToCart').attr('disabled', true);
+      $('.combos').empty();
+      $('#tab-four').attr('disabled', true);
+      $('#tab-four').attr('checked', false);
+      $('#tab-review').removeClass('checked');
+      $('html,body').animate({
+          scrollTop: $("#buckles").offset().top - 60
+      }, 700);
+
+ if ($(window).width() < 1024) {
+  $('div#onesx').removeClass('open'); 
+    $('div#onesx').removeClass('closenew');
+  }
+   
+  });
+
+  $('.finalSelection.straps .holder').on('click', '.remove', function() {
+   
+       $('.addToCart').addClass('hidden');
+      // $('.addToCart').attr('disabled', true);
+      $('.combos').empty();
+      $('#tab-four').attr('disabled', true);
+      $('#tab-four').attr('checked', false);
+      $('#tab-review').removeClass('checked');
+      $('html,body').animate({
+          scrollTop: $("#straps").offset().top - 60
+      }, 700);
+ if ($(window).width() < 1024) {
+  $('div#onesx').removeClass('open'); 
+    $('div#onesx').removeClass('closenew');
+  }
+DynamicPrice();
+  });
+
+  $(document).ready(function() {
+
+
+      $("#withoutajax_play_holder0").removeClass('holder');
+      $("#withoutajax_play_holder1").removeClass('holder');
+
+      $('.submit-fixed-cart').on('click', function() {
+         // $('.submit-fixed-cart1').trigger("click");
+      });
+      if ($(window).width() < 769) {
+          $(".desktop-only").empty();
+          $("#atc_btn").remove();
+      } else {
+          $(".mobile-only").empty();
+          $("#atc_btn1").remove();
+      }
+  });
+/*================Append Image to Straps Final Selection=========================*/
+  var value = 0;
+
+  $('.item').on('click', ' .add-item.enabled', function(event) {
+
+      var addButton = $(this).closest('.item').find('.selector .add-item.enabled');
+      console.log(addButton)
+      addButton.html('ADDED');
+      setTimeout(normalize, 1000);
+      addButton.addClass('highlight');
+
+      var section = $(this).closest('section');
+      var item = $(this).closest('.item');
+      var next = section.data('next');
+
+      $(this).closest('.item').addClass('callout');
+      $(this).parents('.tab-content').addClass('test');
+      item.find('.status').append('<img src="{{ '
+          purpleCheck.png ' | asset_url }}" class="purpleCheck"/>');
+      var type = addButton.data('type');
+      var name = addButton.data('name');
+      var sku = addButton.data('sku');
+      var addon = addButton.data('addon');
+    var addonPrice = addButton.data('addonprice');
+    var addonData = "";
+     var addonPriceData = "";
+    //alert(addon);
+  if(typeof addon !== "undefined")
+{
+ addonData = 'data-addon='+addon;
+}
+ if(typeof addonPrice !== "undefined")
+{
+ addonPriceData = 'data-addonprice='+addonPrice;
+}
+      var thumb = '<div class="item ' + addButton.data('handle') + '" data-name="' + name + '" data-type="' + type + '" data-sku="' + sku + '" data-handle="' + addButton.data('handle') + '"'+addonData+" "+addonPriceData+'><div class="remove" onclick="tooltip();"></div><img src="' + addButton.data('thumbnail') + '"></div>';
+      $('.finalSelection.' + type + ' .holder').append(thumb);
+      selectionCheck();
+    DynamicPrice();
+  });
+
+  $('.yourSelections').on('click', function() {
+      $('.fixed').toggleClass('open closenew');
+  });
+
+  $('.item').on('click', ' .status img', function() {
+      if (!$(this).hasClass('add-item')) {
+          // alert("test");
+          var handle = $(this).closest('.item').find('.selector .add-item').data('handle');
+          $(this).remove();
+          $('.finalSelection .item').each(function() {
+              if ($(this).data('handle') == handle) {
+                  $(this).remove();
+                  if ($('.finalSelection .item.' + handle).length == 0) {
+                      $('.item.' + handle).removeClass('callout');
+                  }
+                  return false;
+              }
+          });
+
+          $(this).closest('.item').removeClass('callout');
+
+          selectionCheck(true);
+      }
+
+  });
+
+  $('.finalSelection .holder').on('click', '.remove', function() {
+      var handle = $(this).parent().data('handle');
+      if ($('.item.' + handle + ' .status img.add-item').length == 0) {
+          var addCheck = '<img class="add-item enabled" style="background-color: transparent !important; padding: 0 !important; border: none !important;" src="{{ '
+          blackCheck.png ' | asset_url }}">';
+          $('.item.' + handle + ' .status').prepend(addCheck);
+      }
+      $('.item.' + handle + ' .status img:last-child').remove();
+      $(this).parent().remove();
+      if ($('.finalSelection .item.' + handle).length == 0) {
+          $('.item.' + handle).removeClass('callout');
+      }
+      selectionCheck(true);
+      // num++;
+     if ($(window).width() < 1024) {
+     $('div#onesx').removeClass('open'); 
+    $('div#onesx').removeClass('closenew');
+  }
+   setTimeout(DynamicPrice(), 1000);
+  });
+
+
+/*==================Click of Next Button - Progress==========================*/
+
+
+
+  $('.next').on('click', function() {
+      optionSelect(this, "progress");
+  });
+
+  function optionSelect(clicked, action) {
+      action = action || "default";
+      console.log("scrolled");
+      var next = $(clicked).data('next');
+      if (action == "progress") {
+          $('input').removeAttr('checked');
+          $('#tab-' + next + ' input').prop("checked", true).change();
+      };
+
+      $('html, body').animate({
+          scrollTop: $("#tab-" + next).offset().top
+      }, 700);
+
+  };
+
+
+/*==================Filters==========================*/
+
+  $('.filter').on('click', function() {
+      var filtersize = '';
+      if (selectedsize) {
+          var filtersize = '.' + selectedsize;
+      }
+      var section = $(this).parent().data("section");
+      var filter = $(this).data("type");
+      $('#' + section + ' .filter').removeClass('active');
+      $(this).addClass('active');
+      if (filter == "all") {
+          $('#' + section + ' .item' + filtersize).removeClass('hidden')
+      } else {
+          $('#' + section + ' .item').addClass('hidden');
+          $('#' + section + ' .item.' + filter + filtersize).removeClass('hidden');
+      }
+  });
+
+
+/*==========Removing Specific Type Filters==========*/
+
+  $('.beltSizeButton.1-5').on('click', function() {
+    
+      $('.beltStrapButton.concealed_carry').removeClass('hidden');
+      $('.beltStrapButton.xl').removeClass('hidden');
+  });
+
+  $('.beltSizeButton.1-25').on('click', function() {
+
+      $('.beltStrapButton.concealed_carry').addClass('hidden');
+      $('.beltStrapButton.xl').addClass('hidden');
+  });
+
+  $('.item.strap.concealed_carry').on('click', function() {
+      $('.anson-golf-buckle-in-black').removeClass('cloak');
+  });
+
+  $(".complete-belt-btn-mobile").click(function() {
+      $(".complete-belt-btn").trigger("click");
+  });
+
+  $("#atc_btn").click(function(e) {
+      e.preventDefault();
+      var item1 = $("#play_holder0").children().length;
+      var item2 = $("#play_holder1").children().length;
+      var total = item1 + item2;
+      var check_class = $(this).hasClass('hidden');
+      var checkproduct = $(this).attr('data-count');
+
+      var checkproduct = parseInt(checkproduct);
+
+      if (total >= checkproduct && !check_class) {
+
+        //$(".submit-fixed-cart1").trigger("click");
+      }
+
+
+  });
+
+  $("#atc_btn1").click(function(e) {
+      e.preventDefault();
+      var item1 = $("#play_holder0").children().length;
+      var item2 = $("#play_holder1").children().length;
+      var total = item1 + item2;
+      var check_class = $(this).hasClass('hidden');
+      var checkproduct = $(this).attr('data-count');
+
+      var checkproduct = parseInt(checkproduct);
+
+      if (total >= checkproduct && !check_class) {
+
+          //$(".submit-fixed-cart1").trigger("click");
+      }
+
+
+  });
+
+
+$('.option.addButton.beltSizeButton').click(function(){
+if($('div#onesx').hasClass('open'))
+{
+    if ($(window).width() < 1024) {
+  $('div#onesx').removeClass('open'); 
+    $('div#onesx').removeClass('closenew'); 
+  }
+  else
+    {
+       $('div#onesx').addClass('closenew');
+       $('div#onesx').removeClass('open');
+      }
+}
+  else
+  {
+     if ($(window).width() < 1024) {
+  $('div#onesx').removeClass('open'); 
+    $('div#onesx').removeClass('closenew');
+  }
+  else
+    {
+      $('div#onesx').addClass('closenew');
+    }
+  }
+});
+  
+  if ($(window).width() < 1024) {
+  $('div#onesx').removeClass('open'); 
+    $('div#onesx').removeClass('closenew');
+  }
+   
+</script>

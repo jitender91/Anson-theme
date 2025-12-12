@@ -1,0 +1,192 @@
+<script type="lazyload2">
+  async function add_travel_product() {
+    $('.picked-Packaging').val("Anson Travel Bags");
+    const addonAllValue = [];
+    $('.finalSelection.straps .holder .item').each(function() {
+      var getBelt = $(this);
+      var addonValue = getBelt.data('addon');
+      if (typeof addonValue !== "undefined") {
+        addonAllValue.push(addonValue);
+      }
+    });
+  if(addonAllValue.length == 0)
+  {
+    const elementToRemove = document.querySelector('input[name="properties[randomString]"]');
+      if (elementToRemove) {
+        elementToRemove.remove();
+      }
+    closeModal();
+    setTimeout(add(), 1000);
+  }
+  else
+  {
+  await getAddon();
+  }
+}
+async function add_cloth_productAsync() {
+  $('.picked-Packaging').val("Box Set Packaging");
+    const addonAllValue = [];
+    $('.finalSelection.straps .holder .item').each(function() {
+      var getBelt = $(this);
+      var addonValue = getBelt.data('addon');
+      if (typeof addonValue !== "undefined") {
+        addonAllValue.push(addonValue);
+      }
+    });
+  if(addonAllValue.length == 0)
+  {
+    const elementToRemove = document.querySelector('input[name="properties[randomString]"]');
+      if (elementToRemove) {
+        elementToRemove.remove();
+      }
+    closeModal();
+    setTimeout(add(), 1000);
+  }
+  else
+  {
+  await getAddon();
+  }
+}
+function add()
+  {
+     var button = $('.submit-fixed-cart1');
+    button.removeAttr('disabled');  // Remove the 'disabled' attribute
+    button.trigger('click');   
+  }
+function getAddon() {
+  return new Promise((resolve, reject) => {
+    const randomString = generateRandomString();
+    const addonAllValue = [];
+    $('.finalSelection.straps .holder .item').each(function() {
+      var getBelt = $(this);
+      var addonValue = getBelt.data('addon');
+      if (typeof addonValue !== "undefined") {
+        addonAllValue.push(addonValue);
+      }
+    });
+    let addonHtml = '<input name="properties[randomString]" class="addon" type="hidden" value=' + randomString + '>';
+    const fetchPromises = [];
+    for (let i = 0; i < addonAllValue.length; i++) {
+      const delayTime = i * 1000; // Delay increases with each iteration (1 seconds delay for the first iteration, 2 seconds for the second, and so on)
+      setTimeout(() => {
+         const ItemsCount = addonAllValue.length;
+          var formData = {
+            'items': [{
+              'id': addonAllValue[i],
+              'quantity': 1,
+              properties: {
+                'randomString': randomString
+              }
+            }]
+          };
+        const fetchPromise = fetch(window.Shopify.routes.root + 'cart/add.js', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(formData)
+          })
+          .then(response => {
+            return response.json();
+          })
+          .catch(error => {
+            console.error('Error:', error);
+          });
+
+         $(".AddToCart").prop("disabled", true);
+        $(".addToCart").prop("disabled", true);
+         $(".addToCart").text('Adding......');
+        $(".AddToCart").text('Adding......');
+        fetchPromises.push(fetchPromise);
+        if (i === addonAllValue.length - 1) {
+          Promise.all(fetchPromises)
+            .then(() => {
+              $('form#product-form-giftBoxV-travis').append(addonHtml);
+              closeModal();
+              add();
+              resolve();
+                  $(".addToCart").text('Add To Cart');
+                  $(".AddToCart").text('Add To Cart');
+                  $(".addToCart").prop("disabled", false);
+                 $(".AddToCart").prop("disabled", false);
+               const elementToRemove = document.querySelector('input[name="properties[randomString]"]');
+              if (elementToRemove) {
+                elementToRemove.remove();
+              }
+            })
+            .catch(error => {
+              reject(error);
+            });
+        }
+    
+      }, delayTime);
+     
+    }
+  });
+}
+
+function closeModal() {
+    $.modal.close();
+}
+function generateRandomString() {
+  const timestamp = Date.now().toString();
+  const randomString = Math.random().toString(36).substring(2);
+  return randomString + timestamp;
+}
+
+function myPopCheck() {
+  var atc_btn = $('button#atc_btn').attr('class');
+  var atc_btn1 = $('button#atc_btn1').attr('class');
+  var atc_btnstr = atc_btn;
+  var atc_btnstr1 = atc_btn1;
+  var atc_btnstrstr2 = "hidden";
+
+  if (typeof atc_btnstr !== 'undefined') {
+    if (atc_btnstr.indexOf(atc_btnstrstr2) == -1) {
+      $("#messagess").modal({
+        escapeClose: false,
+        clickClose: false,
+        showClose: false
+      });
+      $('#onesx').removeClass('closenew');
+      return false;
+    }
+  }
+  if (typeof atc_btnstr1 !== 'undefined') {
+    if (atc_btnstr1.indexOf(atc_btnstrstr2) == -1) {
+      $("#messagess").modal({
+        escapeClose: false,
+        clickClose: false,
+        showClose: false
+      });
+      $('#onesx').removeClass('open');
+      return false;
+    }
+  }
+}
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-modal/0.9.1/jquery.modal.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-modal/0.9.1/jquery.modal.min.css" />
+
+<div id="messagess" class="modal">
+  <h1 class="heading">Choose Packaging</h1>
+  <p style="font-size: 1.3em; font-weight: 600;">
+    We are currently offering the option of choosing between our "Box Set" packaging, which makes great for gifting, or,
+    our "Anson Travel Bags", which are ideal for traveling and storage. Please select your choice below.
+  </p>
+  <img src="https://cdn.shopify.com/s/files/1/0216/8904/files/mobile-combo-banner.png?v=1685466510" class="mobile-only" style="display:none">
+  <img src="https://cdn.shopify.com/s/files/1/0216/8904/files/combo-banner.png?v=1685466510" class="desktop-only">
+  <span class="update_bags" onclick="add_cloth_productAsync();"><a href="javascript:void(0)" rel="modal:close" style="color: white;">I prefer "Box Set" packaging</a></span>
+  <span class="update_bags" onclick="add_travel_product();"><a href="javascript:void(0)" rel="modal:close" style="color: white;">I prefer "Anson Travel Bags"</a></span>
+</div>
+
+            <style>
+div#messages,div#messagess {
+  width: 800px;
+  max-width: 100%;
+  overflow: visible;
+}
+  
+</style>

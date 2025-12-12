@@ -1,0 +1,73 @@
+<div class="missing-image-list"></div>
+<div class="big-test-container">
+<h2>1.25" Complete Images</h2>
+  
+{% paginate collections['women-straps'].products by 500 %}
+{% for strap in collections['women-straps'].products %}
+ {% unless strap.title contains 'Crocodile' 
+    or strap.title contains 'Italian' 
+    or strap.title contains 'Dark Brown Calfskin' 
+    or strap.handle == 'limited-edition-drop-1-1-5-blazin-saddle-tan-vegetable-tanned-buffalo-leather-strap' 
+    or strap.handle == 'brown-buffalo-vegetable-tanned-leather-with-a-traditional-in-gunmetal-buckle-1-2-5' 
+    or strap.handle == 'brown-buffalo-vegetable-tanned-leather-with-a-traditional-in-gunmetal-buckle-1-2-5-6' 
+    or strap.handle == 'top-10-1-5-buckle-pairings' 
+    or strap.handle == 'limited-edition-basil-buffalo-vegetable-tanned-leather-strap' 
+    or strap.handle == 'macchiato-mico-suede-strap' 
+%}
+   <div class="test-container-straps" id="strap-{{ forloop.index }}">
+    {% for buckle in collections['women-buckles'].products %}
+{% unless buckle.handle == 'top-10-1-5-buckle-pairings' or buckle.handle == 'brown-buffalo-vegetable-tanned-leather-with-a-traditional-in-gunmetal-buckle-1-2-5-6' or buckle.handle == 'brown-buffalo-vegetable-tanned-leather-with-a-traditional-in-gunmetal-buckle-1-2-5' %}
+
+        {% assign completeBeltHandle =  '1-25-' | append: strap.title | append: '-and-'| append: buckle.title | replace: '1.25"','' | replace: '1.5"','' | handleize %}
+        <div class="test-container">
+            <p>{{ buckle.title }}</p>
+            <p>{{ strap.title }}</p>
+            <span>{{ completeBeltHandle }}</span>
+            <img class="complete-image" src="//cdn.shopify.com/s/files/1/0216/8904/files/{{ completeBeltHandle }}_400x.jpg" onError="this.className='missing-image'">
+        </div>
+   {% endunless %}
+    {% endfor %}
+   </div>
+   {% endunless %}
+{% endfor %}
+{% endpaginate %}
+
+  <div class="clearfix"></div>
+</div>
+
+<style>
+  .big-test-container{
+   margin: 300px 0; 
+    display: block;
+  }
+  .test-container{
+   width: 20%; display: inline-block; float: left; border: 2px solid black; padding: 5px; height: 300px; position: relative;
+  }
+  span{
+   display: none; 
+  }
+  img{
+    vertical-align: bottom;
+  }
+  .test-container:has(> .missing-image){
+    border-color: red;
+  }
+</style>
+<script>
+$(document).ready(function () {
+  function doSomething(){
+    console.log('BEGIN')
+    var i = 0;
+  $('.missing-image').each(function(){
+    i = i + 1;
+    $(this).parent().css('background-color','rgba(255,0,0,.7)');
+    console.log($(this).siblings('span').text());
+    $('.missing-image-list').append('<p><span style="display: initial !important;">'+i+': </span>'+$(this).siblings('span').text()+'</p>');
+  });
+  }
+  setTimeout(doSomething, 8000);
+});
+
+
+  
+</script>

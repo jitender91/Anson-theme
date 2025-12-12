@@ -1,0 +1,50 @@
+.totals {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.totals > * {
+  font-size: 1.6rem;
+  margin: 0;
+}
+
+.totals > h2 {
+  font-size: calc(var(--font-heading-scale) * 1.6rem);
+}
+
+.totals * {
+  line-height: 1;
+}
+
+.totals > * + * {
+  margin-left: 2rem;
+}
+del.h3.cart__subtotal.compare_price{
+  margin-bottom: 0;
+}
+.total_right{
+  display: flex;
+  font-size: 14px;
+  align-items: center;
+}
+.totals .cart__subtotal{
+  right: 0 !important;
+}
+.totals .totals__subtotal-value {
+    margin-left: 5px;
+}
+
+.totals__subtotal-value {
+  font-size: 1.8rem;
+}
+
+.cart__ctas + .totals {
+  margin-top: 2rem;
+}
+
+@media all and (min-width: 750px) {
+  .totals {
+    justify-content: space-between;
+  }
+}

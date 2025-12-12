@@ -1,0 +1,157 @@
+<style>
+.faq-section {
+    padding: 80px 0;
+}
+.faq-section .container {
+    max-width: 1470px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+.faq-section .section-content {
+    display: grid;
+    grid-template-columns: auto 860px;
+}
+.faq-section .section-content .left-content h2 {
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 57.6px;
+    color: #5F497B;
+    margin: 0;
+}
+.right-content .Accordions .Accordion_item {
+    padding: 22.5px 0;
+    border-bottom: 1px solid #5F497B;
+}
+.right-content .Accordions .Accordion_item .title_tab h3 {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 27px;
+    color: #5F497B;
+    justify-content: space-between;
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding-right: 7px;
+    cursor: pointer;
+}
+.right-content .Accordions .Accordion_item:first-child {
+    border-top: 1px solid #5F497B;
+}
+.right-content .Accordions .Accordion_item .inner_content {
+    display: none;
+}
+.right-content .Accordions .Accordion_item .inner_content p,
+.right-content .Accordions .Accordion_item .inner_content{
+    margin: 10px 0 0;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 24px;
+    color: #392C4A;
+}
+.right-content .Accordions .Accordion_item .title_tab.active h3 svg {
+    transform: rotate(180deg);
+}
+.right-content .Accordions .Accordion_item .title_tab h3 svg {
+    transition: 0.5s all;
+}
+@media screen and (max-width: 991px){
+    .faq-section .section-content {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+@media screen and (max-width: 767px){
+    .faq-section{
+        padding: 50px 0;
+    }
+    .faq-section .section-content {
+        grid-template-columns: repeat(1, 1fr);
+        gap: 30px;
+    }
+}
+</style>
+
+<section class="faq-section">
+    <div class="container">
+        <div class="section-content">
+            <div class="left-content">
+                <h2>{{ section.settings.section_title }}</h2>
+            </div>
+            <div class="right-content">
+                <div class="Accordions">
+                    {% for block in section.blocks %}
+                    <div class="Accordion_item">
+                        <div class="title_tab">
+                            <h3 class="title">
+                                {{ block.settings.question }}
+                                <svg width="18" height="11" viewBox="0 0 18 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M1.17674 1.86139L1.17676 1.86138L1.5303 1.50779C1.53031 1.50779 1.53031 1.50778 1.53032 1.50778C1.62794 1.41017 1.78621 1.41016 1.88385 1.5078C1.88385 1.5078 1.88385 1.5078 1.88385 1.5078L8.64641 8.2704L8.99996 8.62395L9.35352 8.2704L16.1161 1.5078C16.2138 1.41016 16.372 1.41016 16.4696 1.5078L16.8232 1.8614C16.9208 1.95904 16.9208 2.11725 16.8232 2.21489L9.17671 9.86139C9.07907 9.95903 8.92085 9.95903 8.82322 9.86139L1.17674 2.2149C1.17674 2.2149 1.17674 2.21489 1.17674 2.21489C1.07911 2.11725 1.07911 1.95903 1.17674 1.86139Z" fill="#5F497B" stroke="#5F497B"/>
+                                </svg>
+                            </h3>
+                        </div>
+                        <div class="inner_content">
+                            {{ block.settings.answer }}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    var $titleTab = $('.title_tab');
+    // $('.Accordion_item:eq(0)').find('.title_tab').addClass('active').next().stop().slideDown(300);
+    // $('.Accordion_item:eq(0)').find('.inner_content').find('p').addClass('show');
+    $titleTab.on('click', function(e) {
+    e.preventDefault();
+        if ( $(this).hasClass('active') ) {
+            $(this).removeClass('active');
+            $(this).next().stop().slideUp(500);
+            $(this).next().find('p').removeClass('show');
+        } else {
+            $(this).addClass('active');
+            $(this).next().stop().slideDown(500);
+            $(this).parent().siblings().children('.title_tab').removeClass('active');
+            $(this).parent().siblings().children('.inner_content').slideUp(500);
+            $(this).parent().siblings().children('.inner_content').find('p').removeClass('show');
+            $(this).next().find('p').addClass('show');
+        }
+    });
+</script>
+
+{% schema %}
+{
+    "name": "Faq Section",
+    "settings": [
+        {
+            "id" : "section_title",
+            "type" : "text",
+            "label" : "Section Title"
+        }
+    ],
+    "blocks" : [
+        {
+            "type" : "faq",
+            "name" : "Faq",
+            "settings" : [
+                {
+                    "id" : "question",
+                    "type" : "text",
+                    "label" : "Question"
+                },
+                {
+                    "id" : "answer",
+                    "type" : "textarea",
+                    "label" : "Answer"
+                }
+            ]
+        }
+    ],
+    "presets": [
+        {
+            "name": "Faq Section"
+        }
+    ]
+}
+{% endschema %}

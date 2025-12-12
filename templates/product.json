@@ -1,0 +1,208 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "b0fa0960-97a2-45bf-be90-7cd0ad8828aa": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "{% if product.metafields.stamped.reviews_count and product.metafields.stamped.reviews_count != \"0\" %} \n                <span class=\" stamped-product-reviews-badge\" data-product-sku=\"{{ product.handle }}\" data-id=\"{{ product.id }}\" data-product-type=\"{{product.type}}\" data-product-title=\"{{product.title}}\"  style=\"display:block;\">{{ product.metafields.stamped.badge }}</span>\n              {% endif %}"
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "dropdown"
+          }
+        },
+        "quantity_selector": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": false
+          }
+        },
+        "description": {
+          "type": "description",
+          "disabled": true,
+          "settings": {}
+        },
+        "9a751a5b-6cd7-4511-90af-63129602af4f": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "{% render 'productCustomDescription' %}"
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "b0fa0960-97a2-45bf-be90-7cd0ad8828aa",
+        "price",
+        "variant_picker",
+        "quantity_selector",
+        "buy_buttons",
+        "description",
+        "9a751a5b-6cd7-4511-90af-63129602af4f"
+      ],
+      "settings": {
+        "plus_enable_make_selection": true,
+        "plus_enable_make_selection_arrow": true,
+        "plus_make_selection_arrow_color": "#5f497b",
+        "plus_enable_variant_image_click": true,
+        "enable_sticky_info": true,
+        "media_position": "left",
+        "gallery_layout": "thumbnail_slider",
+        "media_size": "medium",
+        "mobile_thumbnails": "show",
+        "hide_variants": false,
+        "enable_video_looping": true,
+        "padding_top": 0,
+        "padding_bottom": 12
+      }
+    },
+    "image-with-text": {
+      "type": "image-with-text",
+      "blocks": {
+        "image-with-text-0": {
+          "type": "heading",
+          "settings": {
+            "heading": "Image with text",
+            "heading_size": "h1"
+          }
+        },
+        "image-with-text-1": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Pair text with an image to focus on your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.</p>",
+            "text_style": "body"
+          }
+        }
+      },
+      "block_order": [
+        "image-with-text-0",
+        "image-with-text-1"
+      ],
+      "disabled": true,
+      "settings": {
+        "height": "small",
+        "desktop_image_width": "medium",
+        "layout": "text_first",
+        "desktop_content_position": "top",
+        "desktop_content_alignment": "left",
+        "content_layout": "no-overlap",
+        "color_scheme": "background-2",
+        "mobile_content_alignment": "left",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "multicolumn": {
+      "type": "multicolumn",
+      "blocks": {
+        "column-0": {
+          "type": "column",
+          "settings": {
+            "title": "Free Shipping",
+            "text": "<p>Pair text with an image to focus on your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column-1": {
+          "type": "column",
+          "settings": {
+            "title": "Hassle-Free Exchanges",
+            "text": "<p>Pair text with an image to focus on your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column-0",
+        "column-1"
+      ],
+      "disabled": true,
+      "settings": {
+        "title": "",
+        "heading_size": "h1",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "columns_desktop": 2,
+        "column_alignment": "left",
+        "background_style": "none",
+        "button_label": "",
+        "button_link": "",
+        "color_scheme": "background-1",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "product-recommendations": {
+      "type": "product-recommendations",
+      "disabled": true,
+      "settings": {
+        "heading": "You may also like",
+        "heading_size": "h2",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "color_scheme": "background-1",
+        "image_ratio": "square",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "columns_mobile": "2",
+        "padding_top": 36,
+        "padding_bottom": 28
+      }
+    },
+    "4411f607-5dc3-4556-b4b6-2df3b96ae076": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<div id=\"stamped-main-widget\"   \n        data-widget-style=\"standard\" \n        data-product-id=\"{{ product.id }}\"   \n        data-name=\"{{ product.title | escape }}\"   \n        data-url=\"{{ shop.url }}{{ product.url }}\"   \n        data-src=\"{{ product.featured_image | product_img_url: \"300x\" |replace: '?', '%3F' | replace: '&','%26'}}\" \n        data-description=\"{{ product.description | escape }}\"   \n        data-product-sku=\"{{product.handle}}\"\n        data-product-type=\"{{product.type}}\">   \n        {{ product.metafields.stamped.reviews | replace: 'stamped-lazyload lazyload\" style', 'stamped-lazyloaded lazyloaded lazybg\" data-style' | replace: ' href=\"//cdn1.stamped.io/files/widget.min.css\"', ' data-href=\"//cdn1.stamped.io/files/widget.min.css\"' | replace: \"class='stamped-lazyload'\", \"class='stamped-lazyloaded lazy2'\" | replace: 'data-src=\"https://cdn.stamped.io/cdn/images/pixel.png\"', \"\" | replace: 'class=\"stamped-lazyload lazy2\" src', 'class=\"stamped-lazyloaded lazy2 \" data-src' }}   \n    </div>",
+        "color_scheme": "background-1",
+        "padding_top": 20,
+        "padding_bottom": 0
+      }
+    },
+    "custom_liquid_Hmi84b": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<script type=\"text/javascript\">\nvar _learnq = _learnq || [];\n  var classname = document.getElementsByClassName(\"product-form__submit button button--full-width button--primary\");\nvar addToCart = function() {\n_learnq.push(['track', 'Added to Cart', item]);\n}; for (var i = 0; i < classname.length; i++) {\nclassname[i].addEventListener('click', addToCart, false);\n}\n</script>",
+        "color_scheme": "background-1",
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    }
+  },
+  "order": [
+    "main",
+    "image-with-text",
+    "multicolumn",
+    "product-recommendations",
+    "4411f607-5dc3-4556-b4b6-2df3b96ae076",
+    "custom_liquid_Hmi84b"
+  ]
+}

@@ -1,0 +1,129 @@
+<script src="https://cdn.shopify.com/s/files/1/0216/8904/files/jquery.stickem.js?v=1705591162"></script>
+<script
+  type="text/javascript"
+  src="https://cdn.shopify.com/s/files/1/0216/8904/files/ResizeSensor.js?v=1705593188"
+></script>
+<script
+  type="text/javascript"
+  src="https://cdn.shopify.com/s/files/1/0216/8904/files/theia-sticky-sidebar.min.js?v=1705593188"
+></script>
+<div class="main-cart-sections">
+  {% if cart.item_count > 0 %}
+    <form action="{{ routes.cart_url }}" class="cart__contents critical-hidden" method="post" id="cart">
+      <div class="content leftSidebar">
+        <div class="theiaStickySidebar">
+          {% comment %} if cart has items or item then show cart-has-items {% endcomment %}
+          <div class="cart-has-items">
+            {%- for item in cart.items -%}
+              <li class="cart-item" id="CartItem-{{ item.index | plus: 1 }}" data-key="{{ item.key }}">
+                <div class="cart-item-info-1">
+                  <div class="cart-item__media">
+                    {% if item.image %}
+                      {% comment %} Leave empty space due to a:empty CSS display: none rule {% endcomment %}
+                      {% assign handle = item.product.handle %}
+                      {% if handle contains 'no-box'
+                        or handle contains 'anson-travel-bags'
+                        or handle contains 'anson-belt-4-strap-hanger-in-gunmetal-free'
+                        or handle contains 'add-on-premium-leather-strap-test-only-pls-not-buy'
+                      %}
+                        <a href="javascript:void(0)" class="cart-item__link noLink">
+                      {% else %}
+                        <a href="{{ item.url }}" class="cart-item__link">
+                      {% endif %}
+                      {% if item.product.handle contains 'complete' %}
+                        {% for p in item.properties %}
+                          {% if p.first contains 'Width' %}
+                            {% assign width = p.last | handleize %}
+                          {% endif %}
+                          {% if p.first contains 'Strap' %}
+                            {% assign strap = p.first | handleize | remove: 'strap-1-' %}
+                          {% endif %}
+                          {% if p.first contains 'Buckle' %}
+                            {% assign buckle = p.first | handleize | remove: 'buckle-1-' %}
+                          {% endif %}
+                        {% endfor %}
+                         {% if item.product.handle == 'women-complete-belts' %}
+                            {% assign width = "1-25" %}
+                          
+                        {% endif %}
+                        {% capture CustomImage %}{{ width }}-{{ strap }}-and-{{ buckle }}.jpg{% endcapture %}
+                           <div class="cart-item__image-container">
+                        <img
+                          class="cart-item__image"
+                          src="{{ CustomImage | file_url }}"
+                          alt="{{ item.image.alt | escape }}"
+                          loading="lazy"
+                          width="150"
+                          height="{{ 150 | divided_by: item.image.aspect_ratio | ceil }}"
+                        >
+                           </div>
+                      {% else %}
+                        <div class="cart-item__image-container">
+                          <img
+                            src="{{ item.image | image_url: width: 300 }}"
+                            class="cart-item__image"
+                            alt="{{ item.image.alt | escape }}"
+                            loading="lazy"
+                            width="150"
+                            height="{{ 150 | divided_by: item.image.aspect_ratio | ceil }}"
+                          >
+                        </div>
+                      {% endif %}
+                      
+                      </a>
+                    {% endif %}
+                  </div>
+                </div>
+                <div class="cart-item-info-2">
+                  {% render 'cart-items-price-properties', item: item %}
+                  {% render 'cart-items-qty-remove-button', item: item %}
+                </div>
+              </li>
+            {%- endfor -%}
+          </div>
+        </div>
+      </div>
+
+      <div class="right-subtottle-price rightSidebar">
+        <div class="theiaStickySidebar">
+          <div class="box">
+            {% render 'cart-items-subtotal', cart: cart %}
+            {% render 'cart_popup_message_boxset', cart: cart %}
+            {% render 'cart-Klarna-message', cart: cart %}
+            {% render 'cart-items-continue-link', cart: cart %}
+          </div>
+        </div>
+      </div>
+    </form>
+
+    {% comment %} emd of save later {% endcomment %}
+  {% else %}
+    {% comment %} if cart has no item then show no-items-cart{% endcomment %}
+    <div class="no-items-cart">
+      {% render 'no-items-cart' %}
+    </div>
+  {% endif %}
+  {% comment %}this is for save later functionality {% endcomment %}
+  <div class="saveditemtitle" id="savelathercontinermobile" style="display:none;">
+    Saved for later (<span class="save_later_count"></span>)
+  </div>
+  <div class="savelather" id="savelather"></div>
+  {% render 'Savelater' %}
+</div>
+
+<style>
+  .content {float: left;position: relative;}
+  .rightSidebar {float: right;position: relative;}
+</style>
+<script>
+  $('.leftSidebar, .rightSidebar')
+  	.theiaStickySidebar({
+  		additionalMarginTop: 30
+  	});
+</script>
+{% schema %}
+{
+  "name": "Section name",
+  "settings": []
+}
+{% endschema %}

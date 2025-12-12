@@ -1,0 +1,163 @@
+<link rel="stylesheet" href="{{ 'section-main-page.css' | asset_url }}" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="{{ 'component-rte.css' | asset_url }}" media="print" onload="this.media='all'">
+
+<noscript>{{ 'section-main-page.css' | asset_url | stylesheet_tag }}</noscript>
+<noscript>{{ 'component-rte.css' | asset_url | stylesheet_tag }}</noscript>
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+  .lifetime-warranty{
+    background: url(https://cdn.shopify.com/s/files/1/0216/8904/files/1.01-1000x975-AnsonBeltBuckle-DCR-194537.png?v=1698266269);
+    max-width: 800px;
+    padding: 60px;
+    margin: 0 auto;
+  }
+  .inner-wrap{
+    background: #f2f2ef;
+    padding: 20px 50px;
+    border-radius: 20px;
+  }
+  .lifetime-warranty h2{
+    color: #5f477b;
+    font-size: 50px;
+    text-transform: uppercase;
+    text-align: center;
+    margin: 0 0 10px;
+  }
+  .lifetime-warranty form.klaviyo-form {
+    background: transparent !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .lifetime-warranty label, .lifetime-warranty input, .lifetime-warranty input::placeholder {
+    font-family: GreycliffCF !important;
+    letter-spacing: 0 !important;
+    font-weight: 600 !important;
+  }
+  .lifetime-warranty button {
+    text-transform: uppercase;
+    font-family: GreycliffCF !important;
+    height: 50px !important;
+    letter-spacing: 1px !important;
+  }
+  .lifetime-warranty p{
+    font-size: 18px;
+    color: #000;
+    text-align: center;
+    margin: 15px 0 0;
+    letter-spacing: 0;
+    font-weight: 600;
+  }
+  .lifetime-warranty p b{
+    color: #5f477b;
+    font-family: GreycliffCF;
+    font-weight: 700;
+  }
+  @media screen and (max-width: 767px){
+    .lifetime-warranty{
+      padding: 20px;
+    }
+    .inner-wrap{
+      padding: 20px;
+      border-radius: 10px;
+    }
+    .lifetime-warranty h2{
+      font-size: 28px;
+    }
+  }
+  .needsclick.kl-private-reset-css-Xuajs1[role="radiogroup"] {
+    display: none !important;
+}
+{%- endstyle -%}
+
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+  // Create a new observer
+  const observer = new MutationObserver(function(mutationsList, observer) {
+    for (let mutation of mutationsList) {
+      if (mutation.type === "childList" && mutation.addedNodes.length > 0) {
+        // Check if added nodes contain checkboxes
+        for (let node of mutation.addedNodes) {
+          if (node.matches && node.matches("input[type='checkbox']")) {
+            console.log("Checkbox loaded:", node);
+             $(".lifetime-warranty input[type='checkbox']").click();
+        
+          }
+        }
+      }
+    }
+  });
+
+
+  // Start observing changes to the body element (or any parent element)
+  observer.observe(document.body, { childList: true, subtree: true });
+});
+$(document).on("click",".lifetime-warranty input[type='checkbox']",function() {
+     if ($(this).is(':checked')) {
+      var firstChildLabel = document.querySelector('div[role="radiogroup"] label');
+        if (firstChildLabel) {
+          firstChildLabel.click();
+        }
+      } else {
+         var lastChildLabel = document.querySelector('div[role="radiogroup"] label:last-child');
+        if (lastChildLabel) {
+          lastChildLabel.click();
+        }
+       
+      }
+});
+
+</script>
+<div class="page-width page-width--narrow section-{{ section.id }}-padding">
+  <div class="lifetime-warranty">
+    <div class="inner-wrap">
+      <div class="klaviyo-form-WkwKPu"></div>
+     
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main-page.name",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 36
+    }
+  ]
+}
+{% endschema %}

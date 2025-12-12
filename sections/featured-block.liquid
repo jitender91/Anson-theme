@@ -1,0 +1,187 @@
+<!--sections/featured-block.liquid-->
+
+
+ <style type="lazyload2">
+  .featured-box.col-2{
+    width: 49%;
+  }
+  .featured-box.col-1{
+    width: 100%;
+  }
+  .featured-box {
+    background: var(--light-bg-color);
+    position: relative;
+  }
+  .featured-content{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px;
+  }
+  .featured-content .left{
+    width: 60%;
+  }
+  .featured-content .right {
+    width: 40%;
+  }
+  .featured-content h3 {
+    font-size: 2.1em;
+    color: var(--primary-color);
+    margin: 5px 0 5px;
+    text-transform: uppercase;
+  }
+  .featured-content span, .featured-content p{
+    font-size: 16px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: #262626;
+  }
+  .featured-content button{
+    background: #6fa76b;
+    color: #fff;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 300;
+    padding: 8px 15px;
+    cursor: pointer;
+    border: 0;
+    border-radius: 3px;
+  }
+  @media screen and (max-width: 990px){
+    .featured-box.col-2{
+        width: 100%;
+        margin-top: 15px;
+    }
+    .featured-box.col-2:first-child{
+        margin-top: 0;
+    }
+    .featured-content{
+      flex-wrap: wrap;
+    }
+    .featured-content .left,.featured-content .right{
+      width: 100%;
+      text-align: left;
+    }
+    .featured-content .right{
+      margin-top: 10px;
+    }
+  }
+ </style>
+<div class="page-width">
+	<div class="featured-block-wrap d-flex flex-wrap justify-content-between">
+		{% for block in section.blocks %}
+    
+			<div class="featured-box col-{{ block.settings.column_alignment }}">
+				<a href="{{ block.settings.button_link }}">
+                    {% if block.settings.image != blank %}
+    					<img class="lazy2" alt="" data-mobsrc="{{ block.settings.image | img_url: '550x' }}" data-src="{{ block.settings.image | img_url: '700x' }}" style="width:auto;height:auto;" />
+                    {% endif %}
+					{% if block.settings.badge != blank %}
+						<span class="c-badge" loading="lazy">{{ block.settings.badge }}</span>
+					{% endif %}
+                    {% if block.settings.title != blank %}
+    					<div class="featured-content" loading="lazy">
+    						<div class="left" loading="lazy">
+    							{% if block.settings.title_top != blank %}<span class="yhs2 title_top">{{ block.settings.title_top }}</span>{% endif %}
+    							{% if block.settings.title != blank %}<span class="yh2">{{ block.settings.title }}</span>{% endif %}
+    							{% if block.settings.text != blank %}<p class="paragph">{{ block.settings.text | escape}}</p>{% endif %}
+    						</div>
+                            {% if block.settings.button_text != blank %}
+        						<div class="right" loading="lazy">
+        							<button class="btn">{{ block.settings.button_text }}</button>
+        						</div>
+                            {% endif %}
+    					</div>
+                    {% endif %}
+				</a>
+			</div>
+		{% endfor %}
+	</div>
+</div>
+
+
+{% schema %}
+  {
+    "name": "Featured Blocks",
+    "class": "featured-block",
+    "settings": [
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Title"
+      }
+    ],
+    "blocks": [
+        {
+          "type": "featured",
+          "name": "Featured Block",
+          "limit": 4,
+          "settings": [
+            {
+                "type": "header",
+                "content": "Content"
+            },
+            {
+                "type": "image_picker",
+                "id": "image",
+                "label": "Image"
+            },
+            {
+                "type": "text",
+                "id": "badge",
+                "label": "Badge"
+            },
+            {
+                "type": "text",
+                "id": "title_top",
+                "label": "Top Title"
+            },
+            {
+                "type": "text",
+                "id": "title",
+                "label": "Title"
+            },
+            {
+                "type": "textarea",
+                "id": "text",
+                "label": "Text"
+            },
+            {
+                "type": "text",
+                "id": "button_text",
+                "label": "Button text"
+            },
+            {
+                "type": "url",
+                "id": "button_link",
+                "label": "Button link"
+            },
+            {
+              "type": "select",
+              "id": "column_alignment",
+              "options": [
+                {
+                  "value": "2",
+                  "label": "Half Width"
+                },
+                {
+                  "value": "1",
+                  "label": "Full Width"
+                }
+              ],
+              "default": "2",
+              "label": "Column Width"
+            }
+          ]
+        }
+    ],
+    "presets": [
+      {
+        "name": "Featured Block",
+        "category": "Featured"
+      }
+    ]
+  }
+
+{% endschema %}

@@ -1,0 +1,88 @@
+<script>
+function showMore()
+{
+$('div#short-descriptions').hide();
+$('div#full-description').show();
+}
+function lessMore()
+{
+$('div#full-description').hide();
+$('div#short-descriptions').show();
+}
+</script>
+<div class="product__description test"><ul class="tabs-nav">
+    <li class="tab-active desc"><a href="#tab-1" rel="nofollow">Description</a>
+    </li>
+    <li ><a href="#tab-2" rel="nofollow">Shipping &amp; Returns</a>
+    </li>
+  <li class=""><a href="#tab-3" rel="nofollow">Lifetime Warranty</a>
+    </li>
+</ul>
+<div class="tabs-stage">
+    <div id="tab-1" style="display: block;" class="description">
+        {% assign word_count = product.description | strip_html | split: ' ' | size %}
+       {% if word_count > 100 %}
+            <div id="short-descriptions">
+                 {{ product.description | truncatewords: 70, " " }}
+                  <div class="fadded" style="display: block;">
+                      <div class="a-expander-content-fade" style="display: block;"></div>
+                      <span class="showMore" onclick="showMore();"> Read More</span>
+                  </div>
+            </div>
+            <div id="full-description" class="full-description" style="display: none;">
+                {{ product.description }}
+                      <span class="showMore" onclick="lessMore();">Read Less</span>
+            </div>
+      {% else %}
+      {{ product.description }}
+      {% endif %}
+   
+  </div>
+    
+    
+  <div id="tab-2" style="display: none;">
+    <p>FREE shipping on orders over $70 is offered for the USA and it takes 4-7 days, but it could be less depending on the destination. </p>
+    <p>We also have USPS Priority 2-3 day shipping, for an additional fee. We ship to your home or P.O. Box.</p>
+    <p>It takes 5-14 business days with USPS and 2-5 days with UPS, for the order to arrive in:</p>
+    <ul style="list-style: none;">
+      <li>- Canada</li>
+      <li>- UK</li>
+      <li>- Australia</li>
+      <li>- Countries within the EU</li>
+    </ul>
+    <p>For the rest of the world, it takes approximately 7-21 days in transit for the USPS method and 2-5 days in transit for UPS.</p>
+    <p>International shipping amount is calculated at checkout and depends on the destination.</p>
+    <p>We have a 100% satisfaction guarantee; we just want you to be happy, it’s that simple.</p><p> If at any time you are not completely satisfied with your Anson Belt, you are more than welcome to return the item(s) for a refund.</p>
+    <p class="desktopview">Please give us a call at <span style="color:#5e477c;">843-409-4030</span> or email us at <span style="color:#5e477c;"><a style="color:#5e477c;" href="mailto:support@ansonbelt.com">support@ansonbelt.com</a></span> to begin the return process.</p> 
+    <p class="mobileview">Please give us a call at <span><a style="color:#5e477c;" href="tel:843-409-4030">843-409-4030</a></span> or email us at <span><a style="color:#5e477c;" href="mailto:support@ansonbelt.com">support@ansonbelt.com</a></span> to begin the return process.</p> 
+
+  </div>
+  <div id="tab-3" style="display: none;">
+   <p>We have a Lifetime Guarantee on the functionality of all of our products. </p>
+    <p> This means that if your Anson Belt ever quits functioning then we will repair or replace it for free, for the life that you own it. </p>
+    <p> No strings, no fine print, just a quality product backed by an honest guarantee. </p>
+    <p class="desktopview">If you have any questions or doubts regarding the guarantee and would like to speak with one of the owners, please feel free to give us a call at <span style="color:#5e477c;">843-409-4030</span> or by email at <span style="color:#5e477c;"><a style="color:#5e477c;" href="mailto:support@ansonbelt.com">support@ansonbelt.com.</a></span></p>
+    <p class="mobileview">If you have any questions or doubts regarding the guarantee and would like to speak with one of the owners, please feel free to give us a call at <span><a style="color:#5e477c;" href="tel:843-409-4030">843-409-4030</a></span> or by email at <span><a style="color:#5e477c;" href="mailto:support@ansonbelt.com">support@ansonbelt.com</a></span>.</p>
+    <p>We'd love to hear from you!</p>     
+  </div>
+</div>
+
+<script>$("#tab-1").html($("#tab-1").html().replace(/\.myshopify\.com\/admin/g, 'belt.com/'));</script>
+<script>
+  // From http://learn.shayhowe.com/advanced-html-css/jquery
+
+// Change tab class and display content
+$('.tabs-nav a').on('click', function (event) {
+    event.preventDefault();
+    
+    $('.tab-active').removeClass('tab-active');
+    $(this).parent().addClass('tab-active');
+    $('.tabs-stage div').hide();
+ $('div#short-descriptions').show();   
+$('.fadded').show();
+$('.a-expander-content-fade').show();
+$($(this).attr('href')).show();
+});
+
+$('.tabs-nav a:first').trigger('click'); // Default
+</script></div>

@@ -1,0 +1,126 @@
+<style>
+.upgrade-section{
+    padding: 360px 0 112px;
+    background-color: #563A7B;
+    position: relative;
+}
+.upgrade-section .section-image{
+    position: absolute;
+    top: -180px;
+    left: 0;
+    right: 0;
+    width: 100%;
+}
+.upgrade-section .container{
+    text-align: center;
+    max-width: 806px;
+    padding: 0 15px;
+    margin: 0 auto;
+}
+.upgrade-section .container h3{
+    font-size: 40px;
+    font-weight: 500;
+    line-height: 60px;
+    color: #C6A1F0;
+    margin: 0;
+}
+.upgrade-section .container h2{
+    font-size: 48px;
+    font-weight: 400;
+    line-height: 62.4px;
+    color: #FFFFFF;
+    margin: 0 0 16px;
+}
+.upgrade-section .container p{
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 27px;
+    color: #FFFFFF;
+    margin: 0 auto 30px;
+    max-width: 590px;
+}
+.upgrade-section .container .button a{
+    color: #392C4A;
+    background-color: #fff;
+}
+.upgrade-section .button {
+    max-width: 550px;
+    margin: 0 auto;
+}
+@media screen and (max-width: 1024px){
+    .upgrade-section{
+        padding: 200px 0 110px;
+    }
+}
+@media screen and (max-width: 767px){
+    .upgrade-section {
+        padding: 100px 0;
+    }
+    .upgrade-section .section-image{
+        top: -50px;
+    }
+    .upgrade-section .container h2 {
+        font-size: 30px;
+        line-height: 40px;
+    }
+    .upgrade-section .container h3 {
+        font-size: 25px;
+        line-height: 35px;
+    }
+}
+</style>
+
+<section class="upgrade-section">
+    <img class="section-image" src="{{ section.settings.section_image | img_url: 'master' }}">
+    <div class="container">
+        <h3>{{ section.settings.section_subtitle }}</h3>
+        <h2>{{ section.settings.section_title }}</h2>
+        <p>{{ section.settings.section_details }}</p>
+        <div class="button">
+            <a href="{{ section.settings.button_link }}">{{ section.settings.button_text }}</a>
+        </div>
+    </div>
+</section>
+
+{% schema %}
+{
+    "name": "Upgrade Section",
+    "settings": [
+        {
+            "id" : "section_image",
+            "type" : "image_picker",
+            "label" : "Section Image"
+        },
+        {
+            "id" : "section_subtitle",
+            "type" : "text",
+            "label" : "Section Subtitle"
+        },
+        {
+            "id" : "section_title",
+            "type" : "text",
+            "label" : "Section Title"
+        },
+        {
+            "id" : "section_details",
+            "type" : "text",
+            "label" : "Section Details"
+        },
+        {
+            "id" : "button_text",
+            "type" : "text",
+            "label" : "Button Text"
+        },
+        {
+            "id" : "button_link",
+            "type" : "url",
+            "label" : "Button Link"
+        }
+    ],
+    "presets": [
+        {
+            "name": "Upgrade Section"
+        }
+    ]
+}
+{% endschema %}

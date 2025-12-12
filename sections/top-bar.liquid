@@ -1,0 +1,96 @@
+<style>
+  ul.topnav-left li[data-name="Blog"] {
+    display: none !important;
+}
+</style>
+<div class="top-nav desktop-only">
+    <div class="page-width">
+        <div class="top-nav-wrap">
+            <ul class="topnav-left">
+              {% unless collection.handle == 'castxtclub' or collection.handle == 'casemail' %}
+                <li {% unless template contains 'women' %}{% unless canonical_url contains 'our-story' or canonical_url contains 'women' or canonical_url contains 'common' or canonical_url contains 'about-us-women' or canonical_url contains 'our-belts' or canonical_url contains 'lifetime-guarantee' or canonical_url contains 'videos' or canonical_url contains 'gift-card' %}
+                   class="active"
+  {% endunless %}  {% endunless %}
+                  >
+                    {% if canonical_url contains 'women-box-set' %}
+                        <a href="https://ansonbelt.com/products/box-set">Men's</a>
+                    {% elsif canonical_url contains 'women-complete-belts' %}
+                        <a href="https://ansonbelt.com/products/complete-belts">Men's</a>
+                    {% elsif canonical_url contains 'anson-belt-4-strap-hanger-1' %}
+                        <a href="https://ansonbelt.com/products/anson-belt-4-strap-hanger">Men's</a>
+                    {% elsif canonical_url contains 'collections/women-buckles' %}
+                        <a href="https://ansonbelt.com/collections/buckles/size_1-25">Men's</a>
+                    {% elsif canonical_url contains 'collections/women-straps' %}
+                        <a href="https://ansonbelt.com/collections/straps/size_1-25">Men's</a>
+                    {% elsif canonical_url contains 'women-shirts' %}
+                        <a href="https://ansonbelt.com/collections/shirts">Men's</a>
+                    {% else %}
+                    <a href="/">Men's</a>
+                    {% endif %}
+                </li>
+                <li{% if template contains 'women' %}
+  {% unless canonical_url contains 'our-story' or canonical_url contains 'about-us-women' or canonical_url contains 'our-belts' or canonical_url contains 'lifetime-guarantee' or canonical_url contains 'videos' or canonical_url contains 'gift-card' %}
+
+    class="active"
+  {% endunless %}
+{% endif %}>
+                    {% if canonical_url contains 'products/box-set' %}
+                        <a href="https://ansonbelt.com/products/women-box-set">Women's</a>
+                    {% elsif canonical_url contains 'products/complete-belts' %}
+                        <a href="https://ansonbelt.com/products/women-complete-belts">Women's</a>
+                    {% elsif canonical_url contains 'new-complete-belts' %}
+                        <a href="https://ansonbelt.com/products/women-complete-belts">Women's</a>
+                    {% elsif canonical_url contains 'invincibelt-complete-belt' %}
+                        <a href="https://ansonbelt.com/products/women-complete-belts">Women's</a>
+                    {% elsif canonical_url contains 'anson-belt-4-strap-hanger' %}
+                        <a href="https://ansonbelt.com/products/anson-belt-4-strap-hanger-1">Women's</a>
+                    {% elsif canonical_url contains 'collections/buckles' %}
+                        <a href="https://ansonbelt.com/collections/women-buckles/size_1-25">Women's</a>
+                    {% elsif canonical_url contains 'collections/straps' %}
+                        <a href="https://ansonbelt.com/collections/women-straps/size_1-25">Women's</a>
+                    {% elsif canonical_url contains 'collections/shirts' %}
+                        <a href="https://ansonbelt.com/collections/women-shirts">Women's</a>
+                    {% else %}
+                    <a href="/?view=women">Women's</a>
+                    {% endif %}
+                </li>
+              {% endunless %}
+              {% if template contains 'women' %}
+                   {% for link in linklists['secondary-menu-women'].links %}
+                    <li {% if link.active %}class="active"{% endif %} data-name="{{ link.title }}"><a href="{{ link.url }}">{{ link.title }}</a></li>
+                {% endfor %}
+                {% else %}
+                {% for link in linklists['secondary'].links %}
+                    <li {% if link.active %}class="active"{% endif %} data-name="{{ link.title }}"><a href="{{ link.url }}">{{ link.title }}</a></li>
+                {% endfor %}
+             {% endif %}
+             
+            </ul>
+            <ul class="topnav-right">
+                {% if shop.customer_accounts_enabled %}
+                    <li {% if link.active %}class="active"{% endif %}>
+                        {% if customer %}
+                            {% if customer.first_name != blank %}
+                                {% capture first_name %}<a href="/account">{{ customer.first_name }}</a>{% endcapture %}
+                                {{ 'customer.log_in' | t: first_name: first_name }}
+                            {% else %}
+                                <a href="/account">{{ 'customer.account' | t }}</a>
+                            {% endif %}
+                            | {{ 'customer.log_out' | t | customer_logout_link }}
+                        {% else %}
+                            {{ 'customer.log_in' | t | customer_login_link }}
+                        {% endif %}
+                    </li>
+                {% endif %}
+                <li {% if link.active %}class="active"{% endif %}><a href="/pages/faq">FAQ</a></li>
+                <li {% if link.active %}class="active"{% endif %}>
+                  <a href="{{ routes.cart_url }}" class="cart-box de" aria-expanded="false" id="cart-icon-bubble">
+                  <span class="fa fa-cart-shopping" aria-hidden="true"></span>
+                  <span class="icon-cart-text">Cart (<span id="CartCount">{{ cart.item_count }}</span>)</span>
+            	</a>
+                
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>

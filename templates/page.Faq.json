@@ -1,0 +1,222 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "02bbaa51-b361-406e-98c2-43d4a2ab515f": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<h1 style=\"text-align: center;font-size: calc(var(--font-heading-scale) * 4rem);\"><span><meta charset=\"utf-8\"> Frequently Asked Questions</span></h1>",
+        "color_scheme": "background-1",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "199a8afe-6171-4fd7-ac53-cc1e931cdcbe": {
+      "type": "faq",
+      "blocks": {
+        "b9455360-5a29-4826-a4c6-f555a3512244": {
+          "type": "faq",
+          "settings": {
+            "col": "1",
+            "title": "What Is An Anson Belt?",
+            "content": "An Anson Belt is a micro-adjustable, hole-less belt. Instead of 5 holes 1\" apart as in the  case of most belts, an Anson Belt has 30+ options ¼\" apart, always giving you the  perfect fit. These 30+ sizing increments, or micro-adjustments are enabled due to a  ratchet style track system intricately sewn into the back of the strap. The unique Anson  buckle has an auto-locking mechanism that catches on the \"teeth\" of the track system  as the strap slides through the buckle. This allows for 30+ precise sizing options always  giving you the perfect fit. All Anson Belts come in an extra long length of 56\" inches,  comfortably fitting up to a 50\" waist. If a smaller size is needed, simply follow the  instructions included with your order and \"trim-to-fit\" to the desired length.\n<iframe src=\"https://player.vimeo.com/video/527877211?h=812ed35738\" width=\"640\" height=\"338\" frameborder=\"0\" allow=\"autoplay; fullscreen; picture-in-picture\" allowfullscreen></iframe>\n<p><a href=\"https://vimeo.com/527877211\">What is an Anson Belt</a> from <a href=\"https://vimeo.com/ansonbelt\">Anson Belt & Buckle</a> on <a href=\"https://vimeo.com\">Vimeo</a>.</p>"
+          }
+        },
+        "fd364cc9-5936-4074-bcf7-41e32f3973a0": {
+          "type": "faq",
+          "settings": {
+            "col": "1",
+            "title": "What kind of leather do you use?",
+            "content": "In 2015 we transitioned all of our formal leather belt fronts to premium full grain leather.  Even though our cost increased our prices remained the same. Full grain leather is the most durable and strongest of leathers. Full grain comes from the very top layer of the hide, just below the hair, and contains all of the tightly packed grain.  All of our formal Anson Belt backs are made of genuine leather.<br>\nOur Vegetable Tanned “casual” leathers have a full grain leather front and split grain leather backing.\nOur Italian Calfskin straps are handmade in the USA with an Italian Calfskin front and a full grain saddle leather back.<br>\nThe Nylon's, Canvas, and Cloth all feature a microfiber backing for its durability and resiliency to scratching and cracking, as well as being vegan."
+          }
+        },
+        "aaa692e5-2256-42f2-b8a6-22eacd9875a0": {
+          "type": "faq",
+          "settings": {
+            "col": "1",
+            "title": "What are your buckles made of?",
+            "content": "The base metal of our buckles is a Zinc alloy. That means that it’s mostly Zinc (95%), with 3-4% Aluminum and a mixture of other metals making up the remainder."
+          }
+        },
+        "f7ca3db2-0439-400c-9cc6-7a61aa525cde": {
+          "type": "faq",
+          "settings": {
+            "col": "1",
+            "title": "Are your buckles interchangeable?",
+            "content": "All Anson buckles and straps of the same size are interchangeable. For example, all 1.25\" buckles and straps are interchangeable with each other, as are the 1.5\" buckles/straps.\n\n<iframe src=\"https://player.vimeo.com/video/235094936\" width=\"640\" height=\"360\" frameborder=\"0\" webkitallowfullscreen=\"\" mozallowfullscreen=\"\" allowfullscreen=\"\"></iframe>\n<p><a href=\"https://vimeo.com/235094936\">Mix and Match</a> from <a href=\"https://vimeo.com/ansonbelt\">Anson Belt & Buckle</a> on <a href=\"https://vimeo.com\">Vimeo</a>.</p>"
+          }
+        },
+        "8423d258-e66d-4043-bac5-c5cdc4f5eda9": {
+          "type": "faq",
+          "settings": {
+            "col": "1",
+            "title": "Do your buckles contain nickel?",
+            "content": "Yes, just about all of our buckles contain nickel-plating, except for our \"nickel free\" option that you can find here."
+          }
+        },
+        "ea4e2a81-cb72-4748-be24-266ecc728a66": {
+          "type": "faq",
+          "settings": {
+            "col": "1",
+            "title": "How do you size your Anson Belt?",
+            "content": "Each Anson Belt comes in an extra long length of 56\", comfortably fitting up to a 50\" waist without having to size. If a smaller size is needed, you can easily \"trim-to-fit\" any size you need. There will be instructions included with your order showing you exactly how to size your Anson Belt. In a nutshell though, you will just need to follow these easy steps...\n•\tTry on your Anson Belt by looping through your belts holes as you would normally wear it.\n•\tMeasure how much excess leather you will need to trim to accommodate a desired fit.\n•\tRemove the belt from your waist, and detach the buckle from the strap.\n•\tWith a regular pair of scissors, trim the length that you measured from the raw end of the strap that attaches to the buckle.\n•\tRe-attach the buckle and try back on around your waist. Repeat if needed.\n*Note- it’s always best to cut less than you think at first, as you can always trim more if needed!\n\n<iframe src=\"https://player.vimeo.com/video/235094884\" width=\"640\" height=\"360\" frameborder=\"0\" webkitallowfullscreen=\"\" mozallowfullscreen=\"\" allowfullscreen=\"\"></iframe>\n<p><a href=\"https://vimeo.com/235094884\">How do you size your Anson Belt?</a> from <a href=\"https://vimeo.com/ansonbelt\">Anson Belt & Buckle</a> on <a href=\"https://vimeo.com\">Vimeo</a>.</p>"
+          }
+        },
+        "75a1ed24-2d1a-43d4-b38f-d2a22821ef81": {
+          "type": "faq",
+          "settings": {
+            "col": "1",
+            "title": "What is the largest size strap you offer?",
+            "content": "All Anson straps come in a extra long length of 55\". This will accommodate a comfortable fit for someone wearing up to a 50\" pant size without having to size the strap. If a smaller size is needed you are able to trim to any desired length."
+          }
+        },
+        "f47afdf1-3d86-460c-bc0c-b485b6c63152": {
+          "type": "faq",
+          "settings": {
+            "col": "1",
+            "title": "I purchased a Gift Card, how will I receive it?",
+            "content": "All Anson Gift Cards will be emailed to you electronically after checkout. You can either print the email with the gift card code to gift to someone, or just pass along the code itself. If you or your recipient have any questions or trouble with their Gift Cards please contact us as support@ansonbelt.com."
+          }
+        },
+        "5fad7279-920f-455a-a29a-b32ee1527db4": {
+          "type": "faq",
+          "settings": {
+            "col": "1",
+            "title": "Are your widths EXACTLY 1.25\" and 1.5\"?",
+            "content": "No, most factories use the metric system; therefore, the \"industry standard\" for 1.25\" and 1.5\" straps are just shy of that mark.\nOur 1.25\" straps are actually 30mm (1.18\")\nOur 1.5\" straps are actually 35mm (1.38\")\nWe simply say 1.25\" and 1.5\" because it is more understandable to the customer base that is familiar with the Imperial system rather than Metric."
+          }
+        },
+        "f77d4819-228d-4405-a501-6575881b728d": {
+          "type": "faq",
+          "settings": {
+            "col": "2",
+            "title": "Do you ship Internationally?",
+            "content": "YES!  We have shipped to over 200+ countries all over the world over the years.  \n\nWe offer international shipping via the USPS and UPS.  The least expensive option is going to be the USPS and they will use your local postal authority to make the final delivery.  That method works surprisingly well and we are always here to help our international customers with receiving their order. \n\nYou can see the cost of shipping internationally for your country by going through the motions of checking out.  The shipping cost will be displayed just before final checkout.  The cost of shipping is determined by the weight of the package. \n\nIf you have any questions or concerns regarding international shipping please don't hesitate to reach out, we're always here to help."
+          }
+        },
+        "2dccf670-fe44-4f25-88f9-2ff0bc37e7e5": {
+          "type": "faq",
+          "settings": {
+            "col": "2",
+            "title": "What is the shipping cutoff time?",
+            "content": "<p>It is always our goal to have orders placed Monday through Friday (excluding major holidays) before 1:00 Eastern Standard Time, ship the same day. If we have a sale, or experience an un-expected surge of orders, that may delay an order from shipping for a day or two. Orders placed after 1:00 on Friday through the weekend will normally go out on Monday. </p>\n<p>If an order is placed late on Sunday evening, it is likely that, because of the amount of orders built up from the weekend, it will not ship until Tuesday. During our busiest times of the year (Week leading up to Fathers Day + Black Friday through Christmas Eve) we get orders out as quickly as possible, however, some slight delays are possible. </p>\n<p>We are a small, family business that is super easy to work with. If you need to make absolutely sure that your order is shipping as soon as possible, just reply to your confirmation email, or reach out to our support@ansonbelt.com email and let us know. We will do everything we can to insure your order is shipped as soon as possible. </p>\nAs always, give us a call (843-409-4030) or send us an email if you have any questions at all. Our online “chat” service unfortunately wouldn’t be able to give you much help with shipping, as they are a third party service that would need to consult with our internal customer service team, but if you reach out to our support@ansonbelt.com email, we’ll get back to you promptly and are always happy to help."
+          }
+        },
+        "0cf20a19-8f3f-436f-8c0e-d2b611ae1506": {
+          "type": "faq",
+          "disabled": true,
+          "settings": {
+            "col": "1",
+            "title": "Do you ever offer discount codes?",
+            "content": "A few years back we decided to do away with discount codes altogether. We opted to offer free shipping on ALL U.S. orders, as well as offer a Gift Box option that essentially gives you a free buckle/strap or 25% off depending how you look at it. We also felt like it just wasn’t fair to our customers that were missing out on the discount, or had just purchased days before the discount."
+          }
+        },
+        "bd3a8fda-3536-4627-870e-48f766ae2092": {
+          "type": "faq",
+          "settings": {
+            "col": "2",
+            "title": "How do I change or cancel my order?",
+            "content": "How do I change or cancel my order? We have extremely fast shipping. Usually, within the same day if payment is received before 1:00 EST Mon-Fri. To cancel or change an order, please email us at support@ansonbelt.com to ensure we do not ship the order. If the order was placed more than 24 hours ago, it's likely that your order has shipped already. Please contact us for return instructions. Once your return has been received, we will credit the method of payment used to purchase the order."
+          }
+        },
+        "9c1263db-be7f-4032-8488-9ac854eb9b59": {
+          "type": "faq",
+          "settings": {
+            "col": "1",
+            "title": "What is your return policy?",
+            "content": "We have a 100% satisfaction guarantee; we just want you to be happy, it’s that simple. If at anytime you are not completely satisfied with your Anson Belt, you are more than welcome to return the item(s) for a refund. Please contact us at support@ansonbelt.com to begin the return process. Once your return has been authorized, you will be advised to mail the item(s) back to us along with any customer service correspondence at:\nAnson Belt & Buckle, 410 Front St. Unit B, Beaufort, NC 28516\nYou may use the same packaging it arrived in, or you may use any other box or padded envelope. If we have made a mistake on your order, we cover all shipping costs for returns; otherwise you will be responsible for paying all shipping costs associated with returning the item. We will refund you as soon as we receive your item, and the credit will automatically be applied to your original method of payment. Shipping costs if applicable are non-refundable."
+          }
+        },
+        "7b66c2bf-e474-44b8-9dd5-286e6104a466": {
+          "type": "faq",
+          "settings": {
+            "col": "2",
+            "title": "What is your exchange policy?",
+            "content": "We are happy to help with any exchange you may want to make after receiving your belt(s).  If you don’t need to exchange the full order, you can just send back the individual piece you’re looking to exchange.  You would be responsible for the shipping to get the product back to us, and we will pay for the shipping to get the new item(s) back out to you.  If you are looking to make an exchange, you would just need to mail back the item(s) to...\nAnson Belt & Buckle\n410 Front St. Unit B\nBeaufort, NC 28516\nPlease be sure to include a note detailing what you would like in exchange, as well as your order number and or a good return shipping address for you. We typically are able to turn around exchanges within 1-2 business days.\nIf there are any issues with the product upon receiving, please let us know and we will always make it right. If you have any questions at all regarding an exchange or return, please contact us at support@ansonbelt.com and we would be happy to help."
+          }
+        },
+        "4634a946-85f7-4077-b7ce-40067243c104": {
+          "type": "faq",
+          "settings": {
+            "col": "2",
+            "title": "How do I exchange an item?",
+            "content": "If you are looking to make an exchange, you would just need to mail back the item(s) to...\nAnson Belt & Buckle\n410 Front St. Unit B\nBeaufort, NC 28516\nPlease be sure to include a note detailing what you would like in exchange, as well as your order number and or a good return shipping address for you. We typically are able to turn around exchanges within 1-2 business days.\nIf there are any issues with the product upon receiving, please let us know and we will always make it right. If you have any questions at all regarding an exchange or return, please contact us at support@ansonbelt.com and we would be happy to help."
+          }
+        },
+        "c2bfb500-3d3d-4015-b0d8-31576d846ac9": {
+          "type": "faq",
+          "settings": {
+            "col": "2",
+            "title": "What is your warranty/guarantee?",
+            "content": "We have a Lifetime Guarantee on the functionality of all of our products sold within the U.S. This means that if your Anson Belt ever quits functioning then we will repair or replace it for free for the life that you own it. No strings, no fine print, just a quality product backed by the owners themselves.\nIf the belt was purchased outside the U.S please contact us at support@ansonbelt.com to work out a solution. We promise to still take care of you one way or another."
+          }
+        },
+        "503fdaab-9ee8-4fe7-82d8-266f045b3db5": {
+          "type": "faq",
+          "settings": {
+            "col": "2",
+            "title": "Can I purchase a mixed width Box Set (1.25\" & 1.5\")?",
+            "content": "<p>Due to the EVA foam inserts in our Box Set packaging, unfortunately we aren’t able to offer mixed width buckles/straps packaged together. However, if you add the individual straps and buckles to your cart, as individual items (not complete belts), it will give you the special Box Set pricing. They won’t come packaged in our Box Set packaging, but rather our Anson travel bags for the straps and and buckle boxes for the buckles.</p>\nLet us know if you have any questions or trouble with that at all, we’re happy to help."
+          }
+        },
+        "e14e3a36-c6d9-4f8b-8382-b44491b2a58e": {
+          "type": "faq",
+          "settings": {
+            "col": "2",
+            "title": "How does Klarna work?",
+            "content": "With Klarna, you can split your purchase into 4 payments so you can spread the cost of your purchase over time. Choose Klarna at checkout and enter the credit or debit card of your choice for automatic payments every two weeks. No interest when you pay on time.<br><br>\n<i><b>Pay in 4 Disclosure:</b> *See payment <a href=\"https://cdn.klarna.com/1.0/shared/content/legal/terms/0/en_us/sliceitinx\" target=\"_blank\">terms.</a> A higher initial payment may be required for some consumers. CA resident loans made or arranged pursuant to a California Financing Law license.</i>"
+          }
+        }
+      },
+      "block_order": [
+        "b9455360-5a29-4826-a4c6-f555a3512244",
+        "fd364cc9-5936-4074-bcf7-41e32f3973a0",
+        "aaa692e5-2256-42f2-b8a6-22eacd9875a0",
+        "f7ca3db2-0439-400c-9cc6-7a61aa525cde",
+        "8423d258-e66d-4043-bac5-c5cdc4f5eda9",
+        "ea4e2a81-cb72-4748-be24-266ecc728a66",
+        "75a1ed24-2d1a-43d4-b38f-d2a22821ef81",
+        "f47afdf1-3d86-460c-bc0c-b485b6c63152",
+        "5fad7279-920f-455a-a29a-b32ee1527db4",
+        "f77d4819-228d-4405-a501-6575881b728d",
+        "2dccf670-fe44-4f25-88f9-2ff0bc37e7e5",
+        "0cf20a19-8f3f-436f-8c0e-d2b611ae1506",
+        "bd3a8fda-3536-4627-870e-48f766ae2092",
+        "9c1263db-be7f-4032-8488-9ac854eb9b59",
+        "7b66c2bf-e474-44b8-9dd5-286e6104a466",
+        "4634a946-85f7-4077-b7ce-40067243c104",
+        "c2bfb500-3d3d-4015-b0d8-31576d846ac9",
+        "503fdaab-9ee8-4fe7-82d8-266f045b3db5",
+        "e14e3a36-c6d9-4f8b-8382-b44491b2a58e"
+      ],
+      "settings": {
+        "text_color": "#ffffff",
+        "background_color": "#5e477c",
+        "column_1_label": "",
+        "column_2_label": "",
+        "column_3_label": "",
+        "column_4_label": "",
+        "columns": "2"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "02bbaa51-b361-406e-98c2-43d4a2ab515f",
+    "199a8afe-6171-4fd7-ac53-cc1e931cdcbe"
+  ]
+}

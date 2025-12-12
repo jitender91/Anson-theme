@@ -1,0 +1,323 @@
+<script >
+function LoopaAddtoCart(button) {
+  var getClassName = button.classList; // Access classList property of the button element
+  if (!getClassName.contains('hidden')) {
+  $('form#product-form-loops button.product-form__submit').click();
+  }
+}
+  var limits = {
+      "straps": 3,
+      "sizes": 1,
+      "combo": 6,
+      "minimum": 2
+  };
+  var selectedsize = false;
+  function normalize() {
+      $('.add-item.enabled').html('ADD');
+      $('.add-item').removeClass('highlight');
+  }
+  var page = '{{ product.handle }}';
+  var scrolled = 0;
+  var test = 0;
+  var num = 0;
+  function selectionCheck(remove) {
+      remove = remove || false;
+      var be = $('.finalSelection.straps .holder .item').length;
+      var all = $('.finalSelection .holder .item').length;
+      var addCheck = '<img class="add-item enabled" style="background-color: transparent !important; padding: 0 !important; border: none !important;" src="{{ '
+      blackCheck.png ' | asset_url }}">';
+   if(be==1)
+   {
+     //$("span#tooltip1").show();
+     $("span#tooltip1").text("Please Select 2 more Loops");
+   }
+   if(be==2)
+   {
+     // $("span#tooltip1").show();
+     $("span#tooltip1").text("Please Select 1 more Loop");
+   }
+if(be==0)
+{
+ 
+  $("span#tooltip1").text("Please Select 3 Loops");
+ $("div#onesx").addClass("open");
+ $("div#onesx").removeClass("closenew");
+  $('button#atc_btn').addClass("hidden");
+}
+else
+{
+  
+  $("div#onesx").removeClass("open");
+  $("div#onesx").addClass("closenew");
+}
+
+      if (be >= limits['straps']) {
+         $("span#tooltip1").hide();
+         $("span#tooltip1").text( " ");
+          $('#straps .add-item').removeClass('enabled');
+          $('#straps .add-item').html('FULL');
+          $('#straps .status').css('opacity', '0');
+         $('button#atc_btn').removeClass("hidden");
+        
+      } else {
+         //$("span#tooltip1").show();
+          $('#straps .add-item').addClass('enabled');
+          $('#straps .add-item').html('ADD');
+          $('#straps .status').css('opacity', '1');
+         $('#straps .status .add-item').show();
+      }
+      if (remove) {
+          $('.addToCart').addClass('hidden');
+          $('.combos').html('');
+          $('#tab-four').attr('disabled', true);
+          $('#tab-four').attr('checked', false);
+          $('#tab-review').removeClass('checked');
+      }
+
+      $('.overlay').removeClass('active');
+      var i = 1;
+      var prev = '';
+      $('.attributes').html('');
+    var AllImageHandle="";
+    var i=0;
+      $('.finalSelection .holder .item').each(function() {
+        i++;
+          var handle = $(this).data('handle');
+        if (be >= limits['straps'] && i == be)
+        {
+          //alert("sd");
+          AllImageHandle=AllImageHandle+handle; 
+        }
+        else
+        {
+          AllImageHandle=handle+"-"+AllImageHandle; 
+        }
+           var name = $(this).data('name');
+          var type = "Loop";
+          var sku = $(this).data('sku');
+          $('.' + handle + ' .overlay').addClass('active');
+         $('.attributes').append('<input name="properties['+type+' '+i+': '+name+']" type="hidden" value="SKU: '+sku+'">');
+                                 });
+//alert(AllImageHandle+".png");
+      return false;
+  }
+
+var scroll = 0;
+  $('.strap .add-item.enabled').on('click', function() {
+      var be = $('.finalSelection.straps .holder .item').length;
+      var all = $('.finalSelection .holder .item').length;
+      var addButton = $(this).closest('.item').find('.selector .add-item.enabled');
+      addButton.html('ADDED');
+      setTimeout(normalize, 1000);
+      addButton.addClass('highlight');
+      var section = $(this).closest('section');
+      var item = $(this).closest('.item');
+      var next = section.data('next');
+     if (be <= 2) {
+      $(this).closest('.item').addClass('callout');
+     }
+      $(this).parents('.tab-content').addClass('test');
+      item.find('.status').append('<img src="{{ '
+       purpleCheck.png ' | asset_url }}" class="purpleCheck"/>');
+      var type = addButton.data('type');
+      var name = addButton.data('name');
+      var sku = addButton.data('sku');
+      var thumb = '<div class="item ' + addButton.data('handle') + '" data-name="' + name + '" data-type="' + type + '" data-sku="' + sku + '" data-handle="' + addButton.data('handle') + '"><div class="remove" onclick="tooltip();"></div><img src="' + addButton.data('thumbnail') + '"></div>';
+      $('.finalSelection.' + type + ' .holder').append(thumb);
+    if (be >= 2) {
+          $('html').animate({
+              scrollTop: $('#' + next).offset().top - 60
+          }, 700);
+                $('#tab-four').attr('disabled', false);
+              $('#tab-four').attr('checked', true);
+              $('#tab-review').addClass('checked');
+              $('#straps .add-item').removeClass('enabled');
+      }
+           
+   selectionCheck();
+  });
+
+
+  $('.finalSelection.straps .holder').on('click', '.remove', function() {
+       $('.addToCart').addClass('hidden');
+      // $('.addToCart').attr('disabled', true);
+      $('.combos').empty();
+      $('#tab-four').attr('disabled', true);
+      $('#tab-four').attr('checked', false);
+      $('#tab-review').removeClass('checked');
+      $('html,body').animate({
+          scrollTop: $("#straps").offset().top - 60
+      }, 700);
+  });
+
+  $(document).ready(function() {
+      $("#withoutajax_play_holder0").removeClass('holder');
+      $("#withoutajax_play_holder1").removeClass('holder');
+  });
+/*================Append Image to Straps Final Selection=========================*/
+  var value = 0;
+
+  $('.yourSelections').on('click', function() {
+      $('.fixed').toggleClass('open closenew');
+  });
+
+  $('.item').on('click', ' .status img', function() {
+      if (!$(this).hasClass('add-item')) {
+          // alert("test");
+          var handle = $(this).closest('.item').find('.selector .add-item').data('handle');
+          $(this).remove();
+          $('.finalSelection .item').each(function() {
+              if ($(this).data('handle') == handle) {
+                  $(this).remove();
+                  if ($('.finalSelection .item.' + handle).length == 0) {
+                      $('.item.' + handle).removeClass('callout');
+                  }
+                  return false;
+              }
+          });
+
+          $(this).closest('.item').removeClass('callout');
+
+          selectionCheck(true);
+      }
+
+  });
+
+  $('.finalSelection .holder').on('click', '.remove', function() {
+      var handle = $(this).parent().data('handle');
+      if ($('.item.' + handle + ' .status img.add-item').length == 0) {
+          var addCheck = '<img class="add-item enabled" style="background-color: transparent !important; padding: 0 !important; border: none !important;" src="{{ '
+          blackCheck.png ' | asset_url }}">';
+          $('.item.' + handle + ' .status').prepend(addCheck);
+      }
+      $('.item.' + handle + ' .status img:last-child').remove();
+      $(this).parent().remove();
+      if ($('.finalSelection .item.' + handle).length == 0) {
+          $('.item.' + handle).removeClass('callout');
+      }
+      selectionCheck(true);
+      // num++;
+     if ($(window).width() < 1024) {
+  $('div#onesx').removeClass('open'); 
+    $('div#onesx').removeClass('closenew');
+  }
+  });
+
+
+/*==================Click of Next Button - Progress==========================*/
+
+
+
+  $('.next').on('click', function() {
+      optionSelect(this, "progress");
+  });
+
+  function optionSelect(clicked, action) {
+      action = action || "default";
+
+      console.log("scrolled");
+      var next = $(clicked).data('next');
+      if (action == "progress") {
+          $('input').removeAttr('checked');
+          $('#tab-' + next + ' input').prop("checked", true).change();
+      };
+
+      $('html, body').animate({
+          scrollTop: $("#tab-" + next).offset().top
+      }, 700);
+
+  };
+
+
+/*==================Filters==========================*/
+
+  $('.filter').on('click', function() {
+      var filtersize = '';
+      if (selectedsize) {
+          var filtersize = '.' + selectedsize;
+      }
+      var section = $(this).parent().data("section");
+      var filter = $(this).data("type");
+      $('#' + section + ' .filter').removeClass('active');
+      $(this).addClass('active');
+      if (filter == "all") {
+          $('#' + section + ' .item' + filtersize).removeClass('hidden')
+      } else {
+          $('#' + section + ' .item').addClass('hidden');
+          $('#' + section + ' .item.' + filter + filtersize).removeClass('hidden');
+      }
+  });
+
+
+/*==========Removing Specific Type Filters==========*/
+
+
+  $("#atc_btn").click(function(e) {
+      e.preventDefault();
+      var item1 = $("#play_holder0").children().length;
+      var item2 = $("#play_holder1").children().length;
+      var total = item1 + item2;
+      var check_class = $(this).hasClass('hidden');
+      var checkproduct = $(this).attr('data-count');
+
+      var checkproduct = parseInt(checkproduct);
+
+      if (total >= checkproduct && !check_class) {
+
+        //$(".submit-fixed-cart1").trigger("click");
+      }
+
+
+  });
+
+  $("#atc_btn1").click(function(e) {
+      e.preventDefault();
+      var item1 = $("#play_holder0").children().length;
+      var item2 = $("#play_holder1").children().length;
+      var total = item1 + item2;
+      var check_class = $(this).hasClass('hidden');
+      var checkproduct = $(this).attr('data-count');
+
+      var checkproduct = parseInt(checkproduct);
+
+      if (total >= checkproduct && !check_class) {
+
+          //$(".submit-fixed-cart1").trigger("click");
+      }
+
+
+  });
+
+
+$('.option.addButton.beltSizeButton').click(function(){
+if($('div#onesx').hasClass('open'))
+{
+    if ($(window).width() < 1024) {
+  $('div#onesx').removeClass('open'); 
+    $('div#onesx').removeClass('closenew');
+  }
+  else
+    {
+       $('div#onesx').addClass('closenew');
+       $('div#onesx').removeClass('open');
+      }
+}
+  else
+  {
+     if ($(window).width() < 1024) {
+  $('div#onesx').removeClass('open'); 
+    $('div#onesx').removeClass('closenew');
+  }
+  else
+    {
+      $('div#onesx').addClass('closenew');
+    }
+  }
+});
+  
+  if ($(window).width() < 1024) {
+  $('div#onesx').removeClass('open'); 
+    $('div#onesx').removeClass('closenew');
+  }
+   
+</script>

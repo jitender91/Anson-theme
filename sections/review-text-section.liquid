@@ -1,0 +1,136 @@
+<style>
+.review-text-section{
+    padding: 70px 0;
+}
+.review-text-section .container{
+    max-width: 1470px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+.review-text-section .section-content{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 80px;
+    align-items: center;
+}
+.review-text-section .section-content .right-content > p{
+    font-size: 32px;
+    font-style: italic;
+    font-weight: 600;
+    line-height: 48px;
+    color: #392C4A;
+    margin: 0 0 64px;
+    letter-spacing: 0;
+}
+.review-text-section .section-content .right-content .customer-details{
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+.right-content .customer-details .image{
+    width: 110px;
+    height: 110px;
+}
+.right-content .customer-details .image .content{
+    width: calc(100% - 126px);
+}
+.right-content .customer-details .content h3{
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 36px;
+    color: #392C4A;
+    margin: 0;
+}
+.right-content .customer-details .content p{
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 36px;
+    color: #936ACD;
+}
+.review-text-section .left-content video {
+    width: 100%;
+    border-radius: 20px;
+}
+@media screen and (max-width: 1024px){
+    .review-text-section .section-content {
+        gap: 30px;
+    }
+    .review-text-section .section-content .right-content > p {
+        font-size: 25px;
+        line-height: 35px;
+    }
+}
+@media screen and (max-width: 767px){
+    .review-text-section {
+        padding: 50px 0;
+    }
+    .review-text-section .section-content {
+        grid-template-columns: repeat(1, 1fr);
+    }
+    .review-text-section .section-content .right-content > p {
+        font-size: 20px;
+        line-height: 30px;
+        margin: 0 0 30px;
+    }
+}
+</style>
+
+<section class="review-text-section">
+    <div class="container">
+        <div class="section-content">
+            <div class="left-content">
+                {{ section.settings.video | video_tag: autoplay: true, loop: true, muted: true, controls: false }}
+            </div>
+            <div class="right-content">
+                <p>{{ section.settings.section_details }}</p>
+                <div class="customer-details">
+                    <div class="image">
+                        <img src="{{ section.settings.review_image | img_url: 'master' }}">
+                    </div>
+                    <div class="content">
+                        <h3>{{ section.settings.customer_name }}</h3>
+                        <p>{{ section.settings.customer_post }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% schema %}
+{
+    "name": "Review Text Section",
+    "settings": [
+        {
+            "id" : "video",
+            "type" : "video",
+            "label" : "Select Video"
+        },
+        {
+            "id" : "section_details",
+            "type" : "text",
+            "label" : "Section Details"
+        },
+        {
+            "id" : "review_image",
+            "type" : "image_picker",
+            "label" : "Review Image"
+        },
+        {
+            "id" : "customer_name",
+            "type" : "text",
+            "label" : "Customer Name"
+        },
+        {
+            "id" : "customer_post",
+            "type" : "text",
+            "label" : "Customer Post"
+        }
+    ],
+    "presets": [
+        {
+            "name": "Review Text Section"
+        }
+    ]
+}
+{% endschema %}

@@ -1,0 +1,163 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "7a9c1692-7cd3-4980-9537-2e6c94cf9c5b": {
+      "type": "homepage-banner",
+      "settings": {
+        "hero_image_desktop": "shopify://shop_images/Women_2000x_247931c7-380a-4b79-9841-058a79d79056.png",
+        "hero_image_mobile": "shopify://shop_images/Women_2000x_247931c7-380a-4b79-9841-058a79d79056.png",
+        "hero_subtitle": "",
+        "hero_title": "WOMEN'S LINE",
+        "hero_desc": "MAKING THE BELT HOLE OBSOLETE®",
+        "url": "https://ansonbelt.com/products/women-complete-belts"
+      }
+    },
+    "45e55357-e38c-46b2-862d-2bd03ffe66ae": {
+      "type": "featured-block",
+      "blocks": {
+        "2ee14a73-598e-4886-865f-b4249a1b2870": {
+          "type": "featured",
+          "settings": {
+            "image": "shopify://shop_images/5.01-600x597-AnsonBelt_Buckle-JVD-295605.png",
+            "badge": "",
+            "title_top": "$124.95  $99.99",
+            "title": "OUR BEST VALUE",
+            "text": "SAVE 20% WHEN YOU BUILD AN ANSON Box Set (6 POSSIBLE BELT COMBINATIONS)",
+            "button_text": "BUILD MY Box set",
+            "button_link": "/products/women-box-set",
+            "column_alignment": "2"
+          }
+        },
+        "dbe2ea00-f807-4fe5-9714-b91dd7f282ae": {
+          "type": "featured",
+          "settings": {
+            "image": "shopify://shop_images/wright_0bbee491-78a8-4580-9238-4ec088b61fb9.png",
+            "badge": "",
+            "title_top": "",
+            "title": "CREATE YOUR OWN",
+            "text": "GET BELT & BUCKLE COMBOS FOR UNDER $50",
+            "button_text": "Create My Belt",
+            "button_link": "/products/women-complete-belts",
+            "column_alignment": "2"
+          }
+        }
+      },
+      "block_order": [
+        "2ee14a73-598e-4886-865f-b4249a1b2870",
+        "dbe2ea00-f807-4fe5-9714-b91dd7f282ae"
+      ],
+      "settings": {
+        "title": ""
+      }
+    },
+    "single_banner_tz8RF9": {
+      "type": "single-banner",
+      "disabled": true,
+      "name": "Single Banner",
+      "settings": {
+        "hero_image_desktop": "shopify://shop_images/IMG_6488.jpg",
+        "hero_image_mobile": "shopify://shop_images/IMG_6488.jpg",
+        "url": "https://ansonbelt.com/products/women-complete-belts"
+      }
+    },
+    "423649b5-13fd-4b53-a7e4-f62563c4386c": {
+      "type": "featured-block",
+      "blocks": {
+        "da69d4ed-515e-4bfb-bb62-4decc7ead4d6": {
+          "type": "featured",
+          "settings": {
+            "image": "shopify://shop_images/buckels_bc692243-0945-4921-a8c9-baabc05cfaeb.png",
+            "badge": "",
+            "title_top": "",
+            "title": "Buckles",
+            "text": "",
+            "button_text": "Explore BUCKLES",
+            "button_link": "https://ansonbelt.com/collections/women-buckles/size_1-25",
+            "column_alignment": "2"
+          }
+        },
+        "384acdc7-6d0e-4a5a-ba7e-e852b6e913f5": {
+          "type": "featured",
+          "settings": {
+            "image": "shopify://shop_images/straps_5c0ede7c-d5c3-472e-9e30-36c89017b3e9.png",
+            "badge": "",
+            "title_top": "",
+            "title": "Straps",
+            "text": "",
+            "button_text": "Explore Straps",
+            "button_link": "https://ansonbelt.com/collections/women-straps/size_1-25",
+            "column_alignment": "2"
+          }
+        }
+      },
+      "block_order": [
+        "da69d4ed-515e-4bfb-bb62-4decc7ead4d6",
+        "384acdc7-6d0e-4a5a-ba7e-e852b6e913f5"
+      ],
+      "settings": {
+        "title": ""
+      }
+    },
+    "bbc7cd1b-0cd9-4c5b-b2f1-5524b4606953": {
+      "type": "single-banner",
+      "settings": {
+        "hero_image_desktop": "shopify://shop_images/Frame_33.png",
+        "hero_image_mobile": "shopify://shop_images/Frame_32.png",
+        "url": "https://ansonbelt.com/products/1-25-double-o-buckle"
+      }
+    },
+    "d7e5dc9e-2736-47d9-8f41-e98521e621a7": {
+      "type": "featured-product-1",
+      "settings": {
+        "heading": "Featured Products",
+        "featured_product": "limited-release-anson-belt-4-strap-hanger",
+        "image_ratio": "adapt",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": true,
+        "enable_quick_add": false
+      }
+    },
+    "featured_collection": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "",
+        "heading_size": "h2",
+        "description": "",
+        "show_description": false,
+        "description_style": "body",
+        "collection": "featured-products-women",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "full_width": false,
+        "show_view_all": false,
+        "view_all_style": "solid",
+        "enable_desktop_slider": false,
+        "image_ratio": "adapt",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": true,
+        "enable_quick_add": false,
+        "columns_mobile": "2",
+        "swipe_on_mobile": true
+      }
+    }
+  },
+  "order": [
+    "7a9c1692-7cd3-4980-9537-2e6c94cf9c5b",
+    "45e55357-e38c-46b2-862d-2bd03ffe66ae",
+    "single_banner_tz8RF9",
+    "423649b5-13fd-4b53-a7e4-f62563c4386c",
+    "bbc7cd1b-0cd9-4c5b-b2f1-5524b4606953",
+    "d7e5dc9e-2736-47d9-8f41-e98521e621a7",
+    "featured_collection"
+  ]
+}

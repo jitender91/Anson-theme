@@ -1,0 +1,962 @@
+<script type="lazyload2">
+  $(document).ready(function(){
+    
+    if($(window).width() < 768)
+      {
+         $(document).click(function() 
+           {
+              $("#tooltip2").hide();
+           });
+              $('button#atc_btn1').on("click", function (e) {
+                'use strict';
+             var item1 = $("#play_holder0").children().length;
+            var strips_items = item1;
+           var checkproduct =  $(this).attr('data-count');
+            var item2 = $("#play_holder1").children().length;
+              var bukels_imtems = item2;
+              $("#tooltip1").show();
+           
+            if(strips_items==0 && bukels_imtems==0 )
+            {
+
+               if( checkproduct==6 )    
+
+                  {
+                    var tooltiptext = "please Select 3 straps and 3 Buckles ";
+                    $("#tooltip2").show();
+                     $(".tooltiptext").html(tooltiptext);
+                  }
+                 else
+                  {
+                    
+                   var tooltiptext = "please Select 3 straps and 2 Buckles";
+                    $("#tooltip2").show();
+                     $(".tooltiptext").html(tooltiptext);
+                  }
+
+            }
+
+            else if( strips_items==1 && bukels_imtems==0)
+            {
+               if( checkproduct==6 )    
+
+                  {
+                   
+                    var tooltiptext = "please Select 2 more straps and 3 Buckles ";
+                    $("#tooltip2").show();
+                     $(".tooltiptext").html(tooltiptext);
+                  }
+                 else
+                  {
+                   
+                 var tooltiptext = "please Select 2 More straps and 2 Buckles ";
+                    $("#tooltip2").show();
+                     $(".tooltiptext").html(tooltiptext);
+
+                  }
+            }
+
+
+             else if( strips_items==0 && bukels_imtems==1)
+            {
+                if( checkproduct==6 )    
+
+                  {
+                    
+                    var tooltiptext = "please Select 3 straps and 2 more Buckles ";
+                    $("#tooltip2").show();
+                     $(".tooltiptext").html(tooltiptext);
+                  }
+                 else
+                  {
+                    
+                  var tooltiptext = "please Select 3 straps And 1 more Buckle ";
+                    $("#tooltip2").show();
+                     $(".tooltiptext").html(tooltiptext);
+                  }
+            }
+
+
+
+              else if( strips_items==1 && bukels_imtems==1)
+            {
+                if( checkproduct==6 )    
+                  {
+                    
+                    var tooltiptext = "please Select 2 more straps and 2 more Buckles ";
+                    $("#tooltip2").show();
+                     $(".tooltiptext").html(tooltiptext);
+                  }
+                 else
+                  {
+                  
+                 var tooltiptext = "please Select 2 more straps And 1 more Buckle ";
+                    $("#tooltip2").show();
+                     $(".tooltiptext").html(tooltiptext);
+                  }
+            } 
+
+
+
+
+               else if( strips_items==2 && bukels_imtems==0)
+            {
+                if( checkproduct==6 )    
+
+                  {
+                    
+                    var tooltiptext = "please Select 1 more strap and 3 Buckles ";
+                    $("#tooltip2").show();
+                     $(".tooltiptext").html(tooltiptext);
+                    
+                  }
+                  else
+                  {
+                    
+                   var tooltiptext = "please Select 1 more strap and 2 Buckles ";
+                    $("#tooltip2").show();
+                     $(".tooltiptext").html(tooltiptext);
+                  }
+            }
+
+
+
+               else if( strips_items==2 && bukels_imtems==1)
+               {
+                if( checkproduct==6 )    
+
+                  {
+                     
+                    var tooltiptext = "please Select 1 more strap and 2 more Buckles ";
+                    $("#tooltip2").show();
+                     $(".tooltiptext").html(tooltiptext);
+                  }
+                  else
+                  {
+                   
+                    var tooltiptext = "please Select 1 more strap and 1 more Buckle ";
+                    $("#tooltip2").show();
+                     $(".tooltiptext").html(tooltiptext);
+                  }
+
+            }
+
+
+
+               else if( strips_items==2 && bukels_imtems==2)
+            {
+               if( checkproduct==6 )    
+
+                  {
+                     
+                    var tooltiptext = "please Select 1 more strap and 1 more Buckle ";
+                    $("#tooltip2").show();
+                     $(".tooltiptext").html(tooltiptext);
+                  }
+                  else
+                  {
+                     
+                    var tooltiptext = "please Select 1 more strap or 1 more Buckle ";
+                    $("#tooltip2").show();
+                     $(".tooltiptext").html(tooltiptext);
+                  }
+            }
+
+
+
+               else if( strips_items==0 && bukels_imtems==2)
+            {
+                 if( checkproduct==6 )    
+
+                  {
+                    var tooltiptext = "please Select 3 straps and 1 more Buckle ";
+                    $("#tooltip2").show();
+                     $(".tooltiptext").html(tooltiptext);
+                  }
+                  else
+                  {
+                  var tooltiptext = "please Select 3 straps ";
+                    $("#tooltip2").show();
+                     $(".tooltiptext").html(tooltiptext);
+                  }
+            }
+
+
+
+               else if( strips_items==1 && bukels_imtems==2)
+              {
+                 if( checkproduct==6 )    
+
+                  {
+                    var tooltiptext = "please Select 2 more straps and 1 more Buckle ";
+                    $("#tooltip2").show();
+                     $(".tooltiptext").html(tooltiptext);
+                  }
+                  else
+                  {
+                  var tooltiptext = "please Select 2 more straps ";
+                    $("#tooltip2").show();
+                     $(".tooltiptext").html(tooltiptext);
+
+                  }
+               }
+
+
+
+               else if( strips_items==3 && bukels_imtems==0)
+            {
+
+              if( checkproduct==6 )    
+
+                  {
+                   var tooltiptext = " please Select 3 Buckles";
+                    $("#tooltip2").show();
+                     $(".tooltiptext").html(tooltiptext);
+                  }
+               else
+                  {
+                   var tooltiptext = " please Select 2 Buckles ";
+                    $("#tooltip2").show();
+                     $(".tooltiptext").html(tooltiptext);
+                  }
+            }
+               else if( strips_items==0 && bukels_imtems==3)
+            {
+
+               if( checkproduct==6 )    
+
+                  {
+                   var tooltiptext = " please Select 3 straps";
+                    $("#tooltip2").show();
+                     $(".tooltiptext").html(tooltiptext);
+                  }
+                  else
+                  {
+                   var tooltiptext = "please Select 2 straps ";
+                    $("#tooltip2").show();
+                     $(".tooltiptext").html(tooltiptext);
+                  }
+            }
+
+
+
+               else if( strips_items==3 && bukels_imtems==1)
+            {
+
+               if( checkproduct==6 )    
+
+                  {
+
+                     var tooltiptext = " please Select 2 more Buckles";
+                    $("#tooltip2").show();
+                     $(".tooltiptext").html(tooltiptext);
+
+                  }
+                  else
+                  {
+                   var tooltiptext = " please Select 1 more Buckle";
+                    $("#tooltip2").show();
+                     $(".tooltiptext").html(tooltiptext);
+                  }
+
+            }
+
+            else if( strips_items==1 && bukels_imtems==3)
+            {
+
+                if( checkproduct==6 )    
+
+                  {
+
+                     var tooltiptext = " please Select 2 more straps";
+                    $("#tooltip2").show();
+                     $(".tooltiptext").html(tooltiptext);
+
+                  }
+                  else
+                  {
+                   var tooltiptext = " please Select 1 more strap";
+                    $("#tooltip2").show();
+                     $(".tooltiptext").html(tooltiptext);
+                  }
+            }
+
+            else         
+            {
+                 if( checkproduct==6 )    
+
+                 {
+
+                     if( strips_items==3 && bukels_imtems==2)
+                     {
+                     var tooltiptext = " please Select 1 more Buckle";
+                       $("#tooltip2").show();
+                     $(".tooltiptext").html(tooltiptext);
+                     }
+                     else if( strips_items==2 && bukels_imtems== 3)
+                     {
+                     var tooltiptext = "please Select 1 more strap ";
+                       $("#tooltip2").show();
+                     $(".tooltiptext").html(tooltiptext);
+                     }
+                      else if( strips_items==3 && bukels_imtems== 3)
+                     {
+                     $(".tooltiptext").hide();
+                     }
+                 }
+              else
+                {
+                      if( checkproduct==5 )    
+                      {
+                        if( strips_items==3 && bukels_imtems==2)
+                           {
+                            $(".tooltiptext").hide();
+                           }
+                          else if( strips_items==2 && bukels_imtems== 3)
+                           {
+                            $(".tooltiptext").hide();
+                           }
+
+                       }
+              }
+            }
+
+
+
+
+            
+
+               
+
+             //$("#tooltip2").hide();
+
+
+
+            e.stopPropagation();   
+
+          }                     
+          );
+}
+    
+else
+{
+    
+    
+    // desktop code 
+    
+  $("button#atc_btn").hover(function(){
+   // $("button#atc_btn, button#atc_btn1").on('hover',function(){
+    var item1 = $("#play_holder0").children().length;
+    var strips_items = item1;
+   var checkproduct =  $(this).attr('data-count');
+    var item2 = $("#play_holder1").children().length;
+      var bukels_imtems = item2;
+     $("#tooltip1").show();
+    if(strips_items==0 && bukels_imtems==0 )
+    {
+      
+       if( checkproduct==6 )    
+      
+          {
+            var tooltiptext = "please Select 3 straps and 3 Buckles ";
+          }
+         else
+          {
+           var tooltiptext = "please Select 3 straps and 2 Buckles";
+          }
+      
+    }
+    
+    else if( strips_items==1 && bukels_imtems==0)
+    {
+       if( checkproduct==6 )    
+      
+          {
+            var tooltiptext = "please Select 2 more straps and 3 Buckles ";
+          }
+         else
+          {
+         var tooltiptext = "please Select 2 More straps and 2 Buckles ";
+            
+          }
+    }
+    
+    
+     else if( strips_items==0 && bukels_imtems==1)
+    {
+        if( checkproduct==6 )    
+      
+          {
+            var tooltiptext = "please Select 3 straps and 2 more Buckles ";
+          }
+         else
+          {
+          var tooltiptext = "please Select 3 straps And 1 more Buckle ";
+          }
+    }
+    
+    
+    
+      else if( strips_items==1 && bukels_imtems==1)
+    {
+        if( checkproduct==6 )    
+          {
+            var tooltiptext = "please Select 2 more straps and 2 more Buckles ";
+          }
+         else
+          {
+         var tooltiptext = "please Select 2 more straps And 1 more Buckle ";
+          }
+    } 
+    
+    
+    
+    
+       else if( strips_items==2 && bukels_imtems==0)
+    {
+        if( checkproduct==6 )    
+      
+          {
+            var tooltiptext = "please Select 1 more strap and 3 Buckles ";
+          }
+          else
+          {
+      
+           var tooltiptext = "please Select 1 more strap and 2 Buckles ";
+          }
+    }
+    
+    
+    
+       else if( strips_items==2 && bukels_imtems==1)
+       {
+        if( checkproduct==6 )    
+      
+          {
+            var tooltiptext = "please Select 1 more strap and 2 more Buckles ";
+          }
+          else
+          {
+            var tooltiptext = "please Select 1 more strap and 1 more Buckle ";
+          }
+       
+    }
+    
+    
+    
+       else if( strips_items==2 && bukels_imtems==2)
+    {
+       if( checkproduct==6 )    
+      
+          {
+            var tooltiptext = "please Select 1 more strap and 1 more Buckle ";
+          }
+          else
+          {
+            var tooltiptext = "please Select 1 more strap or 1 more Buckle ";
+          }
+    }
+    
+    
+     
+       else if( strips_items==0 && bukels_imtems==2)
+    {
+         if( checkproduct==6 )    
+      
+          {
+            var tooltiptext = "please Select 3 straps and 1 more Buckle ";
+          }
+          else
+          {
+          var tooltiptext = "please Select 3 straps ";
+          }
+    }
+    
+    
+    
+       else if( strips_items==1 && bukels_imtems==2)
+      {
+         if( checkproduct==6 )    
+      
+          {
+            var tooltiptext = "please Select 2 more straps and 1 more Buckle ";
+          }
+          else
+          {
+          var tooltiptext = "please Select 2 more straps ";
+            
+          }
+       }
+    
+    
+    
+       else if( strips_items==3 && bukels_imtems==0)
+    {
+      
+      if( checkproduct==6 )    
+      
+          {
+           var tooltiptext = " please Select 3 Buckles";
+          }
+       else
+          {
+           var tooltiptext = " please Select 2 Buckles ";
+          }
+    }
+       else if( strips_items==0 && bukels_imtems==3)
+    {
+      
+       if( checkproduct==6 )    
+      
+          {
+           var tooltiptext = " please Select 3 straps";
+          }
+          else
+          {
+           var tooltiptext = "please Select 2 straps ";
+          }
+    }
+    
+    
+    
+       else if( strips_items==3 && bukels_imtems==1)
+    {
+        
+       if( checkproduct==6 )    
+      
+          {
+            
+             var tooltiptext = " please Select 2 more Buckles";
+             
+          }
+          else
+          {
+           var tooltiptext = " please Select 1 more Buckle";
+          }
+       
+    }
+    
+    else if( strips_items==1 && bukels_imtems==3)
+    {
+      
+        if( checkproduct==6 )    
+      
+          {
+            
+             var tooltiptext = " please Select 2 more straps";
+             
+          }
+          else
+          {
+           var tooltiptext = " please Select 1 more strap";
+          }
+    }
+   
+    else         
+    {
+         if( checkproduct==6 )    
+      
+         {
+            
+             if( strips_items==3 && bukels_imtems==2)
+             {
+             var tooltiptext = " please Select 1 more Buckle";
+             }
+             else if( strips_items==2 && bukels_imtems== 3)
+             {
+             var tooltiptext = "please Select 1 more strap ";
+             }
+              else if( strips_items==3 && bukels_imtems== 3)
+             {
+             $(".tooltiptext").hide();
+             }
+         }
+      else
+      {
+              if( checkproduct==5 )    
+              {
+                if( strips_items==3 && bukels_imtems==2)
+                   {
+                    $(".tooltiptext").hide();
+                   }
+                  else if( strips_items==2 && bukels_imtems== 3)
+                   {
+                    $(".tooltiptext").hide();
+                   }
+
+             }
+      }
+    }
+    
+     
+    
+    
+     $(".tooltiptext").html(tooltiptext);
+
+ 
+      },function(){
+
+       if($(window).width() < 768)
+          {
+            $("#tooltip2").hide();
+
+          }
+          else
+          {
+      $("#tooltip1").hide();
+
+          }   
+
+      });
+}
+  });
+  
+  
+
+  
+function myEnterFunction() {
+  if ($('#atc_btn').hasClass('hidden'))
+       {
+  
+       
+  var item1 = $("#play_holder0").children().length;
+            var strips_items = item1;
+           var checkproduct =  $(this).attr('data-count');
+            var item2 = $("#play_holder1").children().length;
+              var bukels_imtems = item2;
+              $("#tooltip1").show();
+           
+            if(strips_items==0 && bukels_imtems==0 )
+            {
+
+               if( checkproduct==6 )    
+
+                  {
+                    var tooltiptext = "please Select 3 straps and 3 Buckles ";
+                    $("#tooltip2").show();
+                     $(".tooltiptext").html(tooltiptext);
+                  }
+                 else
+                  {
+                    
+                   var tooltiptext = "please Select 3 straps and 2 Buckles";
+                    $("#tooltip2").show();
+                     $(".tooltiptext").html(tooltiptext);
+                  }
+
+            }
+
+            else if( strips_items==1 && bukels_imtems==0)
+            {
+               if( checkproduct==6 )    
+
+                  {
+                   
+                    var tooltiptext = "please Select 2 more straps and 3 Buckles ";
+                    $("#tooltip2").show();
+                     $(".tooltiptext").html(tooltiptext);
+                  }
+                 else
+                  {
+                   
+                 var tooltiptext = "please Select 2 More straps and 2 Buckles ";
+                    $("#tooltip2").show();
+                     $(".tooltiptext").html(tooltiptext);
+
+                  }
+            }
+
+
+             else if( strips_items==0 && bukels_imtems==1)
+            {
+                if( checkproduct==6 )    
+
+                  {
+                    
+                    var tooltiptext = "please Select 3 straps and 2 more Buckles ";
+                    $("#tooltip2").show();
+                     $(".tooltiptext").html(tooltiptext);
+                  }
+                 else
+                  {
+                    
+                  var tooltiptext = "please Select 3 straps And 1 more Buckle ";
+                    $("#tooltip2").show();
+                     $(".tooltiptext").html(tooltiptext);
+                  }
+            }
+
+
+
+              else if( strips_items==1 && bukels_imtems==1)
+            {
+                if( checkproduct==6 )    
+                  {
+                    
+                    var tooltiptext = "please Select 2 more straps and 2 more Buckles ";
+                    $("#tooltip2").show();
+                     $(".tooltiptext").html(tooltiptext);
+                  }
+                 else
+                  {
+                  
+                 var tooltiptext = "please Select 2 more straps And 1 more Buckle ";
+                    $("#tooltip2").show();
+                     $(".tooltiptext").html(tooltiptext);
+                  }
+            } 
+
+
+
+
+               else if( strips_items==2 && bukels_imtems==0)
+            {
+                if( checkproduct==6 )    
+
+                  {
+                    
+                    var tooltiptext = "please Select 1 more strap and 3 Buckles ";
+                    $("#tooltip2").show();
+                     $(".tooltiptext").html(tooltiptext);
+                    
+                  }
+                  else
+                  {
+                    
+                   var tooltiptext = "please Select 1 more strap and 2 Buckles ";
+                    $("#tooltip2").show();
+                     $(".tooltiptext").html(tooltiptext);
+                  }
+            }
+
+
+
+               else if( strips_items==2 && bukels_imtems==1)
+               {
+                if( checkproduct==6 )    
+
+                  {
+                     
+                    var tooltiptext = "please Select 1 more strap and 2 more Buckles ";
+                    $("#tooltip2").show();
+                     $(".tooltiptext").html(tooltiptext);
+                  }
+                  else
+                  {
+                   
+                    var tooltiptext = "please Select 1 more strap and 1 more Buckle ";
+                    $("#tooltip2").show();
+                     $(".tooltiptext").html(tooltiptext);
+                  }
+
+            }
+
+
+
+               else if( strips_items==2 && bukels_imtems==2)
+            {
+               if( checkproduct==6 )    
+
+                  {
+                     
+                    var tooltiptext = "please Select 1 more strap and 1 more Buckle ";
+                    $("#tooltip2").show();
+                     $(".tooltiptext").html(tooltiptext);
+                  }
+                  else
+                  {
+                     
+                    var tooltiptext = "please Select 1 more strap or 1 more Buckle ";
+                    $("#tooltip2").show();
+                     $(".tooltiptext").html(tooltiptext);
+                  }
+            }
+
+
+
+               else if( strips_items==0 && bukels_imtems==2)
+            {
+                 if( checkproduct==6 )    
+
+                  {
+                    var tooltiptext = "please Select 3 straps and 1 more Buckle ";
+                    $("#tooltip2").show();
+                     $(".tooltiptext").html(tooltiptext);
+                  }
+                  else
+                  {
+                  var tooltiptext = "please Select 3 straps ";
+                    $("#tooltip2").show();
+                     $(".tooltiptext").html(tooltiptext);
+                  }
+            }
+
+
+
+               else if( strips_items==1 && bukels_imtems==2)
+              {
+                 if( checkproduct==6 )    
+
+                  {
+                    var tooltiptext = "please Select 2 more straps and 1 more Buckle ";
+                    $("#tooltip2").show();
+                     $(".tooltiptext").html(tooltiptext);
+                  }
+                  else
+                  {
+                  var tooltiptext = "please Select 2 more straps ";
+                    $("#tooltip2").show();
+                     $(".tooltiptext").html(tooltiptext);
+
+                  }
+               }
+
+
+
+               else if( strips_items==3 && bukels_imtems==0)
+            {
+
+              if( checkproduct==6 )    
+
+                  {
+                   var tooltiptext = " please Select 3 Buckles";
+                    $("#tooltip2").show();
+                     $(".tooltiptext").html(tooltiptext);
+                  }
+               else
+                  {
+                   var tooltiptext = " please Select 2 Buckles ";
+                    $("#tooltip2").show();
+                     $(".tooltiptext").html(tooltiptext);
+                  }
+            }
+               else if( strips_items==0 && bukels_imtems==3)
+            {
+
+               if( checkproduct==6 )    
+
+                  {
+                   var tooltiptext = " please Select 3 straps";
+                    $("#tooltip2").show();
+                     $(".tooltiptext").html(tooltiptext);
+                  }
+                  else
+                  {
+                   var tooltiptext = "please Select 2 straps ";
+                    $("#tooltip2").show();
+                     $(".tooltiptext").html(tooltiptext);
+                  }
+            }
+
+
+
+               else if( strips_items==3 && bukels_imtems==1)
+            {
+
+               if( checkproduct==6 )    
+
+                  {
+
+                     var tooltiptext = " please Select 2 more Buckles";
+                    $("#tooltip2").show();
+                     $(".tooltiptext").html(tooltiptext);
+
+                  }
+                  else
+                  {
+                   var tooltiptext = " please Select 1 more Buckle";
+                    $("#tooltip2").show();
+                     $(".tooltiptext").html(tooltiptext);
+                  }
+
+            }
+
+            else if( strips_items==1 && bukels_imtems==3)
+            {
+
+                if( checkproduct==6 )    
+
+                  {
+
+                     var tooltiptext = " please Select 2 more straps";
+                    $("#tooltip2").show();
+                     $(".tooltiptext").html(tooltiptext);
+
+                  }
+                  else
+                  {
+                   var tooltiptext = " please Select 1 more strap";
+                    $("#tooltip2").show();
+                     $(".tooltiptext").html(tooltiptext);
+                  }
+            }
+
+            else         
+            {
+                 if( checkproduct==6 )    
+
+                 {
+
+                     if( strips_items==3 && bukels_imtems==2)
+                     {
+                     var tooltiptext = " please Select 1 more Buckle";
+                       $("#tooltip2").show();
+                     $(".tooltiptext").html(tooltiptext);
+                     }
+                     else if( strips_items==2 && bukels_imtems== 3)
+                     {
+                     var tooltiptext = "please Select 1 more strap ";
+                       $("#tooltip2").show();
+                     $(".tooltiptext").html(tooltiptext);
+                     }
+                      else if( strips_items==3 && bukels_imtems== 3)
+                     {
+                     $(".tooltiptext").hide();
+                     }
+                 }
+              else
+                {
+                      if( checkproduct==5 )    
+                      {
+                        if( strips_items==3 && bukels_imtems==2)
+                           {
+                            $(".tooltiptext").hide();
+                           }
+                          else if( strips_items==2 && bukels_imtems== 3)
+                           {
+                            $(".tooltiptext").hide();
+                           }
+
+                       }
+              }
+            }
+      }
+else
+  
+       {
+  
+       }
+}
+  
+  function mymouseoutFunction() {
+    
+   $(".tooltiptext").hide();
+  }
+  
+
+  
+  
+  function myEnter_original_Function() {
+  if ($('#atc_btn').hasClass('hidden'))
+       {
+         
+       }
+    else
+    {
+      
+      $('form[action="/cart/add"]' ).submit();
+    }
+    
+  }
+  </script>
+{% render 'nestedcode-new' %}

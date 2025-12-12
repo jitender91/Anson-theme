@@ -1,0 +1,378 @@
+<!--  sections/women.liquid  -->
+<style>
+  .beltStrapButton.filter.all {
+    display: none;
+}
+div#tab-sizes {
+    display: none;
+}
+.beltStrapButton.filter.vegan {
+    display: none;
+}
+</style>
+ {% assign current_variant = product.selected_or_first_available_variant %}
+<link rel="stylesheet" type="text/css" href="{{ 'jquery.lightbox.css' | asset_url }}">
+<script type="text/javascript" src="{{ 'jquery.lightbox.js' | asset_url }}" defer ></script>
+<div class="page-width">
+    {% assign title = "Build Your Women's Box Set" %}
+    {% assign description = 'Choose 3 straps and 2 buckles (or vice versa).' %}
+    {% assign product = all_products['womens-box-set-early-bfcm'] %}
+    {% if page.handle contains 'gift-box' or product.handle contains 'womens-box-set-early-bfcm' %}
+           <div class="complete-belt-hero">
+     <img data-src="https://cdn.shopify.com/s/files/1/0216/8904/files/women-box-set-min.png?v=1732219976" class="desktop-only ab-lazyloaded lazy2 lazy3" />
+        <img data-src="https://cdn.shopify.com/s/files/1/0216/8904/files/bfwomenmobilebs.png?v=1732130847" class="mobile-only ab-lazyloaded lazy2 lazy3" />
+      
+             <style>
+            .complete-belt-hero{
+                position: relative;
+            }
+            .complete-belt-hero img{
+                vertical-align: top;
+            }
+        </style>
+    </div>
+          
+            <style>
+                .complete-belt-hero{
+                    position: relative;
+                }
+                .complete-belt-hero img{
+                    vertical-align: top;
+                }
+                .complete-belt-hero .hero-content{
+                    width: 100%;
+                    max-width: 400px;
+                    text-align: center;
+                    position: absolute;
+                    top: 0;
+                    bottom: 0;
+                    left: 10%;
+                    display: flex;
+                    align-content: center;
+                    justify-content: center;
+                    flex-wrap: wrap;
+                    letter-spacing: 0;
+                }
+                .complete-belt-hero .hero-content h4 {
+                    font-size: 2rem;
+                    font-weight: 400;
+                    letter-spacing: 0;
+                    margin: 0;
+                }
+                .complete-belt-hero .hero-content p{
+                    margin: 0;
+                    font-weight: 700;
+                    font-size: 2rem;
+                    letter-spacing: 0;
+                }
+                .complete-belt-hero .hero-content p span{
+                    margin-left: 10px;
+                }
+                @media screen and (max-width: 990px){
+                    .complete-belt-hero{
+                        margin: 0 -15px;
+                    }
+                    .complete-belt-hero .hero-content{
+                        justify-content: center;
+                        left: 15px;
+                        max-width: 250px;
+                        text-align: center;
+                    }
+                  div#shopify-section-women {
+    margin-top: 0px !important;
+    padding-top: 0px !important;
+}
+                }
+                @media screen and (max-width: 767px){
+                    .complete-belt-hero .hero-content{
+                        max-width: 180px;
+                    }
+                    .complete-belt-hero .hero-content h4,.complete-belt-hero .hero-content p{
+                        font-size: 19px;
+                    }
+                }
+            </style>
+       
+    {% endif %}
+    <div class="accordion-title">
+        <h1>{{ title }}</h1>
+        <div class="link">
+            <a href="/products/box-set">Want a Men's Box Set?</a>
+        </div>
+        {% if product.metafields.stamped.reviews_count and product.metafields.stamped.reviews_count != "0" %}
+            <div class="star-rating"><span class="stamped-product-reviews-badge stamped-main-badge" data-id="{{ product.id }}" data-product-sku="{{ product.handle }}" data-product-title="{{product.title}}" data-product-type="{{product.type}}" style="display: block;text-align:center;">{{ product.metafields.stamped.badge }}</span></div>
+        {% endif %}
+        <p class="decription">{{ description }}</p>
+      {% render 'preview-possible-combinations' %}
+    </div>
+
+    <div class="accordionMain">
+        <!-- Step 1 Stuff -->
+        <div id="tab-sizes" class="tab main">
+            <input id="tab-one" class="checkVisibility" type="checkbox" name="tabs2" checked>
+            <label for="tab-one"><span class="stepWeight">Step 1.</span> Choose Belt Width</label>
+            <section id="sizes" class="tab-content">
+                <div class="size-box" data-section="sizes" data-next="straps">
+                    <div class="btns">
+                        <div class="option addButton beltSizeButton 1-25 selectedSize size-highlight" data-filter="1-25" data-value="1.25" data-option="width">1.25"</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Step 2 Stuff -->
+        <div id="tab-straps" class="tab main">
+            <input id="tab-two" class="tabInput checkVisibility" type="checkbox" name="tabs2" checked>
+            <label for="tab-two">
+                <span class="stepWeight">Step 1.</span>Choose Straps
+            </label>
+            <section id="straps" class="tab-content tabTwoContent" data-section="straps"  data-next="buckles">
+              <div class="w100 center" style="margin-bottom: 15px;font-size: 14px;">
+                       (One size fits most - 16"-50" waist size. <a href="#myModal555" id="buckles_open_modal" class="open_modal width-link" data-toggle="modal">See how</a>)
+                    </div>
+                <div class="beltStrapButton filter active" data-type="all">
+                    <p>All Straps</p>
+                </div>
+                {% for tag in collections['women-straps'].all_tags %}
+                    {% unless tag contains 'crocodile' or tag contains 'calfskin' or tag contains 'strap2' or tag contains 'strap1'%}
+                        {% if tag contains 'type_'%}
+                            {% assign t = tag | split: 'type_' %}
+                            <div class="beltStrapButton filter {{ t | last }}" data-type="{{ t | last }}">
+                                <p>{{ t | last | replace: '_', ' '}}</p>
+                            </div>
+                        {% endif %}
+                    {% endunless %}
+                {% endfor %}
+                <div class="tab-pro-content itemSelectWrapper">
+                    <div class="tab-pro-content-wrap focusArea" >
+                        {% paginate collections['women-straps'].products by 500 %}
+                            {% for strap in collections['women-straps'].products %}
+                                {% assign dt = false %}
+                                {% assign dt = '' %}
+                                {% assign size = '' %}
+                                {% for tag in strap.tags %}
+                                    {% unless tag contains 'crocodile' %}
+                                        {% if tag contains 'type_' %}
+                                            {% capture type %} {{tag | split: 'type_' | last}}{% endcapture %}
+                                            {% assign dt = dt | append: type %}
+                                        {%endif%}
+                                    {% endunless %}
+                                    {% if tag contains 'size_' %}
+                                        {% capture s %} {{tag | split: 'size_' | last}}{% endcapture %}
+                                        {% assign size = size | append: s %}
+                                    {%endif%}
+                                {%endfor%}
+                                {% assign count_strap = strap.variants.first.inventory_quantity %}
+                              {% if count_strap > 0 %}
+                            {% unless strap.title contains 'Crocodile' or strap.title contains 'Italian' or strap.title contains 'Dark Brown Calfskin' or strap.handle == 'limited-edition-drop-1-1-5-blazin-saddle-tan-vegetable-tanned-buffalo-leather-strap'  or strap.handle == 'brown-buffalo-vegetable-tanned-leather-with-a-traditional-in-gunmetal-buckle-1-2-5' or strap.handle == 'brown-buffalo-vegetable-tanned-leather-with-a-traditional-in-gunmetal-buckle-1-2-5-6' or strap.handle == 'top-10-1-5-buckle-pairings' or strap.handle == 'limited-edition-basil-buffalo-vegetable-tanned-leather-strap' or strap.handle == 'macchiato-mico-suede-strap' or strap.handle == '1-25-quot-white-microfiber-strap' or strap.handle == 'limited-edition-basil-buffalo-vegetable-tanned-leather-strap' or strap.handle == 'macchiato-mico-suede-strap' or strap.handle == 'blackened-blue-marbled-buffalo-leather-strap'%}
+                                    {% assign productTags = strap.tags | join: ', ' %}
+                                    <div class="{% if count_strap < 1 %} out-stock{% endif %} item strap {{ strap.title | replace: '1.25"','' | replace: '1.5"',''  | handleize }}{%if dt%} {{dt}}{%endif%}{%if size %} {{ size }}{%endif%} bg-img ab-lazyload" style="background-image:url({{ strap.featured_image.src | img_url: 'grande' }});">
+                                        <div class="overlay {% if strap.metafields.custom.addon_product_price != blank %} addon-Icon{% endif %}">
+                                            <div class="topBarStuff">
+                                                <div id="basic_{{strap.handle }}">
+                                                    {% for imagees in strap.images %}
+                                                        {% if forloop.first == true %}
+                                                            <a class="magnify ress zoom icon_image" href="{{ imagees.src | product_img_url: 'original' }}" data-lightbox="gallery-{{strap.handle }}"><img class="ab-lazyload" src="{{ 'blackMag.png' |asset_url }}" /></a>
+                                                        {% else %}
+                                                            <a href="{{ imagees.src | product_img_url: 'original' }}" data-lightbox="gallery-{{strap.handle }}"></a>
+                                                        {% endif %}
+                                                    {% endfor %}
+                                                </div>
+                                                <script type="lazyload2">
+                                                    // Initiate Lightbox
+                                                    $(function() {
+                                                        $('#basic_{{strap.handle }} a').lightbox();
+                                                    });
+                                                </script>
+                                              {% if strap.metafields.custom.addon_product_price != blank %}
+                                            {% assign input_string =  strap.metafields.custom.addon_product_price %}
+                                            {% assign parts = input_string | split: '+$' %}
+                                            {% assign AddonPrice = parts.last %}
+                                              {%  endif %}
+                                                <div class="status"><img class="add-item enabled ab-lazyload" src="{{ 'blackCheck.png' | asset_url }}" data-thumbnail="{{ strap.featured_image.src | img_url: 'medium' }}" data-type="straps" data-name="{{ strap.title | replace: '1.25"','' | replace: '1.5"',''  }}" data-handle="{{ strap.title | replace: '1.25"','' | replace: '1.5"',''  | handleize }}" {% if strap.metafields.custom.addon_product_price != blank %} data-AddOnPrice="{{ AddonPrice}}" {% endif %} {% if strap.metafields.custom.addon != blank %} data-AddOn="{{ strap.metafields.custom.addon }}" {% endif %}></div>
+                                            </div>
+                                            <div class="strapTitleGrid">{{ strap.title | replace: '1.25"','' | replace: '1.5"','' | replace: 'Strap', '' }}</div>
+                                            <div class="selector">
+                                                {% if count_strap < 1 %}
+                                                    <div class="add-item-er enabled" data-aavailable="out-of-stock" >OUT OF STOCK</div>
+                                                {% else %}
+                                                   {% if strap.metafields.custom.addon_product_price != blank %} <div class="addonTooltip" style="display:none"> PREMIUM LEATHER STRAP +$4</div>{% endif %}
+                                                    <div {% if strap.metafields.custom.addon != blank %} data-AddOn="{{ strap.metafields.custom.addon }}" {% endif %} dataAddon="{% if strap.metafields.custom.addon_product_price != blank %} {{ strap.metafields.custom.addon_product_price }} {% endif %}" class="add-item enabled{% if strap.metafields.custom.addon_product_price != blank %} ADDDON{% endif %}" {% if strap.metafields.custom.addon_product_price != blank %} data-AddOnPrice="{{ AddonPrice}}" {% endif %} data-sku="{{ strap.variants[0].sku }}" data-thumbnail="{{ strap.featured_image.src | img_url: 'medium' }}" data-type="straps" data-name="{{ strap.title | replace: '1.25"','' | replace: '1.5"',''  }}" data-handle="{{ strap.title | replace: '1.25"','' | replace: '1.5"',''  | handleize }}">ADD</div>
+                                                {% endif %}                                        
+                                            </div>
+                                        </div>
+                                    </div>
+                                {% endunless %}
+                                 {% endif %} 
+                            {% endfor %}
+                        {% endpaginate %}
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Step 3 Stuff -->
+        <div id="tab-buckles" class="tab main" >
+            <input id="tab-three" class="tabInput checkVisibility" type="checkbox" name="tabs2" disabled>
+            <label for="tab-three"><span class="stepWeight">Step 2.</span>Choose Buckle{% unless page.handle contains 'complete' or product.handle contains 'complete' %}s{% endunless %}  </label>
+            <section id="buckles" data-section="buckles" class="tab-content tabThreeContent" data-next="review">
+              
+                <div class="beltBuckleButton filter active" data-type="all">
+                    <p>All Buckles</p>
+                </div>
+                {% for tag in collections['women-buckles'].all_tags %}
+                    {% if tag contains 'type_' %}
+                        {% assign t = tag | split: 'type_' %}
+                        <div class="beltBuckleButton filter {{ t | last | replace: '_', ' '}}" data-type="{{ t | last }}">
+                            <p>{{ t | last | replace: '_', ' '}}</p>
+                        </div>
+                    {% endif %}
+                {% endfor %}
+                <div class="tab-pro-content itemSelectWrapper">
+                    <div class="tab-pro-content-wrap focusArea">
+                        {% paginate collections['women-buckles'].products by 500 %}
+                        {% for buckle in collections['women-buckles'].products %}
+                            {% assign dt = '' %}
+                            {% assign size = '' %}
+                            {% for tag in buckle.tags %}
+                                {% if tag contains 'type_' %}
+                                {% capture type %} {{tag | split: 'type_' | last}}{% endcapture %}
+                                {% assign dt = dt | append: type %}
+                                {%endif%}
+                                {% if tag contains 'size_' %}
+                                {% capture s %} {{tag | split: 'size_' | last}}{% endcapture %}
+                                {% assign size = size | append: s %}
+                                {%endif%}
+                                {%endfor%}
+                                {% assign count_buckle = buckle.variants.first.inventory_quantity %}
+                                      {% if count_buckle > 0 %}
+                                {% if buckle.title contains 'Traditional' %}   
+                                  
+                                 {% capture handleCreated %}{{ buckle.title | replace: '1.25"','' | replace: '1.5"','' | handleize | append: '-womens'}}{% endcapture %}
+
+                                  {% else %}
+                                  
+                                {% capture handleCreated %}{{ buckle.title | replace: '1.25"','' | replace: '1.5"','' | handleize }}{% endcapture %}
+
+                                  {% endif %}
+                          
+                                <div class="{% if count_buckle < 1 %} out-stock{% endif %} item buckle {{ handleCreated }}{%if dt%} {{dt}}{%endif%}{%if size %} {{ size }}{%endif%} bg-img ab-lazyload" style="background-image:url({{ buckle.featured_image.src | img_url: 'grande' }})">
+                                    <div class="overlay">
+                                        <div class="topBarStuff">
+                                            
+                                            <div id="basic_{{buckle.handle }}">
+                                                {% for imagee in buckle.images %}
+                                                    {% if forloop.first == true %}
+                                                        <a class="magnify ress zoom icon_image" href="{{ imagee.src | product_img_url: 'original' }}" data-lightbox="gallery-{{buckle.handle }}"> <img class="ab-lazyload" src="{{ 'blackMag.png' |asset_url }}" /></a>
+                                                    {% else %}
+                                                        <a href="{{ imagee.src | product_img_url: 'original' }}" data-lightbox="gallery-{{buckle.handle }}"></a>
+                                                    {% endif %}
+                                                {% endfor %}
+                                            </div>
+                                            <script type="lazyload2">
+                                                // Initiate Lightbox
+                                                $(function() {
+                                                    $('#basic_{{buckle.handle }} a').lightbox();
+                                                });
+                                            </script>                                            
+                                            <div class="status"><img class="add-item enabled ab-lazyload" src="{{ 'blackCheck.png' | asset_url }}" data-type="buckles" data-name="{{ buckle.title | replace: '1.25"','' | replace: '1.5"',''  }}" data-handle="{{ handleCreated }}"></div>
+                                        </div>
+                                        <div class="strapTitleGrid">{{ buckle.title | replace: '1.25"','' | replace: '1.5"','' | replace: 'Buckle', ''  }}</div>
+                                        <div class="selector">
+                                            {% if count_buckle < 1 %}
+                                                <div class="add-item-er enabled" data-aavailable="out-of-stock" >OUT OF STOCK</div>
+                                            {% else %}
+                                                <div class="add-item enabled" data-sku="{{ buckle.variants[0].sku }}" data-thumbnail="{{ buckle.featured_image.src | img_url: 'medium' }}" data-type="buckles" data-name="{{ buckle.title | replace: '1.25"','' | replace: '1.5"',''  }}" data-handle="{{ handleCreated }}">
+                                                ADD</div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                       {% endif %}
+                            {% endfor %}
+                        {% endpaginate %}
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Step 4 Stuff -->       
+        <div id="tab-review" class="tab main tab-review">
+            <input id="tab-four" type="checkbox" name="tabs2" disabled>
+            <label for="tab-four"><span class="stepWeight">Step 3.</span> Add To Cart</label>
+            <section id="review" class="tab-content">
+                <div class="tab-pro-content">
+                    <div class="tab-pro-content-wrap">
+                        {% render 'women-boxset_atc-early-bfcm' %}
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    {% if product.metafields.stamped.reviews_count and product.metafields.stamped.reviews_count != "0" %} 
+        <div id="stamped-main-widget" data-widget-style="standard"data-product-id="{{ product.id }}" data-name="{{ product.title | escape }}" data-url="{{ shop.url }}{{ product.url }}" data-image-url="{{ product.featured_image | product_img_url: "large" |replace: '?', '%3F' | replace: '&','%26'}}" data-description="{{ product.description | escape }}" data-product-sku="{{product.handle}}" data-product-type="{{product.type}}"> 
+            {{ product.metafields.stamped.reviews | replace: 'stamped-lazyload lazyload" style', 'stamped-lazyloaded lazyloaded lazybg" data-style' | replace: ' href="//cdn1.stamped.io/files/widget.min.css"', ' data-href="//cdn1.stamped.io/files/widget.min.css"' | replace: "class='stamped-lazyload'", "class='stamped-lazyloaded lazy2'" | replace: 'src="https://cdn.stamped.io/cdn/images/pixel.png"', "" | replace: 'class="stamped-lazyload" src', 'class="stamped-lazyloaded lazy2 " data-src' }} 
+        </div>
+    {% endif %}
+
+    {% if page.handle contains 'gift' or product.handle contains 'womens-box-set-early-bfcm' %}
+        {% render 'confirmation_box_bfcm' %}
+    {% endif %}
+    {% if page.handle contains 'gift' or product.handle contains 'womens-box-set-early-bfcm' %}
+        <div class="fixed open" id="onesx">            
+            {% assign box = all_products['womens-box-set-early-bfcm'] %}
+            <div class="yourSelectionsWrapper desktopwrap">
+                <div class="yourSelections selections-animation"><span class="selections-text">Your Selections </span><span class="fa fa-caret-up"></span></div>
+                <input type="hidden" name="id" value="{{ box.variants[0].id | replace: "quot", "" }}">
+                <input name="properties[Width]" class="picked-width" type="hidden" value="">
+                <div class="attributes hidden"></div>
+              <span class="dynamicPrice" style="position: absolute;display:none;"></span>
+                <button data-count="5" id="atc_btn" onclick="myPopCheck();" class="desktop-only addToCart AddToCart hidden ajax-submit tooltip" type="submit"  convert-name="with-ajax">Add To Cart
+                <span id="tooltip1" class="tooltiptext">Please Select 2 more straps</span>
+                </button>
+            </div>
+            <div class="steps">
+                <div class="beltWidthWrapper">
+                    <div class="beltWidthTitle">Belt Width:</div>
+                    <div class="beltWidth">
+                        <div class="beltWidthCallout hidden">placeholder</div>
+                    </div>
+                </div>
+                <div class="finalSelection straps">
+                    <div class="finalStrapTitle">Straps:</div>
+                    <div class="tooltip_straps"></div>
+                    <div class="holder" id="play_holder0"></div>
+                </div>
+                <div class="finalSelection buckles">
+                    <div class="finalBuckleTitle">Buckles:</div>
+                    <div class="tooltip_buckles"></div>
+                    <div class="holder" id="play_holder1"></div>
+                </div>
+            </div>
+            <div class="yourCombinationsTitle">
+                <div class="yourSelectionsWrapper tooltip">
+                    <span id="tooltip2" class=" tooltiptext">Please Select 2 more straps</span>
+                    <div class="combo_title yourSelections1">Your Combinations</div>
+                    <button  data-count="5" id="atc_btn1" onclick="myPopCheck();" class="mobile-only addToCart AddToCart hidden ajax-submit " type="button"  convert-name="with-ajax">Add To Cart</button>
+                </div>
+                <div class="combos"></div>
+            </div>
+        </div>
+    {% endif %}
+</div>
+
+{% render 'giftBoxV3-scripts-women-boxset-early-bfcm' %}
+
+<script>
+    $( window ).load(function() {
+        //$('.option.addButton.beltSizeButton.1-25.selectedSize.size-highlight').click();
+        //$('input#tab-two').prop('checked',true);
+        //$('div#onesx').removeClass('open'); 
+        //$('div#onesx').removeClass('closenew');
+    });
+</script>
+
+{% render 'video-completeBelt' %}
+
+{% render 'nestedcode' %}

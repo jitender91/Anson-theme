@@ -1,0 +1,436 @@
+<style>
+  .template-cart button.button.button--tertiary
+  {
+    letter-spacing: 1px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+</style>
+<div class="theiaStickySidebar">
+  <div class="box">
+    {{ 'component-cart.css' | asset_url | stylesheet_tag }}
+    {{ 'component-totals.css' | asset_url | stylesheet_tag }}
+    {{ 'component-price.css' | asset_url | stylesheet_tag }}
+    {{ 'component-discounts.css' | asset_url | stylesheet_tag }}
+    <script src="https://cdn.shopify.com/s/files/1/0216/8904/files/jquery.js?v=1705591181"></script>
+    <script src="https://cdn.shopify.com/s/files/1/0216/8904/files/jquery.stickem.js?v=1705591162"></script>
+    {% assign maxCartprice = 0 %}
+    {%- for item in cart.items -%}
+      {% for variant in item.product.variants %}
+        {% if item.id == variant.id %}
+          {% assign CompareAtPriceWithQty = variant.compare_at_price | times: item.quantity %}
+        {% endif %}
+      {% endfor %}
+      {% assign maxCartprice = maxCartprice | plus: CompareAtPriceWithQty %}
+    {% endfor %}
+    {% render 'custom-klarna-placement-cart' with cart %}
+    <div class="{% if cart == empty %} is-empty{% endif %}" id="main-cart-footer" data-id="{{ section.id }}">
+      <div>
+        <div class="cart__footer">
+          {%- if settings.show_cart_note -%}
+            <cart-note class="cart__note field">
+              <label for="Cart-note">{{ 'sections.cart.note' | t }}</label>
+              <textarea
+                class="text-area field__input"
+                name="note"
+                form="cart"
+                id="Cart-note"
+                placeholder="{{ 'sections.cart.note' | t }}"
+              >{{ cart.note }}</textarea>
+            </cart-note>
+          {%- endif -%}
+
+          <div class="cart__blocks">
+            {% for block in section.blocks %}
+              {%- case block.type -%}
+                {%- when '@app' -%}
+                  {% render block %}
+                {%- when 'subtotal' -%}
+                  <div class="Free_Shipping_Text" style="display:none">
+                    {% assign Free_Shipping_Text = 7000 | minus: cart.total_price %}
+                    {% if Free_Shipping_Text >= 0 %}
+                      {% capture shipping_text %}You are {{Free_Shipping_Text | money}} away from receiving FREE SHIPPING on your order!{% endcapture %}
+                    {% else %}
+                      {% assign shipping_text = 'Congratulations, you qualify for FREE SHIPPING on your order!' %}
+                    {% endif %}
+                    {{ shipping_text }}
+                  </div>
+                  <div class="js-contents" {{ block.shopify_attributes }}>
+                    <div class="totals">
+                      <h2 class="totals__subtotal">{{ 'sections.cart.subtotal' | t }}:</h2>
+                      <div class="total_right">
+                        {% if cart.original_total_price > cart.total_price %}
+                          <del
+                            class="h3 cart__subtotal compare_price"
+                          >
+                            {{- cart.original_total_price | money -}}
+                          </del>
+                        {% else %}
+                          <del
+                            class="h3 cart__subtotal compare_price"
+                          >
+                            {% if maxCartprice > cart.total_price -%}
+                              {%- if maxCartprice != blank %}{{ maxCartprice | money }}{% endif %}
+                            {% endif %}
+                          </del>
+                        {% endif %}
+                        <p class="totals__subtotal-value">{{ cart.total_price | money }}</p>
+                      </div>
+                    </div>
+                    <div>
+                      {%- if cart.cart_level_discount_applications.size > 0 -%}
+                        <ul
+                          class="discounts list-unstyled"
+                          role="list"
+                          aria-label="{{ 'customer.order.discount' | t }}"
+                        >
+                          {%- for discount in cart.cart_level_discount_applications -%}
+                            <li class="discounts__discount discounts__discount--position">
+                              {%- render 'icon-discount' -%}
+                              {{ discount.title }}
+                              (-{{ discount.total_allocated_amount | money }})
+                            </li>
+                          {%- endfor -%}
+                        </ul>
+                      {%- endif -%}
+                    </div>
+                  </div>
+                {%- else -%}
+                  {% if cart.total_price > 3500 %}
+                    <!-- Trigger/Open The Modal -->
+                    <p class="Klarna-afterpay">
+                      or 4 payments of
+                      <span class="Klarna-cart-price">{{ cart.total_price | divided_by: 4 | money }}</span> with
+                      <img src="https://cdn.shopify.com/s/files/1/0216/8904/files/Klarna-Logo.wine_1_2fe0ead6-07a6-41b6-abf8-7a5290411531.png?v=1661546823">
+                      <span id="myBtnkalnaMobile"
+                        ><a href="#ex1" rel="modal:open">
+                          <svg
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                            class="css-1n828gk eanm77i0"
+                            data-comp="Icon StyledComponent "
+                          >
+                            <path d="M12 24C5.4 24 0 18.6 0 12S5.4 0 12 0s12 5.4 12 12-5.4 12-12 12zm0-1.1c6 0 10.9-4.9 10.9-10.9S18 1.1 12 1.1 1.1 6 1.1 12 6 22.9 12 22.9zM9.8 9.3h3.3V18h1.1v.5H9.8V18h1.1V9.8H9.8v-.5zm1.9-1.7c-.8 0-1.4-.6-1.4-1.4s.6-1.4 1.4-1.4c.8 0 1.4.6 1.4 1.4s-.6 1.4-1.4 1.4z"></path>
+                          </svg></a
+                      ></span>
+                    </p>
+                  {% else %}
+                    <p class="Klarna-afterpay">
+                      4 interest-free payments available for orders over $35.
+                      <img src="https://cdn.shopify.com/s/files/1/0216/8904/files/Klarna-Logo.wine_1_2fe0ead6-07a6-41b6-abf8-7a5290411531.png?v=1661546823">
+                      <span id="myBtnkalnaMobile"
+                        ><a href="#ex1" rel="modal:open">
+                          <svg
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                            class="css-1n828gk eanm77i0"
+                            data-comp="Icon StyledComponent "
+                          >
+                            <path d="M12 24C5.4 24 0 18.6 0 12S5.4 0 12 0s12 5.4 12 12-5.4 12-12 12zm0-1.1c6 0 10.9-4.9 10.9-10.9S18 1.1 12 1.1 1.1 6 1.1 12 6 22.9 12 22.9zM9.8 9.3h3.3V18h1.1v.5H9.8V18h1.1V9.8H9.8v-.5zm1.9-1.7c-.8 0-1.4-.6-1.4-1.4s.6-1.4 1.4-1.4c.8 0 1.4.6 1.4 1.4s-.6 1.4-1.4 1.4z"></path>
+                          </svg></a
+                      ></span>
+                    </p>
+                  {% endif %}
+                  <!-- The Modal -->
+                  <div class="cart__ctas" {{ block.shopify_attributes }}>
+                    <noscript>
+                      <button type="submit" class="cart__update-button button button--secondary" form="cart">
+                        {{ 'sections.cart.update' | t }}
+                      </button>
+                    </noscript>
+                    <button
+                      type="submit"
+                      id="checkout"
+                      onclick="loading()"
+                      class="cart__checkout-button button"
+                      name="checkout"
+                      {% if cart == empty %}
+                        disabled
+                      {% endif %}
+                      form="cart"
+                    >
+                      {{ 'sections.cart.checkout' | t }}
+                      <i class="fa-regular fa-lock"></i>
+                    </button>
+                  </div>
+
+                  <div class="mobile-only con-gur-box">
+                    <p class="or-text">or</p>
+                    <a href="/" class="cont-shop">Continue Shopping</a>
+                    <img src="{{ 'gurantee1.png' | asset_url }}">
+                  </div>
+                  <div class="cart-shopping desktop-only">
+                    {% assign last_item = cart.items | first %}
+                    {% if last_item %}
+                      {% if last_item.product.tags contains 'CASSALE' %}
+                        <a href="https://ansonbelt.com/collections/cas-sale" class="link Continue" style="color:#5f497b"
+                          >Continue Shopping</a
+                        >
+                      {% elsif last_item.product.tags contains 'womens-complete-belts-early-bfcm' %}
+                        <a
+                          href="https://ansonbelt.com/products/womens-complete-belts-early-bfcm"
+                          class="link Continue"
+                          style="color:#5f497b"
+                          >Continue Shopping</a
+                        >
+                      {% elsif last_item.product.tags contains 'anson-box-set-early-bfcm' %}
+                        <a
+                          href="https://ansonbelt.com/products/anson-box-set-early-bfcm"
+                          class="link Continue"
+                          style="color:#5f497b"
+                          >Continue Shopping</a
+                        >
+                      {% elsif last_item.product.tags contains 'influencer' %}
+                        <a href="https://ansonbelt.com/products/influencer" class="link Continue" style="color:#5f497b"
+                          >Continue Shopping</a
+                        >
+                      {% elsif last_item.product.tags contains 'gentz' %}
+                        <a href="https://ansonbelt.com/products/gentz" class="link Continue" style="color:#5f497b"
+                          >Continue Shopping</a
+                        >
+                      {% elsif last_item.product.tags contains 'billieboxset' %}
+                        <a
+                          href="https://ansonbelt.com/products/billie-box-set"
+                          class="link Continue"
+                          style="color:#5f497b"
+                          >Continue Shopping</a
+                        >
+                      {% elsif last_item.product.tags contains 'alphamboxset' %}
+                        <a
+                          href="https://ansonbelt.com/products/alpham-box-set"
+                          class="link Continue"
+                          style="color:#5f497b"
+                          >Continue Shopping</a
+                        >
+                      {% elsif last_item.product.tags contains 'mostpopularcompletebelts' %}
+                        <a
+                          href="https://ansonbelt.com/collections/most-popular-complete-belts"
+                          class="link Continue"
+                          style="color:#5f497b"
+                          >Continue Shopping</a
+                        >
+                      {% elsif last_item.product.tags contains 'rmrsboxset' %}
+                        <a
+                          href="https://ansonbelt.com/collections/rmrs-box-set"
+                          class="link Continue"
+                          style="color:#5f497b"
+                          >Continue Shopping</a
+                        >
+                      {% elsif last_item.product.tags contains 'mostpopulargiftboxes' %}
+                        <a
+                          href="https://ansonbelt.com/collections/most-popular-gift-boxes"
+                          class="link Continue"
+                          style="color:#5f497b"
+                          >Continue Shopping</a
+                        >
+                      {% elsif last_item.product.tags contains 'Loops' %}
+                        <a
+                          href="https://ansonbelt.com/collections/metal-loops"
+                          class="link Continue"
+                          style="color:#5f497b"
+                          >Continue Shopping</a
+                        >
+                      {% elsif last_item.product.tags contains 'metal-loops-set-of-3' %}
+                        <a
+                          href="https://ansonbelt.com/products/1-25-metal-loops-set-of-3"
+                          class="link Continue"
+                          style="color:#5f497b"
+                          >Continue Shopping</a
+                        >
+                      {% elsif last_item.product.tags contains 'women-box-set' %}
+                        <a
+                          href="https://ansonbelt.com/products/women-box-set"
+                          class="link Continue"
+                          style="color:#5f497b"
+                          >Continue Shopping</a
+                        >
+                      {% elsif last_item.product.tags contains 'mainBoxSetMen' %}
+                        <a href="https://ansonbelt.com/products/box-set" class="link Continue" style="color:#5f497b"
+                          >Continue Shopping</a
+                        >
+                      {% elsif last_item.product.tags contains 'women-complete-belts' %}
+                        <a
+                          href="https://ansonbelt.com/products/women-complete-belts"
+                          class="link Continue"
+                          style="color:#5f497b"
+                          >Continue Shopping</a
+                        >
+                      {% elsif last_item.product.tags contains 'menscompletebelts' %}
+                        <a
+                          href="https://ansonbelt.com/products/complete-belts"
+                          class="link Continue"
+                          style="color:#5f497b"
+                          >Continue Shopping</a
+                        >
+                      {% elsif last_item.product.tags contains 'newcompletebelts' %}
+                        <a
+                          href="https://ansonbelt.com/products/new-complete-belts"
+                          class="link Continue"
+                          style="color:#5f497b"
+                          >Continue Shopping</a
+                        >
+                      {% elsif last_item.product.tags contains 'invincibeltcompletebelt' %}
+                        <a
+                          href="https://ansonbelt.com/products/invincibelt-complete-belt"
+                          class="link Continue"
+                          style="color:#5f497b"
+                          >Continue Shopping</a
+                        >
+                      {% elsif last_item.product.tags contains 'ecucompletebelts' %}
+                        <a
+                          href="https://ansonbelt.com/products/ecu-complete-belts"
+                          class="link Continue"
+                          style="color:#5f497b"
+                          >Continue Shopping</a
+                        >
+                      {% elsif last_item.product.tags contains 'womenbuckles' %}
+                        <a
+                          href="https://ansonbelt.com/collections/women-buckles"
+                          class="link Continue"
+                          style="color:#5f497b"
+                          >Continue Shopping</a
+                        >
+                      {% elsif last_item.product.tags contains 'complete-belts-early-bfcm' %}
+                        <a
+                          href="https://ansonbelt.com/products/complete-belts-early-bfcm"
+                          class="link Continue"
+                          style="color:#5f497b"
+                          >Continue Shopping</a
+                        >
+                      {% elsif last_item.product.tags contains 'womens-box-set-early-bfcm' %}
+                        <a
+                          href="https://ansonbelt.com/products/womens-box-set-early-bfcm"
+                          class="link Continue"
+                          style="color:#5f497b"
+                          >Continue Shopping</a
+                        >
+                      {% elsif last_item.product.tags contains 'type_buckles' %}
+                        {% if last_item.product.tags contains 'mens' %}
+                          <a
+                            href="https://ansonbelt.com/collections/buckles/size_1-25"
+                            class="link Continue"
+                            style="color:#5f497b"
+                            >Continue Shopping</a
+                          >
+                        {% else %}
+                          <a
+                            href="https://ansonbelt.com/collections/women-buckles/size_1-25"
+                            class="link Continue"
+                            style="color:#5f497b"
+                            >Continue Shopping</a
+                          >
+                        {% endif %}
+                      {% elsif last_item.product.tags contains 'type_straps' %}
+                        {% if last_item.product.tags contains 'mens' %}
+                          <a
+                            href="https://ansonbelt.com/collections/straps/"
+                            class="link Continue"
+                            style="color:#5f497b"
+                            >Continue Shopping</a
+                          >
+                        {% endif %}
+                        {% if last_item.product.tags contains 'girls' -%}
+                          %}
+                          <a
+                            href="https://ansonbelt.com/collections/women-straps/"
+                            class="link Continue"
+                            style="color:#5f497b"
+                            >Continue Shopping</a
+                          >
+                        {% endif %}
+                      {% elsif last_item.product.tags contains 'womenstraps' %}
+                        <a
+                          href="https://ansonbelt.com/collections/women-straps/"
+                          class="link Continue"
+                          style="color:#5f497b"
+                          >Continue Shopping</a
+                        >
+                      {% else %}
+                        <a href="/" class="link Continue" style="color:#5f497b">Continue Shopping</a>
+                      {% endif %}
+                    {% endif %}
+                    <img src="{{ 'available-at-checkout_7.png' | asset_url }}">
+                  </div>
+              {%- endcase -%}
+            {% endfor %}
+            <div id="cart-errors"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="saveditemtitle" id="savelathercontinermobile" style="display:none;">
+      Saved for later (<span class="save_later_count"></span>)
+    </div>
+    <div class="savelather" id="savelatherMobile"></div>
+    {% render 'Savelater' %}
+    <script>
+        document.getElementById('checkout').addEventListener('click', function() {
+          // Redirect to the checkout page
+          window.location.href = '/checkout';
+      });
+    </script>
+    <script>
+      function loading()
+        {
+            $('button#checkout i.fa-regular.fa-lock').addClass('fa-spin');
+        }
+    </script>
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        function isIE() {
+          const ua = window.navigator.userAgent;
+          const msie = ua.indexOf('MSIE ');
+          const trident = ua.indexOf('Trident/');
+
+          return (msie > 0 || trident > 0);
+        }
+
+        if (!isIE()) return;
+        const cartSubmitInput = document.createElement('input');
+        cartSubmitInput.setAttribute('name', 'checkout');
+        cartSubmitInput.setAttribute('type', 'hidden');
+        document.querySelector('#cart').appendChild(cartSubmitInput);
+        document.querySelector('#checkout').addEventListener('click', function(event) {
+          document.querySelector('#cart').submit();
+        });
+      });
+    </script>
+  </div>
+</div>
+
+<script
+  type="text/javascript"
+  src="https://cdn.shopify.com/s/files/1/0216/8904/files/ResizeSensor.js?v=1705593188"
+></script>
+<script
+  type="text/javascript"
+  src="https://cdn.shopify.com/s/files/1/0216/8904/files/theia-sticky-sidebar.min.js?v=1705593188"
+></script>
+<style>
+  .content {float: left;position: relative;}
+  .rightSidebar {float: right;position: relative;}
+</style>
+<script>
+  $('.content, .rightSidebar').theiaStickySidebar({ additionalMarginTop: 30});
+</script>
+{% schema %}
+{
+  "name": "t:sections.main-cart-footer.name",
+  "class": "cart__footer-wrapper rightSidebar",
+  "blocks": [
+    {
+      "type": "subtotal",
+      "name": "t:sections.main-cart-footer.blocks.subtotal.name",
+      "limit": 1
+    },
+    {
+      "type": "buttons",
+      "name": "t:sections.main-cart-footer.blocks.buttons.name",
+      "limit": 1
+    },
+    {
+      "type": "@app"
+    }
+  ]
+}
+{% endschema %}

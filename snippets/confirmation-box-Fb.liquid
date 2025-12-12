@@ -1,0 +1,8 @@
+<div id="popup">
+       {% assign product_test = all_products['test'] %}
+      {% assign current_variant = product_test.selected_or_first_available_variant %}
+  <h1>Do you want to add one more <span id="item"></span> for only <s style="color:#8b9098">   {{ current_variant.compare_at_price | money }} </s> {{ current_variant.price | money }}?</h1>
+  <p class="myfont">(that will give you 9 possible combinations, instead of 6)</p>
+  <p><span id="true">Yes</span><span id="false">No</span></p>
+</div>
+<div id="pageoverlay"></div>

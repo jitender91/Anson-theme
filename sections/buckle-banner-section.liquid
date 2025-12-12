@@ -1,0 +1,104 @@
+<style>
+  ul.thumbnail-list.list-unstyled.slider.slider--mobile.slider--tablet-up [data-media-position="2"] {
+    display: none !important;
+}
+.buckle-banner-section .container {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+.buckle-banner-section .section-content {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    align-items: center;
+}
+.buckle-banner-section .section-content .left-content h2 {
+    font-size: 44px;
+    color: #000000;
+    letter-spacing: 0;
+    margin: 0 0 10px;
+}
+.buckle-banner-section .section-content .left-content p {
+    font-size: 18px;
+    color: #000000;
+    max-width: 600px;
+}
+img {
+    vertical-align: top;
+}
+@media screen and (min-width: 768px){
+	.mobile-image{
+		display: none;
+	}
+}
+@media screen and (max-width: 767px){
+    section.buckle-banner-section {
+        padding: 30px 0;
+    }
+	.desktop-image{
+		display: none;
+	}
+	.buckle-banner-section .section-content{
+	    grid-template-columns: repeat(1, 1fr);
+	}
+	.buckle-banner-section .section-content .left-content p {
+	    font-size: 16px;
+	}
+	.buckle-banner-section .section-content .left-content h2{
+		font-size: 24px;
+	}
+}
+</style>
+
+<section class="buckle-banner-section" style="background-color: {{ section.settings.section_background_color }};">
+	<div class="container">
+		<div class="section-content">
+			<div class="left-content">
+				<h2>{{ section.settings.section_title }}</h2>
+				<p>{{ section.settings.section_details }}</p>
+			</div>
+			<div class="right-content">
+				<img class="desktop-image" src="{{ section.settings.section_desktop_image | image_url }}">
+				<img class="mobile-image" src="{{ section.settings.section_mobile_image | image_url }}">
+			</div>
+		</div>
+	</div>
+</section>
+
+{% schema %}
+{
+    "name": "Buckle Banner Section",
+    "settings": [
+    	{
+    		"id" : "section_background_color",
+    		"type" : "color",
+    		"label" : "Section Background Color"
+    	},
+      	{
+      		"id" : "section_title",
+      		"type" : "text",
+      		"label" : "Section Title"
+      	},
+      	{
+      		"id" : "section_details",
+      		"type" : "text",
+      		"label" : "Section Details"
+      	},
+      	{
+      		"id" : "section_desktop_image",
+      		"type" : "image_picker",
+      		"label" : "Section Desktop Image"
+      	},
+      	{
+      		"id" : "section_mobile_image",
+      		"type" : "image_picker",
+      		"label" : "Section Mobile Image"
+      	}
+    ],
+    "presets":[
+      	{
+        	"name": "Buckle Banner Section"
+      	}
+    ]
+}
+{% endschema %}

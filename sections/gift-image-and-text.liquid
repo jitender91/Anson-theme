@@ -1,0 +1,164 @@
+<style>
+img {
+    vertical-align: top;
+}
+.gift-image-and-text {
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+}
+.gift-image-and-text .section-content {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    align-items: center;
+}
+.gift-image-and-text .section-content .left-content {
+    max-width: 522px;
+    margin: 0 auto;
+}
+.gift-image-and-text .section-content .left-content h2 {
+    font-size: 48px;
+    font-weight: 400;
+    line-height: 57.6px;
+    color: #fff;
+    margin: 0 0 24px;
+}
+.gift-image-and-text .section-content .left-content > p {
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 27px;
+    color: #fff;
+    margin: 0 0 32px;
+}
+.left-content .icon-and-text {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin: 0 0 48px;
+}
+.left-content .icon-and-text .icon-box {
+    gap: 8px;
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    border: 2px solid #BFB6CA;
+    border-radius: 10px;
+}
+.left-content .icon-and-text .icon-box p {
+    font-size: 19px;
+    font-weight: 400;
+    line-height: 20px;
+    color: #fff;
+    letter-spacing: 0;
+    text-transform: capitalize;
+}
+@media screen and (max-width: 1024px){
+    .gift-image-and-text .section-content .left-content {
+        padding: 20px 15px;
+    }
+}
+@media screen and (max-width: 991px){
+    .gift-image-and-text .section-content {
+        grid-template-columns: repeat(1, 1fr);
+    }
+    .gift-image-and-text .section-content .left-content {
+        max-width: 100%;
+    }
+    .gift-image-and-text .section-content .right-content {
+        order: -1;
+    }
+}
+@media screen and (max-width: 767px){
+    .gift-image-and-text .section-content .left-content h2 {
+        font-size: 30px;
+        line-height: 40px;
+    }
+    .left-content .icon-and-text {
+        grid-template-columns: repeat(1, 1fr);
+    }
+}
+</style>
+
+<section class="gift-image-and-text" style="background-image: url({{ section.settings.section_background_image | img_url: 'master' }});">
+    <div class="section-content">
+        <div class="left-content">
+            <h2>{{ section.settings.section_title }}</h2>
+            <p>{{ section.settings.section_details }}</p>
+            <div class="icon-and-text">
+                {% for block in section.blocks %}
+                    <div class="icon-box">
+                        <img src="{{ block.settings.icon | img_url: 'master' }}">
+                        <p>{{ block.settings.details }}</p>
+                    </div>
+                {% endfor %}
+            </div>
+            <div class="button">
+                <a href="{{ section.settings.button_link }}">{{ section.settings.button_text }}</a>
+            </div>
+        </div>
+        <div class="right-content">
+            <img src="{{ section.settings.section_image | img_url: 'master' }}">
+        </div>
+    </div>
+</section>
+
+{% schema %}
+{
+    "name": "Gift Image Text",
+    "settings": [
+        {
+            "id" : "section_background_image",
+            "type" : "image_picker",
+            "label" : "Section Background Image"
+        },
+        {
+            "id" : "section_title",
+            "type" : "text",
+            "label" : "Section Title"
+        },
+        {
+            "id" : "section_details",
+            "type" : "text",
+            "label" : "Section Details"
+        },
+        {
+            "id" : "button_text",
+            "type" : "text",
+            "label" : "Button Text"
+        },
+        {
+            "id" : "button_link",
+            "type" : "url",
+            "label" : "Button Link"
+        },
+        {
+            "id" : "section_image",
+            "type" : "image_picker",
+            "label" : "Section Image"
+        }
+    ],
+    "blocks" : [
+        {
+            "type" : "icon",
+            "name" : "Icon",
+            "settings" : [
+                {
+                    "id" : "icon",
+                    "type" : "image_picker",
+                    "label" : "Icon"
+                },
+                {
+                    "id" : "details",
+                    "type" : "text",
+                    "label" : "Details"
+                }
+            ]
+        }
+    ],
+    "presets": [
+        {
+            "name": "Gift Image Text"
+        }
+    ]
+}
+{% endschema %}

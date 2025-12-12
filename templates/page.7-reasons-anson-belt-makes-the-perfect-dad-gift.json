@@ -1,0 +1,283 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "gift_banner_section_F9Dmdw": {
+      "type": "gift-banner-section",
+      "settings": {
+        "section_background_image": "shopify://shop_images/Listicle_1.png",
+        "section_title": "<p><strong>7 Reasons</strong> Anson Belt & Buckle Makes the Perfect Father's Day Gift</p>",
+        "review_details": "38,422 VERIFIED REVIEWS",
+        "section_subtitle": "Making the belt hole obsolete®",
+        "button_text": "learn more",
+        "button_link": "shopify://products/complete-belts"
+      }
+    },
+    "gift_card_details_KPgALU": {
+      "type": "gift-card-details",
+      "blocks": {
+        "image_acRmhT": {
+          "type": "image",
+          "settings": {
+            "number_image": "shopify://shop_images/Group_1.svg",
+            "section_title": "Micro-Adjustability",
+            "section_subtitle": "",
+            "section_details": "Anson belts are designed with micro-adjustability in mind, offering over 30+ options for adjusting the fit. Say goodbye to belts with fixed holes spaced too far apart. With Anson belts, dad can achieve the perfect fit, ensuring optimal comfort throughout the day. Whether he's enjoying a family barbecue or heading to a business meeting, Anson belts have him covered.",
+            "button_text": "",
+            "button_link": "",
+            "section_image": "shopify://shop_images/7.png"
+          }
+        },
+        "image_LqxnQC": {
+          "type": "image",
+          "settings": {
+            "number_image": "shopify://shop_images/Frame_4.svg",
+            "section_title": "Mix and Match",
+            "section_subtitle": "",
+            "section_details": "Versatility is key when it comes to accessories, and Anson belts deliver on all fronts. With detachable buckles and straps, dad can mix and match different combinations to suit his personal style. From classic leather straps to sleek fabric ones, the possibilities are endless. Give dad the gift of endless style options with Anson belts.",
+            "button_text": "",
+            "button_link": "",
+            "section_image": "shopify://shop_images/6_1a0e65d0-55f4-476d-ad0c-6c25af8c7d45.png"
+          }
+        },
+        "image_c3nUWJ": {
+          "type": "image",
+          "settings": {
+            "number_image": "shopify://shop_images/Frame_5.svg",
+            "section_title": "Timeless Style",
+            "section_subtitle": "",
+            "section_details": "Every dad deserves to look and feel his best, and Anson belts make it easy to achieve a timeless, sophisticated look. Whether he's dressing up for a special occasion or keeping it casual on the weekends, Anson belts effortlessly elevate any outfit. With their classic design and attention to detail, Anson belts are sure to become a staple in dad's wardrobe for years to come.",
+            "button_text": "",
+            "button_link": "",
+            "section_image": "shopify://shop_images/5_1aa1c4e2-6be0-4e06-9b46-71ad4736a632.png"
+          }
+        },
+        "image_pYMdXK": {
+          "type": "image",
+          "settings": {
+            "number_image": "shopify://shop_images/Frame_6.svg",
+            "section_title": "Practicality",
+            "section_subtitle": "",
+            "section_details": "Anson belts aren't just stylish – they're practical too. Thanks to their one-size-fits-most feature, Anson belts accommodate waist sizes from 16 up to 50 inches. No more struggling to find the right size or punching extra holes in the belt. And if the belt is a little too long, dad can simply snip away any excess material for a custom fit. It's practicality made easy with Anson belts.",
+            "button_text": "",
+            "button_link": "",
+            "section_image": "shopify://shop_images/4_e16feb99-13ab-4eeb-a980-1741afed4042.png"
+          }
+        },
+        "image_9LCCVN": {
+          "type": "image",
+          "settings": {
+            "number_image": "shopify://shop_images/Group_7..svg",
+            "section_title": "Lifetime Guarantee",
+            "section_subtitle": "",
+            "section_details": "When you invest in an Anson belt, you're investing in quality that lasts a lifetime. Anson stands behind the craftsmanship of their belts with a lifetime guarantee. That means if anything ever happens to the functionality of the belt, whether it's a buckle malfunction or a strap issue, Anson will repair or replace it at no extra cost. Give dad the gift of peace of mind with Anson belts.",
+            "button_text": "",
+            "button_link": "",
+            "section_image": "shopify://shop_images/3.png"
+          }
+        },
+        "image_x9iWRL": {
+          "type": "image",
+          "settings": {
+            "number_image": "shopify://shop_images/Group_8.svg",
+            "section_title": "Family Business",
+            "section_subtitle": "(Father-Son Owned)",
+            "section_details": "Anson is more than just a brand – it's a family business. Run by a father-son team, Anson takes pride in delivering high-quality products and exceptional customer service. When you choose Anson, you're not just supporting a business – you're joining a family. Show dad you care with a gift from Anson this Father's Day.",
+            "button_text": "",
+            "button_link": "",
+            "section_image": "shopify://shop_images/2.png"
+          }
+        },
+        "image_LxjrUQ": {
+          "type": "image",
+          "settings": {
+            "number_image": "shopify://shop_images/Frame_9.svg",
+            "section_title": "Father's Day Sale",
+            "section_subtitle": "",
+            "section_details": "And finally, there's no better time to shop for an Anson belt than during the Father's Day sale. Take advantage of special offers and discounts to snag the perfect gift for dad at a great price. Whether you opt for a single belt or a Build-a-Belt box set, dad is sure to appreciate the thought and care that goes into every Anson product.",
+            "button_text": "shop father’s day sale",
+            "button_link": "shopify://products/complete-belts",
+            "section_image": "shopify://shop_images/1.png"
+          }
+        }
+      },
+      "block_order": [
+        "image_acRmhT",
+        "image_LqxnQC",
+        "image_c3nUWJ",
+        "image_pYMdXK",
+        "image_9LCCVN",
+        "image_x9iWRL",
+        "image_LxjrUQ"
+      ],
+      "settings": {
+        "section_background_image": "shopify://shop_images/Listicle_1_2.png"
+      }
+    },
+    "upgrade_section_kejWFx": {
+      "type": "upgrade-section",
+      "settings": {
+        "section_image": "shopify://shop_images/qqw_1.png",
+        "section_subtitle": "This Father's Day,",
+        "section_title": "Give dad the gift of style, comfort, and quality with Anson belts.",
+        "section_details": "With their micro-adjustability, versatility, timeless style, practicality, lifetime guarantee, family business ethos, and special Father's Day offers, Anson belts are sure to make this Father's Day one to remember.",
+        "button_text": "Upgrade Dad's wardrobe this Father's Day",
+        "button_link": "shopify://products/complete-belts"
+      }
+    },
+    "review_section_ryJz6L": {
+      "type": "review-section",
+      "blocks": {
+        "review_WJcVMC": {
+          "type": "review",
+          "settings": {
+            "review_star": "shopify://shop_images/Stars.svg",
+            "review_title": "“Why would you buy any other belt?”",
+            "customer_name": "Todd S.",
+            "review_details": "“This technology is a game changer. These belts look great but the micro adjustability will make it impossible for you to go back to a traditional belt with holes every inch or so. Great product, good value, and quality service.”"
+          }
+        },
+        "review_zVrp9h": {
+          "type": "review",
+          "settings": {
+            "review_star": "shopify://shop_images/Stars.svg",
+            "review_title": "“Husbands Favorite Belts!”",
+            "customer_name": "Annie O.",
+            "review_details": "These belts are great! I bought one for my husband 2 years ago and he is up to 8! The quality and style are amazing. I know there will be more belts to come! Thank you Anson!"
+          }
+        },
+        "review_ycnGLb": {
+          "type": "review",
+          "settings": {
+            "review_star": "shopify://shop_images/Stars.svg",
+            "review_title": "“Great products all around”",
+            "customer_name": "justin w.",
+            "review_details": "After testing out my first belt for 6 months, I've bought myself the entire collection (blue, black, white, brown) and a nifty hanger to store them uncoiled. Everything from customizability to quality to shipping was exactly as advertised."
+          }
+        },
+        "review_FYp9aM": {
+          "type": "review",
+          "settings": {
+            "review_star": "shopify://shop_images/Stars.svg",
+            "review_title": "“Conceal/carry belt and buckle”",
+            "customer_name": "Ruben F.",
+            "review_details": "I received it and I broke the the buckle by mistake but your customer service people sent me another one, no problem. Not only are your products top notch, so are the people working in customer service."
+          }
+        },
+        "review_BBWgDV": {
+          "type": "review",
+          "settings": {
+            "review_star": "shopify://shop_images/Stars.svg",
+            "review_title": "“The Anson Belt pledge of allegiance”",
+            "customer_name": "Robert A.",
+            "review_details": "Muggers can have my wallet, watch, passport, and even my first born child, but they need to fight me for my Anson Belt. My heirs have been put on notice that when I die, I'm taking it with me."
+          }
+        }
+      },
+      "block_order": [
+        "review_WJcVMC",
+        "review_zVrp9h",
+        "review_ycnGLb",
+        "review_FYp9aM",
+        "review_BBWgDV"
+      ],
+      "settings": {}
+    },
+    "gift_image_and_text_tmzPAh": {
+      "type": "gift-image-and-text",
+      "blocks": {
+        "icon_DgRYX6": {
+          "type": "icon",
+          "settings": {
+            "icon": "shopify://shop_images/Frame_1114.svg",
+            "details": "Micro-adjustability"
+          }
+        },
+        "icon_LUFddn": {
+          "type": "icon",
+          "settings": {
+            "icon": "shopify://shop_images/Frame_1113.svg",
+            "details": "Mix-and-Match"
+          }
+        },
+        "icon_GfBDR7": {
+          "type": "icon",
+          "settings": {
+            "icon": "shopify://shop_images/Frame_1112.svg",
+            "details": "one size fits most"
+          }
+        },
+        "icon_FNVntK": {
+          "type": "icon",
+          "settings": {
+            "icon": "shopify://shop_images/Frame_13.svg",
+            "details": "lifetime guarantee"
+          }
+        },
+        "icon_bNcRpD": {
+          "type": "icon",
+          "settings": {
+            "icon": "shopify://shop_images/Frame_1111.svg",
+            "details": "family business"
+          }
+        }
+      },
+      "block_order": [
+        "icon_DgRYX6",
+        "icon_LUFddn",
+        "icon_GfBDR7",
+        "icon_FNVntK",
+        "icon_bNcRpD"
+      ],
+      "settings": {
+        "section_background_image": "shopify://shop_images/Frame_1099.png",
+        "section_title": "Anson complete belt",
+        "section_details": "Join 38,000+ happy customers in making the belt hole obsolete. Our belts allow for the perfect fit, every time.",
+        "button_text": "shop now",
+        "button_link": "shopify://products/complete-belts",
+        "section_image": "shopify://shop_images/Placeholder_Image.png"
+      }
+    },
+    "free_gift_section_wUANht": {
+      "type": "free-gift-section",
+      "settings": {
+        "section_background_image": "shopify://shop_images/Listicle_1_1.png",
+        "section_image": "shopify://shop_images/Placeholder_Image_1.png",
+        "deal_title": "DEAL ENDS IN:",
+        "timer_date": "September 14, 2024",
+        "section_title": "buy 2, get 1 free",
+        "section_subtitle": "for a limited time only!",
+        "section_details": "This limited-time deal is in high demand and stock keeps selling out.",
+        "risk_text": "<p>Sell-Out Risk: <strong>High </strong></p>",
+        "icon": "shopify://shop_images/Vector_1.svg",
+        "details": "free shipping",
+        "button_text": "get your anson belt now!",
+        "button_link": "shopify://products/complete-belts"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "gift_banner_section_F9Dmdw",
+    "gift_card_details_KPgALU",
+    "upgrade_section_kejWFx",
+    "review_section_ryJz6L",
+    "gift_image_and_text_tmzPAh",
+    "free_gift_section_wUANht"
+  ]
+}

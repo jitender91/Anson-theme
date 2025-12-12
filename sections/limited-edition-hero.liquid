@@ -1,0 +1,247 @@
+<div class="le-hero">
+  <div class="le-hero1">
+  <div class="le-hero-wrap">
+    
+    <div class="hero-img">
+      {% if section.settings.hero_img != blank %}
+        <img src="{{ section.settings.hero_img | img_url: 'master' }}" class="desktop-only"/>
+           {% endif %}
+      {% if section.settings.hero_img_mobile != blank %}
+          <img src="{{ section.settings.hero_img_mobile | img_url: 'master' }}" class="mobile-only"/>
+      {% endif %}
+    </div>
+    <div class="hero-content">
+      <h5>{{ section.settings.hero_caption }}</h5>
+      <h2>{{ section.settings.hero_heading }}</h2>
+      <h6>{{ section.settings.hero_subheading }}</h6>
+      <p>{{ section.settings.hero_description }}</p>
+    </div>
+  </div>
+</div>
+</div>
+<style>
+#shopify-section-template--15015697023061__limited_edition_product_info_LH66Ge .le-info-content,
+#shopify-section-template--15016123596885__limited_edition_product_info_LH66Ge .le-info-content {
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+@media screen and (max-width: 767px){
+    #shopify-section-template--15015697023061__limited_edition_hero_CdMc3x .le-hero-wrap,
+    #shopify-section-template--15015697023061__limited_edition_product_info_LH66Ge .le-info,
+    #shopify-section-template--15016123596885__limited_edition_hero_CdMc3x .le-hero-wrap,
+    #shopify-section-template--15016123596885__limited_edition_product_info_LH66Ge .le-info,
+    #shopify-section-template--15018233823317__limited_edition_hero_J7YPkC .le-hero-wrap{
+        flex-direction: column-reverse;
+    }
+    #shopify-section-template--15015697023061__limited_edition_hero_CdMc3x .le-hero-wrap .hero-img,
+    #shopify-section-template--15016123596885__limited_edition_hero_CdMc3x .le-hero-wrap .hero-img,
+    #shopify-section-template--15018233823317__limited_edition_hero_J7YPkC .le-hero-wrap .hero-img{
+        margin: 0 0 -20px;
+    }
+}
+
+.le-hero1 {
+    max-width: var(--page-width);
+    margin: 0 auto;
+  
+}
+  .hero-s{
+    margin: 0!important;
+  }
+  .le-hero{
+    padding: 0 150px;
+    {% if section.settings.bg_color != blank %}
+      background: {{ section.settings.bg_color }};
+    {% endif %}
+    {% if section.settings.bg_img != blank %}
+      background: url({{ section.settings.bg_img | img_url: 'master' }}) no-repeat center top / cover;
+    {% endif %}
+  }
+        .le-info-content p {
+    margin-bottom: 15px;
+}
+  .le-hero-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .hero-img {
+    order: 1;
+    width: 40%;
+  }
+  .hero-img img{
+    vertical-align: top;
+  }
+  .hero-content {
+    width: 60%;
+  }
+  .le-hero h5 {
+    font-size: 28px;
+    font-weight: 400;
+    color: {{ section.settings.caption_color }};
+    margin: 0;
+    letter-spacing: 0;
+  }
+  .le-hero h2 p,
+  .le-hero h2{
+    font-size: 44px;
+    color: {{ section.settings.heading_color }};
+    letter-spacing: 0;
+  }
+  .le-hero h6{
+    font-size: 22px;
+    font-weight: 600;
+    color: {{ section.settings.subheading_color }};
+    margin: 10px 0;
+    letter-spacing: 0;
+  }
+  .hero-content > p {
+    font-size: 18px;
+    color: {{ section.settings.description_color }};
+    max-width: 600px;
+  }
+  @media screen and (max-width: 1500px){
+      .hero-content{
+          padding: 20px 0;
+      }
+      .le-hero-wrap{
+          align-items: flex-end;
+      }
+  }
+  @media screen and (max-width: 1024px){
+      .le-hero{
+          padding: 20px 20px 0;
+      }
+      .le-hero h2 p,
+      .le-hero h2{
+          font-size: 30px;
+      }
+  }
+  @media screen and (max-width: 991px){
+      .hero-content > p {
+        font-size: 16px;
+        line-height: 26px;
+    }
+    .le-hero h6 {
+        font-size: 20px;
+        line-height: 30px;
+    }
+    .hero-content,.hero-img {
+        width: 50%;
+    }
+  }
+  @media screen and (max-width: 767px){
+    .le-hero{
+      padding: 20px 15px;
+    }
+    .hero-img, .hero-content {
+      width: 100%;
+    }
+    .hero-img {
+      order: 0;
+      margin: -20px 0 20px;
+    }
+    .le-hero h5{
+      font-size: 18px;
+    }
+    .le-hero h2 p,
+    .le-hero h2{
+      font-size: 24px;
+    }
+    .le-hero h6{
+      font-size: 16px;
+    }
+    .hero-content > p{
+      font-size: 14px;
+    }
+@media screen and (max-width: 749px)
+  {
+ul.product__media-list.contains-media.grid.grid--peek.list-unstyled.slider.slider--mobile {
+    scroll-padding-left: 0px !important;
+}
+  }
+</style>
+
+{% schema %}
+  {
+    "name": "Limited Edition Hero",
+    "tag": "section",
+    "class": "section hero-s",
+    "settings": [
+      {
+        "type": "text",
+        "id": "hero_caption",
+        "label": "Caption",
+        "default": "Caption"
+      },
+      {
+        "type": "color",
+        "id": "caption_color",
+        "label": "Caption Color",
+        "default": "#000"
+      },
+      {
+        "type": "richtext",
+        "id": "hero_heading",
+        "label": "Heading"
+      },
+      {
+        "type": "color",
+        "id": "heading_color",
+        "label": "Heading Color",
+        "default": "#000"
+      },
+      {
+        "type": "text",
+        "id": "hero_subheading",
+        "label": "Sub Heading",
+        "default": "Sub Heading"
+      },
+      {
+        "type": "color",
+        "id": "subheading_color",
+        "label": "Subheading Color",
+        "default": "#333333"
+      },
+      {
+        "type": "text",
+        "id": "hero_description",
+        "label": "Description",
+        "default": "Lorem ipsum dolor sit amet"
+      },
+      {
+        "type": "color",
+        "id": "description_color",
+        "label": "Description Color",
+        "default": "#fff"
+      },
+      {
+        "type": "image_picker",
+        "id": "hero_img",
+        "label": "Desktop Image"
+      },
+      {
+        "type": "image_picker",
+        "id": "hero_img_mobile",
+        "label": "Mobile Image"
+      },
+      {
+        "type": "color",
+        "id": "bg_color",
+        "label": "Background Color",
+        "default": "#60497b"
+      },
+      {
+        "type": "image_picker",
+        "id": "bg_img",
+        "label": "Background Image"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Limited Edition Hero"
+      }
+    ]
+  }
+{% endschema %}

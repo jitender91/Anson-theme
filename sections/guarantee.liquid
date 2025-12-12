@@ -1,0 +1,93 @@
+<div class="le-guarantee">
+  <div class="page-width">
+    <div class="guarantee-wrap">
+      <div class="guarantee-content">
+        <h3>{{ section.settings.guarantee_title }}</h3>
+        {{ section.settings.guarantee_description }}
+      </div>
+      <div class="guarantee-img">
+        {% if section.settings.guarantee_img != blank %}
+          <img src="{{ section.settings.guarantee_img | img_url: 'master' }}" />
+        {% else %}
+          {{ 'image' | placeholder_svg_tag }}
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .guarantee-s{
+    margin: 0 !important;
+  }
+  .le-guarantee{
+    background: #5e477c;
+    padding: 100px 0;
+  }
+  .guarantee-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .guarantee-content {
+    max-width: 500px;
+  }
+  .guarantee-content h3 {
+    font-size: 28px;
+    font-weight: 600;
+    color: #fff;
+  }
+  .guarantee-content p {
+    font-size: 18px;
+    color: #fff;
+    font-weight: 400;
+  }
+  .guarantee-img img {
+    vertical-align: top;
+  }
+  @media screen and (max-width: 767px){
+    .le-guarantee{
+      padding: 30px 0;
+    }
+    .guarantee-img {
+      margin-bottom: 20px;
+      order: -1;
+    }
+  }
+</style>
+
+{% schema %}
+  {
+    "name": "Guarantee",
+    "class": "section guarantee-s",
+    "settings": [
+      {
+        "type": "text",
+        "id": "guarantee_title",
+        "label": "Title"
+      },
+      {
+        "type": "richtext",
+        "id": "guarantee_description",
+        "label": "Description"
+      },
+      {
+        "type": "image_picker",
+        "id": "guarantee_img",
+        "label": "Image"
+      },
+      {
+        "type": "color",
+        "id": "bg_color",
+        "label": "Background Color",
+        "default": "#5e477c"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Guarantee"
+      }
+    ]
+  }
+{% endschema %}

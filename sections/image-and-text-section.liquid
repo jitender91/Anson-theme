@@ -1,0 +1,132 @@
+<style>
+.image-and-text-section .section-content {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    align-items: center;
+}
+.image-and-text-section .section-content .left-content {
+    max-width: 790px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+.image-and-text-section .section-content .left-content .title {
+    display: flex;
+    align-items: center;
+    margin: 0 0 24px;
+    gap: 16px;
+}
+.image-and-text-section .section-content .left-content .title h2 {
+    margin: 0;
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 48px;
+    letter-spacing: 0;
+    text-transform: uppercase;
+}
+.image-and-text-section .section-content .left-content p {
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 27px;
+    letter-spacing: 0;
+}
+.image-and-text-section .section-content.left-image .right-content {
+    order: -1;
+}
+.image-and-text-section .section-content .right-content img {
+    width: 100%;
+}
+@media screen and (max-width: 991px){
+    .image-and-text-section .section-content .left-content .title h2 {
+        font-size: 20px;
+    }
+    .image-and-text-section .section-content .left-content .title {
+        margin: 0 0 10px;
+    }
+    .image-and-text-section .section-content .left-content {
+        padding: 0 10px;
+    }
+}
+@media screen and (max-width: 767px){
+    .image-and-text-section .section-content {
+        grid-template-columns: repeat(1, 1fr);
+    }
+    .image-and-text-section .section-content .left-content {
+        padding: 15px;
+    }
+    .image-and-text-section .section-content.left-image .right-content {
+        order: 0;
+    }
+}
+</style>
+
+<section class="image-and-text-section">
+    {% for block in section.blocks %}
+        <div class="section-content {% if block.settings.left_image %}left-image{% endif %}" style="background-color: {{ block.settings.section_background_color }};">
+            <div class="left-content">
+                <div class="title">
+                    <img src="{{ block.settings.title_image | img_url: 'master' }}">
+                    <h2 style="color: {{ block.settings.text_color }};">{{ block.settings.section_title }}</h2>
+                </div>
+                <p style="color: {{ block.settings.text_color }};">{{ block.settings.section_details }}</p>
+            </div>
+            <div class="right-content">
+                <img src="{{ block.settings.section_image | img_url: 'master' }}">
+            </div>
+        </div>
+    {% endfor %}
+</section>
+
+{% schema %}
+{
+    "name": "Image And Text Section",
+    "settings": [],
+    "blocks" : [
+        {
+            "type" : "text",
+            "name" : "Text",
+            "settings" : [
+                {
+                    "id" : "section_background_color",
+                    "type" : "color",
+                    "label" : "Section Background Color"
+                },
+                {
+                    "id" : "text_color",
+                    "type" : "color",
+                    "label" : "Text Color"
+                },
+                {
+                    "id" : "title_image",
+                    "type" : "image_picker",
+                    "label" : "Title Image"
+                },
+                {
+                    "id" : "section_title",
+                    "type" : "text",
+                    "label" : "Section Title"
+                },
+                {
+                    "id" : "section_details",
+                    "type" : "text",
+                    "label" : "Section Details"
+                },
+                {
+                    "id" : "section_image",
+                    "type" : "image_picker",
+                    "label" : "Section Image"
+                },
+                {
+                    "id" : "left_image",
+                    "type" : "checkbox",
+                    "label" : "Left Image"
+                }
+            ]
+        }
+    ],
+    "presets": [
+        {
+            "name": "Image And Text Section"
+        }
+    ]
+}
+{% endschema %}

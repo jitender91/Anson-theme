@@ -1,0 +1,183 @@
+<!--sections/giftBoxV3.liquid-->
+<link rel="stylesheet" type="text/css" href="{{ 'jquery.lightbox.css' | asset_url }}">
+<script type="text/javascript" src="{{ 'jquery.lightbox.js' | asset_url }}" defer></script>
+<div class="page-width">
+    {% assign title = "Build Your Loops Set" %}
+    {% assign description = 'Choose 3 Loops' %}
+    {% assign product = all_products['1-25-metal-loops-set-of-3'] %}
+        <div class="complete-belt-hero">
+            <img alt='{{ product.title | escape }}' src="https://cdn.shopify.com/s/files/1/0216/8904/files/banners.png?v=1692388747" class="ab-lazyloaded lazy2 lazy3" />
+             <div class="hero-content">
+                <h4>Get 3 Metal Loops to match your buckles </h4>
+                <p class="price">FROM <s>$17.99</s><span>$14.99</span></p>
+            </div>
+            <style>
+          
+              
+                .complete-belt-hero{
+                    position: relative;
+                }
+                .complete-belt-hero img{
+                    vertical-align: top;
+                }
+                .complete-belt-hero .hero-content{
+                    width: 100%;
+                              max-width: 445px;
+                    text-align: center;
+                    position: absolute;
+                    top: 0;
+                    bottom: 0;
+                    left: 10%;
+                    display: flex;
+                    align-content: center;
+                    justify-content: center;
+                    flex-wrap: wrap;
+                    letter-spacing: 0;
+                }
+                .complete-belt-hero .hero-content h4 {
+                    font-size: 2rem;
+                    font-weight: 400;
+                    letter-spacing: 0;
+                    margin: 0;
+                }
+                .complete-belt-hero .hero-content p{
+                    margin: 0;
+                    font-weight: 700;
+                    font-size: 2rem;
+                    letter-spacing: 0;
+                }
+                .complete-belt-hero .hero-content p span{
+                    margin-left: 10px;
+                }
+                @media screen and (max-width: 990px){
+                    .complete-belt-hero{
+                        margin: 0 -15px;
+                    }
+                    .complete-belt-hero .hero-content{
+                        justify-content: center;
+                        left: 15px;
+                        max-width: 250px;
+                        text-align: center;
+                    }
+                }
+                @media screen and (max-width: 767px){
+                    .complete-belt-hero .hero-content{
+                        max-width: 180px;
+                    }
+                    .complete-belt-hero .hero-content h4,.complete-belt-hero .hero-content p{
+                        font-size: 19px;
+                    }
+                }
+             button.addToCart.AddToCart.ajax-submit.tooltip.hidden:hover span#tooltip1 {
+              display: block !important;
+              }
+              div#loops .holder{
+              background: url("https://cdn.shopify.com/s/files/1/0216/8904/files/paceholderbanner.png?v=1692636107") no-repeat left top !important;
+          }
+            </style>
+        </div>
+    
+    <div class="accordion-title">
+        <h1 style="
+    margin-bottom: 0px;
+">{{ title }}</h1>
+       
+    </div>
+    <div class="accordionMain">
+     
+      
+        <!-- Step 2 Stuff -->
+        <div id="tab-straps" class="tab main">
+<input id="tab-two" class="tabInput checkVisibility" type="checkbox" name="tabs2" checked="" aria-label="placeholder" data-uw-placeholder-aria-label="placeholder" data-uw-rm-form="nfx">            <label for="tab-two">
+                <span class="stepWeight">Step 1.</span>Choose 3 Loops
+            </label>
+            <section id="straps" class="tab-content tabTwoContent" data-section="straps"  data-next="review">
+             
+                <div class="tab-pro-content itemSelectWrapper">
+                    <div class="tab-pro-content-wrap focusArea">
+                        {% paginate collections['loops'].products by 500 %}
+                            {% for loops in collections['loops'].products %}
+                                {% assign count_loops = loops.variants.first.inventory_quantity %}
+                            
+                                    <div class="{% if count_loops < 1 %} out-stock{% endif %} item strap {{ loops.title | replace: '1.25” Metal Loop in','' | replace: '1.25” Metal Loop in',''  | handleize }}{%if dt%} {{dt}}{%endif%}{%if size %} {{ size }}{%endif%} bg-img ab-lazyload" style="background-image: url({{ loops.featured_image.src | img_url: 'grande' }});">
+                                        <div class="overlay">
+                                            <div class="topBarStuff">
+                                                    <div id="basic_{{loops.handle }}">
+                                                    {% for imagees in loops.images %}
+                                                        {% if forloop.first == true %}
+                                                            <a class="magnify ress zoom icon_image" href="{{ imagees.src | product_img_url: 'original' }}" data-lightbox="gallery-{{loops.handle }}"><img class="ab-lazyload" src="{{ 'blackMag.png' |asset_url }}" /></a>                                                            
+                                                        {% else %}
+                                                            <a href="{{ imagees.src | product_img_url: 'original' }}" data-lightbox="gallery-{{loops.handle }}"></a>
+                                                        {% endif %}
+                                                    {% endfor %}
+                                                </div>
+                                                <script>
+                                                    // Initiate Lightbox
+                                                    $(function() {
+                                                        $('#basic_{{loops.handle }} a').lightbox();
+                                                    });
+                                                </script>
+                                                <div class="status"><img class="add-item enabled ab-lazyload" src="{{ 'blackCheck.png' | asset_url }}" data-type="straps" data-name="{{ loops.title | replace: '1.25"','' | replace: '1.5"',''  }}" data-handle="{{ loops.title | replace: '1.25” Metal Loop in','' | replace: '1.25” Metal Loop in',''  | handleize }}"></div>
+                                            </div>
+                                            <div class="strapTitleGrid">{{ loops.title | replace: '1.25” Metal Loop in','' | replace: '1.25” Metal Loop in','' | replace: 'Strap', '' }}</div>
+                                            <div class="selector">
+                                               
+                                                    <!--<div class="add-item-er enabled" data-aavailable="out-of-stock" >OUT OF STOCK</div>-->
+                                                
+                                                    <div class="add-item enabled" data-sku="{{ loops.variants[0].sku }}" data-thumbnail="{{ loops.featured_image.src | img_url: 'large' }}" data-type="straps" data-name="{{ loops.title | replace: '1.25” Metal Loop in','' | replace: '1.25” Metal Loop in',''  }}" data-handle="{{ loops.title | replace: '1.25” Metal Loop in"','' | replace: '1.25” Metal Loop in',''  | handleize }}">ADD</div>
+                                                                         
+                                            </div>
+                                        </div>
+                                    </div>
+                            {% endfor %}
+                        {% endpaginate %}
+                    </div>
+                </div>
+            </section>
+        </div>
+        <!-- Step 4 Stuff -->       
+        <div id="tab-review" class="tab main tab-review">
+            <input id="tab-four" type="checkbox" name="tabs2" disabled>
+            <label for="tab-four"><span class="stepWeight">Step 2.</span> Add To Cart</label>
+            <section id="review" class="tab-content">
+                <div class="tab-pro-content">
+                    <div class="tab-pro-content-wrap">
+                        {% render 'AddToCartLoops' %}
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+  
+  <div class="fixed open" id="onesx"> 
+      {% assign box = all_products['box-set'] %}
+          <div class="yourSelectionsWrapper desktopwrap"><div class="yourSelections selections-animation"><span class="selections-text">Your Selections </span> <span class="fa fa-caret-up"></span></div>
+              <input type="hidden" name="id" value="{{ box.variants[0].id | replace: "quot", "" }}" class="productboxsetid">
+              <input name="properties[Width]" class="picked-width" type="hidden" value="">
+              <div class="attributes hidden"></div>
+                <button  onclick="LoopaAddtoCart(this);" id="atc_btn"class="addToCart AddToCart hidden ajax-submit tooltip" type="button"  convert-name="with-ajax">Add To Cart
+                   <span id="tooltip1" class="tooltiptext">Please Select 3 Loops</span>
+                </button>
+         </div>
+      <div class="steps">
+        <div class="beltWidthWrapper">
+       
+          <div class="beltWidth">
+            <div class="beltWidthCallout hidden">placeholder</div>
+          </div>
+        </div>
+        <div id="loops" class="finalSelection straps">
+          <div class="finalStrapTitle">Loops:</div>
+          <div class="tooltip_straps"></div>
+          <div class="holder" id="play_holder0"></div>
+        </div>
+   
+      </div>
+      <div class="yourCombinationsTitle">
+      </div>
+
+  </div>
+  
+{% render 'loops-script' %}      
+{% render 'video-completeBelt' %}
+

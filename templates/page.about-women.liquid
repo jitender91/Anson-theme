@@ -1,0 +1,43 @@
+<div class="page-width">
+ 
+    <div class="page-title">
+        <h2>Welcome to Anson Belt...For Her!</h2>
+    </div>
+    <div class="page-content">
+     {{ page.content }}
+    </div>
+</div>
+<style>
+  .page-title h2 {
+    text-align: center;
+    font-size: 20px;
+    padding: 10px 0px;
+}
+p {
+    font-size: 16px;
+    margin: 10px 0px;
+}
+  .topContiner {
+    display: flex;
+}
+.image {
+    padding-right: 25px;
+    padding-bottom: 10px;
+    padding-top: 20px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 16px;
+}
+  .image img {
+    max-width:310px;
+}
+    @media screen and (max-width:768px) {
+    .topContiner {
+    display: contents;
+}
+       .image span {
+    display: block;
+}
+}
+
+</style>

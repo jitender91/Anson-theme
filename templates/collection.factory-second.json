@@ -1,0 +1,55 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "banner": {
+      "type": "main-collection-banner",
+      "disabled": true,
+      "settings": {
+        "show_collection_description": false,
+        "show_collection_image": false,
+        "color_scheme": "background-1"
+      }
+    },
+    "custom_liquid_bxUddK": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "custom_liquid": "<div class=\"page-width\">\n<div class=\"complete-belt-hero\">\n         <img src=\"https://cdn.shopify.com/s/files/1/0216/8904/files/1.02-1440x450-AnsonBelt_Buckle-JVD-293977_1.png?v=1745502867\" class=\"desktop-only ab-lazyloaded\">\n        <img src=\"https://cdn.shopify.com/s/files/1/0216/8904/files/1.01-700x900-AnsonBelt_Buckle-JVD-293977_1.jpg?v=1745502866\" class=\"mobile-only ab-lazyloaded lazy3\">\n    \n        <style>\n            .complete-belt-hero{\n                position: relative;\n            }\n            .complete-belt-hero img{\n                vertical-align: top;\n            }\n        </style>\n    </div>\n</div>",
+        "color_scheme": "background-1",
+        "padding_top": 0,
+        "padding_bottom": 52
+      }
+    },
+    "product-grid": {
+      "type": "main-collection-product-grid",
+      "settings": {
+        "products_per_page": 24,
+        "columns_desktop": 3,
+        "image_ratio": "adapt",
+        "show_secondary_image": false,
+        "show_vendor": false,
+        "show_rating": true,
+        "enable_quick_add": false,
+        "enable_filtering": false,
+        "filter_type": "horizontal",
+        "enable_sorting": false,
+        "columns_mobile": "2",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "custom_liquid_bxUddK",
+    "product-grid"
+  ]
+}

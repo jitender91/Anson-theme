@@ -1,0 +1,118 @@
+
+  {% comment %} optimization script starts {% endcomment %}
+  <script>
+      $(document).on("click", '.filter', function(){
+         lazyload();
+      });
+    setTimeout(function(){
+        //lazyload images
+        lazyload();
+        window.addEventListener('scroll', function (event) {
+          lazyload();
+        }, false);
+
+        $(document).on("click", 'a[data-toggle="modal"]', function(){
+          var id = $(this).attr("data-target");
+          $(id+' img').each(function(){
+            if($(this).hasClass('ab-lazyload')){
+                $(this).attr('src',$(this).attr('data-src')).addClass('ab-lazyloaded').removeClass('ab-lazyload');
+            }
+          });
+        });
+        var lazyScripts = [
+                    "https://cdn.shopify.com/s/files/1/0216/8904/t/486/assets/modernizr.min.js?v=13761751527417730222",
+                    "https://static.klaviyo.com/onsite/js/klaviyo.js?company_id=uGRwNx&shop=anson.myshopify.com"
+                  ];
+        setTimeout(function(){
+          //console.log("lazy scripts added");
+          lazyScripts.forEach(function(src){
+            var resource = document.createElement('script'); 
+            resource.defer = "true";
+            resource.src = src;
+            var script = document.getElementsByTagName('script')[0];
+            script.parentNode.insertBefore(resource, script);
+          }); 
+        },1900);
+    },1800);
+    setTimeout(function(){
+       lazyload();
+    },1600);
+
+    function lazyload()
+    {
+        $('img').each(function(){
+          if($(this).isInViewport() && $(this).hasClass('ab-lazyload') && !$(this).hasClass('ab-loading')){
+              if($(this).attr('srcset-lazy'))
+                  $(this).attr('src',getSizedImage($(this))).addClass('ab-lazyloaded').removeClass('ab-lazyload');
+              else
+              $(this).attr('src',$(this).attr('data-src')).addClass('ab-lazyloaded').removeClass('ab-lazyload');
+          }
+        });
+        $('iframe').each(function(){
+          //console.log($(this).attr('data-src'));
+          if($(this).isInViewport() && $(this).hasClass('ab-lazyload') && !$(this).hasClass('ab-loading')){
+            $(this).attr('src',$(this).attr('data-src')).addClass('ab-lazyloaded').removeClass('ab-lazyload');
+          }
+        });
+        $('.bg-img').each(function(){
+          if($(this).isInViewport() && $(this).hasClass('ab-lazyload') && !$(this).hasClass('ab-loading')){
+            $(this).css('background-image','url('+$(this).attr('data-src')+')').addClass('ab-lazyloaded').removeClass('ab-lazyload');
+          }
+        });
+    }
+
+    function getSizedImage(elem)
+    {
+        var imgSize = 0;
+        var imgSrc = '';
+        $.each(elem.attr('sizes').split(','),function(index,sizes){
+            var sizeArr = sizes.trim().split(')');
+            console.log('img',sizeArr);
+            if(sizeArr[0].intVal() >= $(window).width())
+            {
+            imgSize = sizeArr[1]?sizeArr[1].intVal():sizeArr[0].intVal();
+            return false;
+            }
+            imgSize = sizeArr[1]?sizeArr[1].intVal():sizeArr[0].intVal();
+        });
+
+        $.each(elem.attr('srcset-lazy').split(','),function(index,images){
+            var imageArr = images.trim().split(' ');
+            if(imageArr[1].intVal() >= imgSize)
+            {
+            imgSrc = imageArr[0].trim();
+            return false;
+            }
+        });
+        return imgSrc;
+    }
+
+    $.fn.isInViewport = function() {
+        var elementTop = $(this).offset().top;
+        var elementBottom = elementTop + $(this).outerHeight();
+        var viewportTop = $(window).scrollTop();
+        var viewportBottom = viewportTop + $(window).height();
+        return elementBottom > viewportTop && elementTop < viewportBottom;
+    };
+
+    String.prototype.intVal = function () {
+        var intval = this.replace ( /[^\d.]/g, '' );
+        if(intval)
+          return parseInt(intval);
+        return false;
+    };
+  </script>
+  <script>
+  if ('loading' in HTMLImageElement.prototype) {
+    const images = document.querySelectorAll('img[loading="lazy"]');
+    images.forEach(img => {
+      img.src = img.dataset.src;
+    });
+  } else {
+    // Dynamically import the LazySizes library
+    const script = document.createElement('script');
+    script.src = 'https://cdnjs.cloudflare.com/ajax/libs/lazysizes/5.1.2/lazysizes.min.js';
+    document.body.appendChild(script);
+  }
+</script>
+  {% comment %} optimization script ends here {% endcomment %}

@@ -1,0 +1,239 @@
+<style>
+  div#savelather .cart-item-row {
+    display: flex;
+    justify-content: left;
+  }
+  .saveditemtitle {
+    border-bottom: 2px solid;
+    margin-top: 200px;
+    font-size: 28px;
+    font-weight: 700;
+    padding: 0px;
+    margin-top: 20px;
+        max-width: 69%;
+}
+  div#savelather {
+    max-width: 70%;
+}
+     @media screen and (max-width: 768px) {
+ .saveditemtitle {
+   
+        max-width: 69%;
+}
+  div#savelather {
+    max-width: 70%;
+}
+     }
+  </style>
+<script>
+var storePreviousArray =[];
+var storeProductsArray =[];
+var localStorageArrays =[];
+var localStorageArray=[];
+var setStorageArray =[];
+  $(".savelater").click(function(){
+    $(this).attr('disabled', true);
+      var getProductLineId = $(this).attr('data-lineitem');
+         jQuery.getJSON('/cart.js', function(cart) { 
+          var getAllProductsItems = cart.items;
+          console.log(getAllProductsItems);
+          var getAllProductsItemsCount = getAllProductsItems.length;
+          for(var i=0; i<getAllProductsItemsCount; i++)
+              {
+                 var getVariantId = getAllProductsItems[i].variant_id;
+                 var lineitem = getAllProductsItems[i].key;
+                  if(lineitem==getProductLineId)
+                    {
+                          localStorageArrays = JSON.parse(localStorage.getItem("setStorageArray"));
+                         // this getUniqueListBy function is useed for make a unique array
+                           function getUniqueListBy(arr, key) {
+                              return [...new Map(arr.map(item => [item[key], item])).values()]
+                          }
+                          localStorageArrays.push(getAllProductsItems[i]);
+                          storeProductsArray.push(getAllProductsItems[i]); 
+                         localStorageArrays = getUniqueListBy(localStorageArrays, 'key');
+                         localStorage.setItem("setStorageArray", JSON.stringify(localStorageArrays));
+                         updateCart(lineitem);
+                    }
+               }
+      });
+});
+  function updateCart(lineitem)
+  {
+    console.log(lineitem);
+     jQuery.ajax({
+    type: 'POST',
+    url: '/cart/change.js', 
+    data: { quantity: 0, id:lineitem}, 
+    dataType: 'json',
+    success: function() { 
+      location.reload();
+    }
+  });
+  }
+var allStoredArray= JSON.parse(localStorage.getItem("setStorageArray"));
+if( typeof allStoredArray === 'undefined' || allStoredArray === null )
+{
+  localStorage.setItem("setStorageArray", JSON.stringify(storeProductsArray));
+}
+else
+{
+   var allStoredArrayCount = allStoredArray.length;
+  if(allStoredArrayCount == 0 )
+  {
+    $("#savelathercontiner").hide();
+  }
+  else if(allStoredArrayCount == 1 )
+  {
+     var cartlatheritemscount = allStoredArrayCount+" item";
+  }
+  else
+  {
+     var cartlatheritemscount = allStoredArrayCount+" items";
+  }
+   console.log(allStoredArrayCount+"jitender");
+   $("span.save_later_count").html(cartlatheritemscount);
+    for(p=0; p<allStoredArrayCount;p++)
+       {
+          var productId=allStoredArray[p].id;
+          var quantity=allStoredArray[p].quantity;
+          var variant_id=allStoredArray[p].variant_id;
+          var key=allStoredArray[p].key;
+          var title=allStoredArray[p].title;
+          title = title.replace('- 6 Items','');
+          title = title.replace('- 5 Items','');
+          var price=allStoredArray[p].price;
+          price = "$"+price/100;
+          var product_id=allStoredArray[p].product_id;
+          var sku=allStoredArray[p].sku;
+          var handle=allStoredArray[p].handle;
+          var variant_title =allStoredArray[p].variant_title;
+          var productImage=allStoredArray[p].featured_image.url;
+          var properties = allStoredArray[p].properties;
+           
+         
+        // price html is used for price
+       var priceHtml = "<span product-price-id="+productId+" class='h3 item-price'>"+price+"</span>";
+       // qtyhtml is used for qty
+    // li is used for properties html
+      var li = "";
+      const propertyNames = Object.entries(properties || {});
+      for (const [key, value] of Object.entries(propertyNames)) {
+                if(value[0]=="Width")
+                {
+                  var values = value[0]+":"+value[1];
+                }
+                 else
+                {
+                   var values = value[0];
+                }
+                var checkli = '<li>'+values+'</li>';
+                li = li+checkli
+            }
+          var Html = "<div class='cart-item-row'><div class='cart-item__media'><img src="+productImage+"/></div><div class='cart-item__desc'><h1 class='cart-item__name h4'>"+title+"</h1><ul class='item-variant'>"+li+"</ul>"+priceHtml+"<div class='qty'></div><div class='buttons'><span  class='btn Remove' dataId = "+p+" onclick=localstorage("+p+")> Remove</span> | <span  class='btn localstorageputback' dataId = "+p+" onclick=localstorageputback("+p+")>Move To Cart</span></div></div></div>";
+         if ($(window).width() < 1024) {
+              $("div#savelather").append(Html);
+              $("div#savelathercontinermobile").show();
+              $('div#savelathercontinermobile').show();
+              
+              }
+         else
+              {
+                $("div#savelather").append(Html);
+                 $("#savelathercontiner").show();
+                 $('div#savelathercontinermobile').show();
+              }
+         
+          var prope = allStoredArray[p];
+          console.log(prope);
+       }
+}
+
+// REMOVE PRODUCT FORM LOCALSTORAGE BASED ON PRODUCT ID
+function localstorage(id)
+{
+  $('.Remove').attr('disabled',true);
+  var localStoragearrayremove = JSON.parse(localStorage.getItem("setStorageArray"));
+  localStoragearrayremove.splice(id, 1);
+  localStorage.setItem("setStorageArray", JSON.stringify(localStoragearrayremove));
+   console.log(localStoragearrayremove);
+   location.reload();
+
+}
+
+// ADD PRODUCT IN BACK TO CART FROM LOCAL STORAGE 
+function localstorageputback(index)
+{
+  $('.localstorageputback').attr('disabled',true);
+  var localStoragearrayremove = JSON.parse(localStorage.getItem("setStorageArray"));
+  var getProductDataArray = localStoragearrayremove[index];
+  var proId=getProductDataArray.id;
+  console.log(proId);
+// WE ARE ADDING PRODUCT IN CART BY THIS CODE
+fetch(window.Shopify.routes.root + 'cart/add.js', {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify(getProductDataArray)
+})
+.then(response => {
+  // THIS FUNACTION IS USED FOR REMOVE PRODUCT FROM LOCAL STORAGE 
+    localstorage(index);
+  return response.json();
+})
+.catch((error) => {
+  console.error('Error:', error);
+});
+}
+
+
+
+</script>
+
+
+<style>
+  .rightsave span.h3 {
+    padding-top: 10px;
+}
+.leftsave img {
+    max-width: 148px;
+}
+  
+.cart_row {
+    float: left;
+    width: 100%;
+    border-bottom: 1px solid #cccccc;
+    padding: 25px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.rightsave {
+    float: left;
+    width: 70%;
+}
+.leftsave {
+    float: left;
+    width: 25%;
+}
+  ul.properties {
+    list-style: none;
+}
+  .buttons span.btn {
+    background: transparent;
+    color: #5e477c;
+    border-bottom: 1px solid #5e477c;
+    font-weight: 400;
+    font-size: 14px;
+    margin-right: 1px;
+    padding: 2px;
+    cursor: pointer;
+    border-radius: initial;
+}
+  @media screen and (max-width: 768px) {
+    .buttons span.btn{
+      letter-spacing: 0;
+    }  
+  }
+</style>

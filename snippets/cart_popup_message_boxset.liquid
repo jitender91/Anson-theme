@@ -1,0 +1,61 @@
+
+<script>
+  function customDiscount()
+    {
+      //  $('input[name="discount"]').val('MKC3HTKVGCKN');
+       var totalprices = $('span#cart_total').text();
+         var totalprice = $('span#cart_total').text();
+             totalprice = totalprice.replace("$", "");
+              totalprice = parseFloat(totalprice);
+                totalprice = totalprice;
+                 $("s.h3.cart__subtotal.compare_price").text(totalprices);
+                  $("s.h3.cart__subtotal.compare_price").show();
+                  $('span#cart_total').text('$'+totalprice);
+                  $('span.cart__subtotal').text('$'+totalprice);
+       }
+
+   function removeProduct(productCheck)
+  {
+  // jQuery.post('/cart/update.js', {updates: {31977965748309: 0, 12690442092629: 0}});
+    $('input[name="discount"]').val(' ');
+    $('[data-handle="no-box"]').hide();
+   // $('tr[id="12690442092629"]').hide();
+    
+  }
+
+</script>
+{% assign UpsellProductCheck = "no"%}
+{% assign ansonTravelBags = "no"%}
+{% assign ansonGiftBox = "no"%}
+  {% for item in cart.items %}
+      {% if item.product.handle == 'anson-travel-bags' or item.product.handle == 'no-box'%}
+             {% assign UpsellProductCheck = "yes" %}
+      {% endif %}
+          {% if item.product.metafields.custom.cartmeassage == 'gift-box'%}
+             {% assign ansonGiftBox = "yes"%}
+          {%  endif %}
+  {% endfor %}
+{% if UpsellProductCheck == "no" and ansonGiftBox == "no" %}
+      <script>
+     removeProduct();
+      </script>
+{% endif %}
+{% if UpsellProductCheck == "yes" and ansonGiftBox == "yes" %}
+    <script>
+    customDiscount();
+    </script>
+{% else %}
+      <script>
+         removeProduct();
+      </script>
+{% endif %}
+      
+
+<style>
+div#messages,div#messagess {
+  width: 800px;
+  max-width: 100%;
+  overflow: visible;
+}
+  
+</style>

@@ -1,0 +1,103 @@
+<script type="lazyload2">
+	window.dataLayer = window.dataLayer || [];
+     var getJSON = function(url, callback) {
+            var xhr = new XMLHttpRequest();
+            xhr.open('GET', url, true);
+            xhr.responseType = 'json';
+            xhr.onload = function() {
+              var status = xhr.status;
+              if (status === 200) {
+                callback(null, xhr.response);
+              } else {
+                callback(status, xhr.response);
+              }
+            };
+            xhr.send();
+     };
+            
+    if(Shopify.Checkout.step == 'contact_information'){  
+      /* getJSON('/cart.js',function(err, data) {
+         getJSONData(data);
+       });
+  
+        function getJSONData(cart) {
+            var cartItems = cart.items.map(function(item, idx) {
+                  return {
+                      item_name : item.product_title.replace("'", ''),
+                      item_id : item.product_id + "_" + item.variant_id,
+                      price: item.price / 100,
+                      item_brand : item.vendor.replace("'", ''),
+                      item_category : 'All Products',
+                      item_variant : item.variant_title,
+                      quantity: item.quantity
+                  };
+              });
+            window.dataLayer.push({
+              event: 'begin_checkout',
+              ecommerce: {
+                items: cartItems
+              }
+            });
+        }*/
+    }
+
+   if(Shopify.Checkout.step == 'shipping_method'){  
+       getJSON('/cart.js',function(err, data) {
+         getJSONData(data);
+       });
+  
+        function getJSONData(cart) {
+            var cartItems = cart.items.map(function(item, idx) {
+                  return {
+                      item_name : item.product_title.replace("'", ''),
+                      item_id : item.product_id + "_" + item.variant_id,
+                      price: item.price / 100,
+                      item_brand : item.vendor.replace("'", ''),
+                      item_category : 'All Products',
+                      item_variant : item.variant_title,
+                      quantity: item.quantity
+                  };
+              });
+            window.dataLayer.push({
+              event: 'add_shipping_info',
+              ecommerce: {
+                items: cartItems
+              }
+            });
+        }
+    }
+  
+  
+    if(Shopify.Checkout.step == 'payment_method'){  
+      setTimeout(function(){
+       getJSON('/cart.js',function(err, data) {
+         getJSONData(data);
+       });
+  
+        function getJSONData(cart) {
+            var cartItems = cart.items.map(function(item, idx) {
+                  return {
+                     // currency: shop.currency ',
+                      item_name : item.product_title.replace("'", ''),
+                      item_id : item.product_id + "_" + item.variant_id,
+                      price: item.price / 100,
+                      item_brand : item.vendor.replace("'", ''),
+                      item_category : 'All Products',
+                      item_variant : item.variant_title,
+                      quantity: item.quantity
+                  };
+              });
+          
+          	var shipping_type = document.querySelectorAll("[data-review-section='shipping-cost']")[0].innerText;
+            window.dataLayer.push({
+              event: 'add_payment_info',
+              
+              ecommerce: {
+                shipping_tier: shipping_type,
+                items: cartItems
+              }
+            });
+        }
+     },2000);
+    }
+</script>

@@ -1,0 +1,48 @@
+<!--sections/single-banner.liquid-->
+{%- style -%}
+  
+{%- endstyle -%}
+  <div class="page-width banner_homepage12">
+      <a href="{{ section.settings.url }}">
+        {% if section.settings.hero_image_desktop %}
+            <img alt="" class="desktop-only bothimages lazy2" {% if section.settings.hero_image_mobile %} data-mobsrc="{{ section.settings.hero_image_mobile | img_url: '600x' }}" {% endif %} data-src="{{ section.settings.hero_image_desktop | img_url: '1400x' }}" style="width:auto;height:auto;" />
+        {% endif %} 
+ 
+      </a>
+  </div>
+{% schema %}
+{
+  "name": "Single Banner",
+  "class": "index-section index-section--single-page-banners",
+  "settings": [
+      {
+        "type": "image_picker",
+        "id": "hero_image_desktop",
+        "label": "Desktop Image"
+      },
+      {
+        "type": "image_picker",
+        "id": "hero_image_mobile",
+        "label": "Mobile Image"
+      },
+      {
+        "type": "url",
+        "id": "url",
+        "label": "URL"
+      }
+  ],
+  "presets": [
+    {
+      "name": "Single Banner",
+      "category": "Banner"
+    }
+  ]
+}
+{% endschema %}
+
+
+{% stylesheet %}
+{% endstylesheet %}
+
+{% javascript %}
+{% endjavascript %}

@@ -1,0 +1,287 @@
+<style>
+img{
+    vertical-align: top;
+}
+#MainContent > .shopify-section {
+    margin: 0;
+}
+.instagram, #stamped-reviews-widget,
+div#shopify-section-top-bar,
+div#yie-overlay-05f43b5c-ca91-5f9b-87c4-61b490ed5338{
+    display: none !important;
+}
+div#shopify-section-header {
+    display: none !important;
+}
+.limited-banner-section {
+    display: grid;
+    grid-template-columns: auto 960px;
+    align-items: center;
+}
+.banner-detail h3 {
+    font-size: 40px;
+    font-weight: 500;
+    line-height: 48px;
+    color: rgba(57, 44, 74, 1);
+    margin: 0 0 24px;
+    text-transform: capitalize;
+}
+.banner-detail h5 {
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 28.8px;
+    text-align: center;
+    position: relative;
+    text-transform: capitalize;
+    margin: 0 auto;
+    max-width: 409px;
+}
+.banner-detail span {
+    color: rgba(147, 106, 205, 1);
+}
+.banner-detail h5:after {
+    content: "";
+    height: 2px;
+    width: 80px;
+    background-color: rgba(147, 106, 205, 1);
+    position: absolute;
+    top: 50%;
+    bottom: 0;
+    right: 0;
+}
+.banner-detail {
+    text-align: center;
+}
+.banner-detail h5:before {
+    content: "";
+    height: 2px;
+    width: 80px;
+    background-color: rgba(147, 106, 205, 1);
+    position: absolute;
+    top: 50%;
+    bottom: 0;
+    left: 0;
+}
+.banner-detail h2 {
+    font-family: Greycliff CF;
+    font-size: 88px;
+    font-weight: 700;
+    line-height: 79.2px;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+    color: #392C4A;
+}
+.banner-detail h2 strong {
+    font-weight: 700;
+    color: #936ACD;
+}
+.button {
+    background: transparent;
+    position: relative;
+    min-height: inherit;
+    min-width: inherit;
+    padding: 11.5px 0 11.5px 14.5px;
+    background-image: url(https://cdn.shopify.com/s/files/1/0216/8904/files/Subtract.svg?v=1716914203);
+    background-size: contain;
+    background-position: center left;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+.button:after,
+.button:before{
+    display: none;
+}
+.button a {
+    padding: 9px 32px;
+    background-color: #FFFFFF;
+    text-transform: uppercase;
+    font-size: 16px;
+    font-weight: 700;
+    color: #392C4A;
+    line-height: 24px;
+    letter-spacing: 2px;
+}
+.banner-detail .button {
+    max-width: 318px;
+    margin: 48px auto 0;
+}
+.banner-detail .button a {
+    background-color: #5F497B;
+    color: #fff;
+}
+.buy-get-section {
+    padding: 24px 0;
+    background-color: #5F497B;
+}
+.buy-get-section .section-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+}
+.buy-get-section .section-content .sale-text {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 36px;
+    color: #FFFFFF;
+    text-transform: uppercase;
+}
+.buy-get-section .section-content .free-text {
+    padding: 16px;
+    background: #936ACD80;
+    border: 2px dotted #AFA4BD;
+    border-radius: 8px;
+}
+.buy-get-section .section-content .free-text p {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 24px;
+    color: #fff;
+    text-transform: uppercase;
+}
+@media screen and (max-width: 1300px){
+    .limited-banner-section {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+@media screen and (max-width: 1024px){
+    .limited-banner-section {
+        padding: 30px 0;
+    }
+    .banner-detail h2 {
+        font-size: 50px;
+        line-height: 60px;
+    }
+    .banner-detail h3 {
+        font-size: 30px;
+        line-height: 40px;
+        margin: 0 0 10px;
+    }
+    .banner-detail {
+        padding: 0 0 0 15px;
+    }
+    .banner-detail h5:before,.banner-detail h5:after {
+        width: 60px;
+    }
+    .buy-get-section .section-content .free-text p,
+    .buy-get-section .section-content .sale-text{
+        font-size: 20px;
+    }
+}
+@media screen and (max-width: 991px){
+    .buy-get-section .section-content .free-text{
+        padding: 10px 16px;
+    }
+}
+@media screen and (max-width: 767px){
+    .limited-banner-section {
+        grid-template-columns: repeat(1, 1fr);
+        gap: 30px;
+    }
+    .limited-banner-section .banner-image {
+        order: -1;
+    }
+    .banner-detail .button {
+        margin-top: 20px;
+    }
+    .banner-detail {
+          padding: 0 15px !important;
+    }
+    .buy-get-section .section-content {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+    .buy-get-section .section-content .free-text p,
+    .buy-get-section .section-content .sale-text{
+        font-size: 16px;
+    }
+}
+</style>
+
+<div class="buy-get-section">
+    <div class="section-content">
+        <div class="sale-text">
+            <img src="{{ section.settings.sale_image | img_url: 'master' }}">
+            <p>{{ section.settings.sale_text }}</p>
+        </div>
+        <div class="free-text">
+            <p>{{ section.settings.free_text }}</p>
+        </div>
+    </div>
+</div>
+<section class="limited-banner-section">
+    <div class="banner-detail">
+        <h3>{{ section.settings.anson_belt }}</h3>
+        <h2>{{ section.settings.section_title }}</h2>
+        <h5>{{ section.settings.limited_text }}</h5>
+        <div class="button">
+            <a href="{{ section.settings.button_link }}">{{ section.settings.button_text }}</a>
+        </div>
+    </div>
+    <div class="banner-image">
+        <img src="{{ section.settings.banner_img | img_url:'master' }}">
+    </div>
+</section>
+
+{% schema %}
+{
+    "name": "Limited Banner Section",
+    "settings": [
+        {
+            "id" : "sale_image",
+            "type" : "image_picker",
+            "label" : "Sale Image"
+        },
+        {
+            "id" : "sale_text",
+            "type" : "text",
+            "label" : "Sale Text"
+        },
+        {
+            "id" : "free_text",
+            "type" : "text",
+            "label" : "Free Text"
+        },
+        {
+            "type": "text",
+            "id": "anson_belt",
+            "label": "Banner-detail"
+        },
+        {
+            "type": "richtext",
+            "id": "section_title",
+            "label": "Section Title"
+        },
+        {
+            "type": "text",
+            "id": "limited_text",
+            "label": "Limited Text"
+        },
+        {
+            "type": "image_picker",
+            "id": "banner_img",
+            "label": "Banner Image"
+        },
+        {
+            "type": "url",
+            "id": "button_link",
+            "label": "Button Link"
+        },
+        {
+            "type": "text",
+            "id": "button_text",
+            "label": "Button Text"
+        } 
+    ],
+    "presets": [
+        {
+            "name": "Limited Banner Section"
+        }
+    ]
+}
+{% endschema %}

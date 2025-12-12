@@ -1,0 +1,215 @@
+<div class="cart__ctas" {{ block.shopify_attributes }}>
+  <noscript>
+    <button type="submit" class="cart__update-button button button--secondary" form="cart">
+      {{ 'sections.cart.update' | t }}
+    </button>
+  </noscript>
+  <button
+    type="submit"
+    id="checkout"
+    onclick="loading()"
+    class="cart__checkout-button button"
+    name="checkout"
+    {% if cart == empty %}
+      disabled
+    {% endif %}
+    form="cart"
+  >
+    {{ 'sections.cart.checkout' | t }}
+    <i class="fa-regular fa-lock"></i>
+  </button>
+</div>
+
+<div class="mobile-only con-gur-box">
+  <p class="or-text">or</p>
+  <a href="/" class="cont-shop">Continue Shopping</a>
+  <img src="{{ 'gurantee1.png' | asset_url }}">
+</div>
+<div class="cart-shopping desktop-only">
+  {% assign last_item = cart.items | first %}
+  {% if last_item %}
+    {% if last_item.product.tags contains 'CASSALE' %}
+      <a href="https://ansonbelt.com/collections/cas-sale" class="link Continue" style="color:#5f497b"
+        >Continue Shopping</a
+      >
+    {% elsif last_item.product.tags contains 'womens-complete-belts-early-bfcm' %}
+      <a
+        href="https://ansonbelt.com/products/womens-complete-belts-early-bfcm"
+        class="link Continue"
+        style="color:#5f497b"
+        >Continue Shopping</a
+      >
+    {% elsif last_item.product.tags contains 'anson-box-set-early-bfcm' %}
+      <a
+        href="https://ansonbelt.com/products/anson-box-set-early-bfcm"
+        class="link Continue"
+        style="color:#5f497b"
+        >Continue Shopping</a
+      >
+    {% elsif last_item.product.tags contains 'influencer' %}
+      <a href="https://ansonbelt.com/products/influencer" class="link Continue" style="color:#5f497b"
+        >Continue Shopping</a
+      >
+    {% elsif last_item.product.tags contains 'gentz' %}
+      <a href="https://ansonbelt.com/products/gentz" class="link Continue" style="color:#5f497b">Continue Shopping</a>
+    {% elsif last_item.product.tags contains 'billieboxset' %}
+      <a
+        href="https://ansonbelt.com/products/billie-box-set"
+        class="link Continue"
+        style="color:#5f497b"
+        >Continue Shopping</a
+      >
+    {% elsif last_item.product.tags contains 'alphamboxset' %}
+      <a
+        href="https://ansonbelt.com/products/alpham-box-set"
+        class="link Continue"
+        style="color:#5f497b"
+        >Continue Shopping</a
+      >
+    {% elsif last_item.product.tags contains 'mostpopularcompletebelts' %}
+      <a
+        href="https://ansonbelt.com/collections/most-popular-complete-belts"
+        class="link Continue"
+        style="color:#5f497b"
+        >Continue Shopping</a
+      >
+    {% elsif last_item.product.tags contains 'rmrsboxset' %}
+      <a
+        href="https://ansonbelt.com/collections/rmrs-box-set"
+        class="link Continue"
+        style="color:#5f497b"
+        >Continue Shopping</a
+      >
+    {% elsif last_item.product.tags contains 'mostpopulargiftboxes' %}
+      <a
+        href="https://ansonbelt.com/collections/most-popular-gift-boxes"
+        class="link Continue"
+        style="color:#5f497b"
+        >Continue Shopping</a
+      >
+    {% elsif last_item.product.tags contains 'Loops' %}
+      <a
+        href="https://ansonbelt.com/collections/metal-loops"
+        class="link Continue"
+        style="color:#5f497b"
+        >Continue Shopping</a
+      >
+    {% elsif last_item.product.tags contains 'metal-loops-set-of-3' %}
+      <a
+        href="https://ansonbelt.com/products/1-25-metal-loops-set-of-3"
+        class="link Continue"
+        style="color:#5f497b"
+        >Continue Shopping</a
+      >
+    {% elsif last_item.product.tags contains 'women-box-set' %}
+      <a
+        href="https://ansonbelt.com/products/women-box-set"
+        class="link Continue"
+        style="color:#5f497b"
+        >Continue Shopping</a
+      >
+    {% elsif last_item.product.tags contains 'mainBoxSetMen' %}
+      <a href="https://ansonbelt.com/products/box-set" class="link Continue" style="color:#5f497b">Continue Shopping</a>
+    {% elsif last_item.product.tags contains 'women-complete-belts' %}
+      <a
+        href="https://ansonbelt.com/products/women-complete-belts"
+        class="link Continue"
+        style="color:#5f497b"
+        >Continue Shopping</a
+      >
+    {% elsif last_item.product.tags contains 'menscompletebelts' %}
+      <a
+        href="https://ansonbelt.com/products/complete-belts"
+        class="link Continue"
+        style="color:#5f497b"
+        >Continue Shopping</a
+      >
+    {% elsif last_item.product.tags contains 'newcompletebelts' %}
+      <a
+        href="https://ansonbelt.com/products/new-complete-belts"
+        class="link Continue"
+        style="color:#5f497b"
+        >Continue Shopping</a
+      >
+    {% elsif last_item.product.tags contains 'invincibeltcompletebelt' %}
+      <a
+        href="https://ansonbelt.com/products/invincibelt-complete-belt"
+        class="link Continue"
+        style="color:#5f497b"
+        >Continue Shopping</a
+      >
+    {% elsif last_item.product.tags contains 'ecucompletebelts' %}
+      <a
+        href="https://ansonbelt.com/products/ecu-complete-belts"
+        class="link Continue"
+        style="color:#5f497b"
+        >Continue Shopping</a
+      >
+    {% elsif last_item.product.tags contains 'womenbuckles' %}
+      <a
+        href="https://ansonbelt.com/collections/women-buckles"
+        class="link Continue"
+        style="color:#5f497b"
+        >Continue Shopping</a
+      >
+    {% elsif last_item.product.tags contains 'complete-belts-early-bfcm' %}
+      <a
+        href="https://ansonbelt.com/products/complete-belts-early-bfcm"
+        class="link Continue"
+        style="color:#5f497b"
+        >Continue Shopping</a
+      >
+    {% elsif last_item.product.tags contains 'womens-box-set-early-bfcm' %}
+      <a
+        href="https://ansonbelt.com/products/womens-box-set-early-bfcm"
+        class="link Continue"
+        style="color:#5f497b"
+        >Continue Shopping</a
+      >
+    {% elsif last_item.product.tags contains 'type_buckles' %}
+      {% if last_item.product.tags contains 'mens' %}
+        <a
+          href="https://ansonbelt.com/collections/buckles/size_1-25"
+          class="link Continue"
+          style="color:#5f497b"
+          >Continue Shopping</a
+        >
+      {% else %}
+        <a
+          href="https://ansonbelt.com/collections/women-buckles/size_1-25"
+          class="link Continue"
+          style="color:#5f497b"
+          >Continue Shopping</a
+        >
+      {% endif %}
+    {% elsif last_item.product.tags contains 'type_straps' %}
+      {% if last_item.product.tags contains 'mens' %}
+        <a
+          href="https://ansonbelt.com/collections/straps/"
+          class="link Continue"
+          style="color:#5f497b"
+          >Continue Shopping</a
+        >
+      {% endif %}
+      {% if last_item.product.tags contains 'girls' -%}
+        %}
+        <a
+          href="https://ansonbelt.com/collections/women-straps/"
+          class="link Continue"
+          style="color:#5f497b"
+          >Continue Shopping</a
+        >
+      {% endif %}
+    {% elsif last_item.product.tags contains 'womenstraps' %}
+      <a
+        href="https://ansonbelt.com/collections/women-straps/"
+        class="link Continue"
+        style="color:#5f497b"
+        >Continue Shopping</a
+      >
+    {% else %}
+      <a href="/" class="link Continue" style="color:#5f497b">Continue Shopping</a>
+    {% endif %}
+  {% endif %} 
+  <img src="https://cdn.shopify.com/s/files/1/0216/8904/files/available-at-checkout_7-trasperant_1.png?v=1743788898">
+</div>

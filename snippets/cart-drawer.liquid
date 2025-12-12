@@ -1,0 +1,993 @@
+{% comment %}
+  Renders cart drawer
+
+  Usage:
+  {% render 'cart-drawer' %}
+{% endcomment %}
+
+<script src="{{ 'cart.js' | asset_url }}" defer="defer"></script>
+
+<style>
+    button.button.button--tertiary[aria-label="Remove Anson Belt 4 Strap Hanger (FREE)"]{
+    display:none;
+  }
+  button#CartDrawer-Checkout {
+    font-weight: 600;
+}
+  .cart-drawer__warnings.center {
+    display: flex !important;
+}
+  .total_right {
+    display: flex;
+    font-size: 14px;
+    align-items: center;
+    margin-bottom: 10px;
+}
+  .product-form__submit span {
+    display: inline !important;
+}
+  button.product-form__submit.button.button--full-width.button--primary span::after
+  {
+        top: 3px;
+  }
+  .product-form__submit span {
+    text-decoration: underline;
+}
+  .upsell .product-form__buybtn button.product-form__submit
+  {
+   text-decoration: none; 
+  }
+    quantity-popover span.quantity {
+      font-size: 15px;
+  }
+      div#freeShipping .width {
+        background: #5f497b !important;
+        height: 8px;
+        display: flex;
+        border-radius: 5px;
+    }
+      .confirmationM .shipping-bar svg.shipping-icon {
+        fill: #5f497b;
+    }
+      p.shipping-texts {
+        font-size: 16px;
+        /* font-weight: 600; */
+        text-align: center;
+        padding: 8px;
+    }
+      .width-full {
+        width: 100% !important;
+        background: #5f497b !important;
+        height: 8px;
+        display: flex !important;
+        border-radius: 5px;
+    }
+      .confirmationM .shipping-bar {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+      div#FreeShipping {
+        border-radius: 10px;
+        height: 9px;
+        background: #0000001c;
+        height: 8px;
+        width: 100%;
+        float: left !important;
+        display: block !important;
+    }
+        .cart-drawer__footer del.h3.cart__subtotals.compare_priceas.del {
+          padding-bottom: 0px;
+          margin-bottom: 0px;
+          text-decoration: line-through;
+          font-size: 16px;
+      }
+        cart-drawer-items del.del {
+          text-decoration: line-through;
+      }
+        .drawer {
+          visibility: hidden;
+        }
+
+  .cart-drawer .drawer__cart-items-wrapper td.cart-item__details {
+    display: flex;
+    flex-direction: column;
+}
+.cart-drawer .drawer__cart-items-wrapper td.cart-item__details .cart-item__discounted-prices,
+.cart-drawer .drawer__cart-items-wrapper td.cart-item__details .product-option,
+.cart-drawer .drawer__cart-items-wrapper td.cart-item__details ul.discounts.list-unstyled {
+    order: 1;
+}
+.cart-drawer__footer .totals {
+    padding: 0 0 10px;
+}
+</style>
+{% assign hangerAnson = true %}
+{% assign actual_total = 0 %}
+{% assign compare_total = 0 %}
+
+{%- for item in cart.items -%}
+  {% assign total_price = item.line_price %} 
+  {% assign total_compare_price = item.variant.compare_at_price | default: 0 | times: item.quantity %}
+  {% assign actual_total = actual_total | plus: total_price %}
+
+  {% if item.variant.compare_at_price and item.variant.compare_at_price > item.price %}
+      {% assign compare_total = compare_total | plus: total_compare_price %}
+  {% else %}
+      {% assign compare_total = compare_total | plus: total_price %}
+  {% endif %}
+ 
+  {% if item.product.type contains 'Hanger' %}
+    {% assign myhangerAnson = true %}
+  {% endif %}
+  {% if item.product.type contains 'Anson Box Set'
+    or item.product.type contains 'Complete Belts'
+    or item.product.type contains 'Straps'
+    or item.product.type contains 'Clothing Accessories'
+  %}
+    {% assign hangerAnson = false %}
+  {% endif %}
+{% endfor %}
+<cart-drawer class="drawer{% if cart == empty %} is-empty{% endif %}">
+  <div id="CartDrawer" class="cart-drawer">
+    <div id="CartDrawer-Overlay" class="cart-drawer__overlay"></div>
+    <div
+      class="drawer__inner"
+      role="dialog"
+      aria-modal="true"
+      aria-label="{{ 'sections.cart.title' | t }}"
+      tabindex="-1">
+      {%- if cart == empty -%}
+        <div class="drawer__inner-empty">
+          <div class="cart-drawer__warnings center{% if settings.cart_drawer_collection != blank %} cart-drawer__warnings--has-collection{% endif %}">
+            <div class="cart-drawer__empty-content">
+              <h2 class="cart__empty-text">{{ 'sections.cart.empty' | t }}</h2>
+              <button
+                class="drawer__close"
+                type="button"
+                onclick="this.closest('cart-drawer').close()"
+                aria-label="{{ 'accessibility.close' | t }}"
+              >
+                {% render 'icon-close' %}
+              </button>
+              <a href="{{ routes.all_products_collection_url }}" class="button">
+                {{ 'general.continue_shopping' | t }}
+              </a>
+
+              {%- if shop.customer_accounts_enabled and customer == null -%}
+                <p class="cart__login-title h3">{{ 'sections.cart.login.title' | t }}</p>
+                <p class="cart__login-paragraph">
+                  {{ 'sections.cart.login.paragraph_html' | t: link: routes.account_login_url }}
+                </p>
+              {%- endif -%}
+            </div>
+          </div>
+          {%- if settings.cart_drawer_collection != blank -%}
+            <div class="cart-drawer__collection">
+              {% render 'card-collection', card_collection: settings.cart_drawer_collection, columns: 1 %}
+            </div>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+      {%- if cart.item_count > 0 -%}
+        <div class="drawer__header">
+          <h2 class="drawer__heading">{{ 'sections.cart.title' | t }}</h2>
+          <button
+            class="drawer__close"
+            type="button"
+            onclick="this.closest('cart-drawer').close()"
+            aria-label="{{ 'accessibility.close' | t }}">
+            {% render 'icon-close' %}
+          </button>
+
+          <span class="added-item"><i class="fa-thin fa-check"></i> An item was added to the cart </span>
+        </div>
+
+        {% comment %} Shipping progress bar {% endcomment %}
+        {% assign percentage = cart.total_price | divided_by: 70 %}
+        {% assign percentage = percentage | times: 1 %}
+        <div class="confirmationM w3_bg" id="freeShipping">
+          <div class="shipping-bar">
+            <div class="one w3_bg orange" id="FreeShipping">
+              {% if percentage < 100 %}
+                <div class="width w3_bg" style="width: {{ percentage }}% !important;"></div>
+              {% else %}
+                <div class="width-full 3_bg"></div>
+              {% endif %}
+            </div>
+            <svg
+              class="shipping-icon"
+              xmlns="http://www.w3.org/2000/svg"
+              width="23"
+              height="18"
+              fill="none"
+              viewBox="0 0 23 18">
+              <path fill="currentColor" d="M14.84 3.49272c-.5523 0-1 .44772-1 1 0 .55229.4477 1 1 1v-2Zm5.5121 1.91583-.7071.70704.0001.00011.707-.70715Zm-2.5598 7.46455c-.5522 0-1 .4477-1 1s.4478 1 1 1v-2Zm-16.40629-.5178.9931-.1173-.9931.1173Zm0-9.47553.9931.11728v-.00001l-.9931-.11727Zm1.50693-1.48993.1066.9943h.00001l-.10661-.9943Zm10.25446 0-.1066.9943.1066-.9943Zm1.5069 1.48993-.9931.11727v.00001l.9931-.11728Zm.1857 2.61295h3.3012v-2H14.84v2Zm3.3012 0c.5641 0 1.1051.22409 1.5038.62287l1.4143-1.41408c-.7739-.77403-1.8236-1.20879-2.9181-1.20879v2Zm1.5039.62298c.3988.39882.6229.93975.6229 1.50382h2c0-1.09448-.4348-2.14418-1.2088-2.91812l-1.4141 1.4143Zm.6229 1.50382v4.61638h2V7.61952h-2Zm0 4.61638c0 .3519-.2853.6372-.6372.6372v2c1.4565 0 2.6372-1.1807 2.6372-2.6372h-2Zm-.6372.6372h-1.8385v2h1.8385v-2ZM8.02017 15.235c1.52194 0 3.00003-.1524 4.38183-.3028l-.2165-1.9883c-1.3853.1508-2.76468.2911-4.16533.2911v2Zm-5.15985-2.4138c-.25738-.0831-.44914-.3116-.48121-.5832l-1.986202.2346c.125693 1.0643.867052 1.9335 1.852812 2.2519l.6146-1.9033Zm-.48121-.5832C2.19682 10.6945 2 9.17459 2 7.61752H0C0 9.31821.215453 10.97.392908 12.4726l1.986202-.2346ZM2 7.61752c0-1.55708.19682-3.077.37911-4.62047L.392908 2.76248C.215453 4.26509 0 5.91682 0 7.61752h2Zm.37911-4.62048c.0379-.32096.29762-.57829.62043-.6129L2.78634.395535C1.53716.529461.540406 1.51337.392906 2.7625l1.986204.23454Zm.62044-.6129C4.67158 2.20487 6.32308 2 8.02017 2V0c-1.83069 0-3.6121.221659-5.23383.395536l.21321 1.988604ZM8.02017 2c1.6971 0 3.34863.20487 5.02063.38414L13.254.395536C11.6323.221659 9.85087 0 8.02017 0v2Zm5.02063.38414c.3228.03461.5825.29194.6204.6129l1.9862-.23454C15.4999 1.51337 14.5032.529461 13.254.395535l-.2132 1.988605Zm.6204.61291c.1823 1.54347.3791 3.06339.3791 4.62047h2c0-1.7007-.2154-3.35244-.3929-4.85503l-1.9862.23456Zm.3791 4.62047c0 1.25835-.1292 2.50138-.2761 3.75258l1.9864.2332c.1476-1.2575.2897-2.60098.2897-3.98578h-2ZM15.0406 16c-.9744 0-1.7643-.7899-1.7643-1.7643h-2c0 2.079 1.6853 3.7643 3.7643 3.7643v-2Zm-1.7643-1.7643c0-.9744.7899-1.7643 1.7643-1.7643v-2c-2.079 0-3.7643 1.6853-3.7643 3.7643h2Zm1.7643-1.7643c.9743 0 1.7642.7899 1.7642 1.7643h2c0-2.0789-1.6853-3.7643-3.7642-3.7643v2Zm1.7642 1.7643c0 .9744-.7898 1.7643-1.7642 1.7643v2c2.0789 0 3.7642-1.6853 3.7642-3.7643h-2ZM5.27143 16c-.97438 0-1.76427-.7899-1.76427-1.7643h-2c0 2.079 1.68533 3.7643 3.76427 3.7643v-2Zm-1.76427-1.7643c0-.9744.7899-1.7643 1.76427-1.7643v-2c-2.07895 0-3.76427 1.6853-3.76427 3.7643h2Zm1.76427-1.7643c.97438 0 1.76428.7899 1.76428 1.7643h2c0-2.079-1.68532-3.7643-3.76428-3.7643v2Zm1.76428 1.7643c0 .9744-.78989 1.7643-1.76428 1.7643v2c2.07894 0 3.76428-1.6853 3.76428-3.7643h-2Z"></path>
+            </svg>
+          </div>
+          {% if cart.total_price >= 7000 %}
+            <p class="shipping-texts" style="display: block;">Congrats! You've earned Free U.S. Shipping!</p>
+          {% else %}
+            <p class="shipping-texts" style="display: block;">
+              Add {{ 7000 | minus: cart.total_price | money }} more to get Free U.S. Shipping!
+            </p>
+          {% endif %}
+        </div>
+        {% comment %} end Shipping progress bar {% endcomment %}
+      {% endif %}
+      <cart-drawer-items
+        {% if cart == empty %}
+          class=" is-empty"
+        {% endif %}>
+        <form
+          action="{{ routes.cart_url }}"
+          id="CartDrawer-Form"
+          class="cart__contents cart-drawer__form"
+          method="post">
+          <div id="CartDrawer-CartItems" class="drawer__contents js-contents">
+            {%- if cart != empty -%}
+              <div class="drawer__cart-items-wrapper">
+                <table class="cart-items" role="table">
+                  {% comment %}
+                    <thead role="rowgroup">
+                      <tr role="row">
+                        <th id="CartDrawer-ColumnProductImage" role="columnheader">
+                          <span class="visually-hidden">{{ 'sections.cart.headings.image' | t }}</span>
+                        </th>
+                        <th
+                          id="CartDrawer-ColumnProduct"
+                          class="caption-with-letter-spacing"
+                          scope="col"
+                          role="columnheader"
+                        >
+                          {{ 'sections.cart.headings.product' | t }}
+                        </th>
+                        <th
+                          id="CartDrawer-ColumnTotal"
+                          class="right caption-with-letter-spacing"
+                          scope="col"
+                          role="columnheader"
+                        >
+                          {{ 'sections.cart.headings.total' | t }}
+                        </th>
+                        <th id="CartDrawer-ColumnQuantity" role="columnheader">
+                          <span class="visually-hidden">{{ 'sections.cart.headings.quantity' | t }}</span>
+                        </th>
+                      </tr>
+                    </thead>
+                  {% endcomment %}
+                  <tbody role="rowgroup">
+                    {%- for item in cart.items -%}
+                      {% assign handle = item.product.handle %}
+                      <tr id="CartDrawer-Item-{{ item.index | plus: 1 }}" class="cart-item" role="row">
+                        <td class="cart-item__media" role="cell" headers="CartDrawer-ColumnProductImage">
+                          {% if item.image %}
+                            {% comment %} Leave empty space due to a:empty CSS display: none rule {% endcomment %}
+                            {% if handle contains 'no-box'
+                              or handle contains 'anson-travel-bags'
+                              or handle contains 'anson-belt-4-strap-hanger-in-gunmetal-free'
+                              or handle contains 'add-on-premium-leather-strap-test-only-pls-not-buy'
+                            %}
+                              <a href="javascript:void(0)" class="cart-item__link noLink"></a>
+                            {% else %}
+                              <a href="{{ item.url }}" class="cart-item__link" tabindex="-1" aria-hidden="true"> </a>
+                            {% endif %}
+                            {% if item.product.handle contains 'complete' %}
+                              {% for p in item.properties %}
+                                {% if p.first contains 'Width' %}
+                                  {% assign width = p.last | handleize %}
+                                {% endif %}
+                                {% if p.first contains 'Strap' %}
+                                  {% assign strap = p.first | handleize | remove: 'strap-1-' %}
+                                {% endif %}
+                                {% if p.first contains 'Buckle' %}
+                                  {% assign buckle = p.first | handleize | remove: 'buckle-1-' %}
+                                {% endif %}
+                              {% endfor %}
+                              {% if item.product.handle == 'women-complete-belts' %}
+                            {% assign width = "1-25" %}
+                          
+                        {% endif %}
+                              {% capture CustomImage %}{{ width }}-{{ strap }}-and-{{ buckle }}.jpg{% endcapture %}
+                              <img
+                                class="cart-item__image"
+                                src="{{ CustomImage | file_url }}"
+                                alt="{{ item.image.alt | escape }}"
+                                loading="lazy"
+                                width="150"
+                                height="{{ 150 | divided_by: item.image.aspect_ratio | ceil }}"
+                              >
+
+                            {% else %}
+                              <img
+                                class="cart-item__image"
+                                src="{{ item.image | image_url: width: 300 }}"
+                                alt="{{ item.image.alt | escape }}"
+                                loading="lazy"
+                                width="150"
+                                height="{{ 150 | divided_by: item.image.aspect_ratio | ceil }}"
+                              >
+                            {% endif %}
+                          {% endif %}
+                        </td>
+
+                        <td class="cart-item__details" role="cell" headers="CartDrawer-ColumnProduct">
+                          {%- if settings.show_vendor -%}
+                            <p class="caption-with-letter-spacing light">{{ item.product.vendor }}</p>
+                          {%- endif -%}
+                          {% if handle contains 'no-box'
+                            or handle contains 'anson-travel-bags'
+                            or handle contains 'anson-belt-4-strap-hanger-in-gunmetal-free'
+                            or handle contains 'add-on-premium-leather-strap-test-only-pls-not-buy'
+                          %}
+                            <a href="javascript:void(0)" class="cart-item__name h4 break noLink">
+                              {{- item.product.title | escape -}}
+                            </a>
+                          {% else %}
+                            <a href="{{ item.url }}" class="cart-item__name h4 break">
+                              {{- item.product.title | escape -}}
+                            </a>
+                          {% endif %}
+
+                          {% if item.variant.compare_at_price > 0 %}
+                            {% assign total_compare_price = item.variant.compare_at_price | times: item.quantity %}
+                          {% endif %}
+
+                          {%- if item.original_price != item.final_price -%}
+                            <div class="cart-item__discounted-prices">
+                              <span class="visually-hidden">
+                                {{ 'products.product.price.regular_price' | t }}
+                              </span>
+                              <s class="cart-item__old-price product-option">
+                                {{- item.original_price | money -}}
+                              </s>
+                              <span class="visually-hidden">
+                                {{ 'products.product.price.sale_price' | t }}
+                              </span>
+                              <strong class="cart-item__final-price product-option">
+                                {{ item.final_price | money }}
+                              </strong>
+                            </div>
+                          {%- else -%}
+                            <div class="product-option">
+                              {{ item.original_price | money }}
+                            </div>
+                          {%- endif -%}
+
+                          {%- if item.product.has_only_default_variant == false
+                            or item.properties.size != 0
+                            or item.selling_plan_allocation != null
+                          -%}
+                            <dl>
+                              {%- if item.product.has_only_default_variant == false -%}
+                                {%- for option in item.options_with_values -%}
+                                  <div class="product-option">
+                                    <dt>{{ option.name }}:</dt>
+                                    <dd>
+                                      {{ option.value -}}
+                                      {%- unless forloop.last %}, {% endunless %}
+                                    </dd>
+                                  </div>
+                                {%- endfor -%}
+                              {%- endif -%}
+
+                              {%- for property in item.properties -%}
+                                {%- assign property_first_char = property.first | slice: 0 -%}
+                                {%- if property.last != blank and property_first_char != '_' -%}
+                                  {% unless property.first contains 'randomString' %}
+                                    <div class="product-option">
+                                      <dt>{{ property.first }}</dt>
+                                      <dd>
+                                        {%- if property.last contains '/uploads/' -%}
+                                          <a href="{{ property.last }}" class="link" target="_blank">
+                                            {{ property.last | split: '/' | last }}
+                                          </a>
+                                        {%- else -%}
+                                          {%- assign property_parts = property.last | split: 'SKU:' -%}
+                                          {{ property_parts[0] | strip }}
+                                        {%- endif -%}
+                                      </dd>
+                                    </div>
+                                  {% endunless %}
+                                {%- endif -%}
+                              {%- endfor -%}
+                            </dl>
+
+                            <p class="product-option">{{ item.selling_plan_allocation.selling_plan.name }}</p>
+                          {%- endif -%}
+
+                          <ul
+                            class="discounts list-unstyled"
+                            role="list"
+                            aria-label="{{ 'customer.order.discount' | t }}"
+                          >
+                            {%- for discount in item.discounts -%}
+                              <li class="discounts__discount">
+                                {%- render 'icon-discount' -%}
+                                {{ discount.title }}
+                              </li>
+                            {%- endfor -%}
+                          </ul>
+                        </td>
+
+                        <td class="cart-item__totals right" role="cell" headers="CartDrawer-ColumnTotal">
+                          <div class="loading-overlay hidden">
+                            <div class="loading-overlay__spinner">
+                              <svg
+                                aria-hidden="true"
+                                focusable="false"
+                                role="presentation"
+                                class="spinner"
+                                viewBox="0 0 66 66"
+                                xmlns="http://www.w3.org/2000/svg"
+                              >
+                                <circle class="path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle>
+                              </svg>
+                            </div>
+                          </div>
+
+                          <div class="cart-item__price-wrapper">
+                            {% if total_compare_price > item.original_line_price %}
+                              <del class="del">
+                                {{ total_compare_price | money }}
+                              </del>
+                              <span class="price">
+                                {{ item.original_line_price | money }}
+                              </span>
+                            {% else %}
+                              <span class="price">
+                                {{ item.original_line_price | money }}
+                              </span>
+                            {% endif %}
+
+                            {%- if item.variant.available and item.unit_price_measurement -%}
+                              <div class="unit-price caption">
+                                <span class="visually-hidden">{{ 'products.product.price.unit_price' | t }}</span>
+                                {{ item.variant.unit_price | money }}
+                                <span aria-hidden="true">/</span>
+                                <span class="visually-hidden"
+                                  >&nbsp;{{ 'accessibility.unit_price_separator' | t }}&nbsp;</span
+                                >
+                                {%- if item.variant.unit_price_measurement.reference_value != 1 -%}
+                                  {{- item.variant.unit_price_measurement.reference_value -}}
+                                {%- endif -%}
+                                {{ item.variant.unit_price_measurement.reference_unit }}
+                              </div>
+                            {%- endif -%}
+                          </div>
+                        </td>
+
+                        <td class="cart-item__quantity" role="cell" headers="CartDrawer-ColumnQuantity">
+                          <div class="cart-item__quantity-wrapper">
+                            {% if handle contains 'no-box'
+                              or handle contains 'anson-travel-bags'
+                              or handle contains 'anson-belt-4-strap-hanger-in-gunmetal-free'
+                              or handle contains 'add-on-premium-leather-strap-test-only-pls-not-buy'
+                            %}
+                              <span class="quantity">Quantity: {{ item.quantity }}</span>
+                            {% else %}
+                              <quantity-input class="quantity">
+                                <button
+                                  class="quantity__button no-js-hidden"
+                                  name="minus"
+                                  type="button"
+                                   data-handle="{{handle}}"
+                                  data-key="{{ item.key }}"
+                                  {%- for property in item.properties -%}
+                                    {%- if property.first == 'randomString' -%}
+                                      data-randomString="{{ property.last }}"
+                                    {%- endif -%}
+                                  {%- endfor -%}
+                                >
+                                  <span class="visually-hidden">
+                                    {{-
+                                      'products.product.quantity.decrease'
+                                      | t: product: item.product.title
+                                      | escape
+                                    -}}
+                                  </span>
+                                  {% render 'icon-minus' %}
+                                </button>
+                                <input
+                                  class="quantity__input"
+                                  type="number"
+                                  name="updates[]"
+                                  data-handle="{{handle}}"
+                                  value="{{ item.quantity }}"
+                                  min="0"
+                                  aria-label="{{ 'products.product.quantity.input_label' | t: product: item.product.title | escape }}"
+                                  id="Drawer-quantity-{{ item.index | plus: 1 }}"
+                                  data-index="{{ item.index | plus: 1 }}"
+                                  data-key="{{ item.key }}"
+                                  {%- for property in item.properties -%}
+                                    {%- if property.first == 'randomString' -%}
+                                      data-randomString="{{ property.last }}"
+                                    {%- endif -%}
+                                  {%- endfor -%}
+                                >
+                                <button
+                                  data-handle="{{handle}}"
+                                  class="quantity__button no-js-hidden"
+                                  name="plus"
+                                  type="button"
+                                  data-key="{{ item.key }}"
+                                  {%- for property in item.properties -%}
+                                    {%- if property.first == 'randomString' -%}
+                                      data-randomString="{{ property.last }}"
+                                    {%- endif -%}
+                                  {%- endfor -%}
+                                >
+                                  <span class="visually-hidden">
+                                    {{-
+                                      'products.product.quantity.increase'
+                                      | t: product: item.product.title
+                                      | escape
+                                    -}}
+                                  </span>
+                                  {% render 'icon-plus' %}
+                                </button>
+                              </quantity-input>
+                            {% endif %}
+                            
+                                <cart-remove-button
+                                  id="CartDrawer-Remove-{{ item.index | plus: 1 }}"
+                                  data-index="{{ item.index | plus: 1 }}"
+                                  data-key="{{ item.key }}"
+                                  data-quantity-variant-id="{{ item.variant.id }}"
+                                  {%- for property in item.properties -%}
+                                    {%- if property.first == 'randomString' -%}
+                                      data-randomString="{{ property.last }}"
+                                    {%- endif -%}
+                                  {%- endfor -%}>
+                                  <button
+                                    type="button"
+                                    class="button button--tertiary"
+                                    aria-label="{{ 'sections.cart.remove_title' | t: title: item.title }}" >
+                                    {% render 'icon-remove' %}
+                                  </button>
+                                </cart-remove-button>
+                          
+                          </div>
+
+                          <div
+                            id="CartDrawer-LineItemError-{{ item.index | plus: 1 }}"
+                            class="cart-item__error"
+                            role="alert"
+                          >
+                            <small class="cart-item__error-text"></small>
+                            <svg
+                              aria-hidden="true"
+                              focusable="false"
+                              role="presentation"
+                              class="icon icon-error"
+                              viewBox="0 0 13 13"
+                            >
+                              <circle cx="6.5" cy="6.50049" r="5.5" stroke="white" stroke-width="2"/>
+                              <circle cx="6.5" cy="6.5" r="5.5" fill="#EB001B" stroke="#EB001B" stroke-width="0.7"/>
+                              <path d="M5.87413 3.52832L5.97439 7.57216H7.02713L7.12739 3.52832H5.87413ZM6.50076 9.66091C6.88091 9.66091 7.18169 9.37267 7.18169 9.00504C7.18169 8.63742 6.88091 8.34917 6.50076 8.34917C6.12061 8.34917 5.81982 8.63742 5.81982 9.00504C5.81982 9.37267 6.12061 9.66091 6.50076 9.66091Z" fill="white"/>
+                              <path d="M5.87413 3.17832H5.51535L5.52424 3.537L5.6245 7.58083L5.63296 7.92216H5.97439H7.02713H7.36856L7.37702 7.58083L7.47728 3.537L7.48617 3.17832H7.12739H5.87413ZM6.50076 10.0109C7.06121 10.0109 7.5317 9.57872 7.5317 9.00504C7.5317 8.43137 7.06121 7.99918 6.50076 7.99918C5.94031 7.99918 5.46982 8.43137 5.46982 9.00504C5.46982 9.57872 5.94031 10.0109 6.50076 10.0109Z" fill="white" stroke="#EB001B" stroke-width="0.7">
+                            </svg>
+                          </div>
+                        </td>
+                      </tr>
+                    {%- endfor -%}
+                  </tbody>
+                </table>
+              </div>
+            {%- endif -%}
+            <p id="CartDrawer-LiveRegionText" class="visually-hidden" role="status"></p>
+            <p id="CartDrawer-LineItemStatus" class="visually-hidden" aria-hidden="true" role="status">
+              {{ 'accessibility.loading' | t }}
+            </p>
+          </div>
+          <div id="CartDrawer-CartErrors" role="alert"></div>
+        </form>
+      </cart-drawer-items>
+      <div class="drawer__footer">
+        {%- if settings.show_cart_note -%}
+          <details id="Details-CartDrawer">
+            <summary>
+              <span class="summary__title">
+                {{ 'sections.cart.note' | t }}
+                {% render 'icon-caret' %}
+              </span>
+            </summary>
+            <cart-note class="cart__note field">
+              <label class="visually-hidden" for="CartDrawer-Note">{{ 'sections.cart.note' | t }}</label>
+              <textarea
+                id="CartDrawer-Note"
+                class="text-area text-area--resize-vertical field__input"
+                name="note"
+                placeholder="{{ 'sections.cart.note' | t }}"
+              >{{ cart.note }}</textarea>
+            </cart-note>
+          </details>
+        {%- endif -%}
+
+        <!-- Start blocks -->
+        <!-- Subtotals -->
+
+        <div class="cart-drawer__footer" {{ block.shopify_attributes }}>
+          <div class="totals" role="status">
+            <h2 class="totals__subtotal">{{ 'sections.cart.subtotal' | t }}</h2>
+            <div class="total_right">
+              {% if compare_total != cart.original_total_price %}
+                <del class="h3 cart__subtotals compare_priceas del" style="color: #888;">
+                  {% if cart.total_discount > 0 %}
+                    {{ compare_total | plus: cart.total_discount | money }}
+                  {% else %}
+                    {{ compare_total | money }}
+                  {% endif %}
+                </del>
+              {% endif %}
+              <p class="totals__subtotal-value">{{ cart.total_price | money }}</p>
+            </div>
+          </div>
+          <div>
+            {%- if cart.cart_level_discount_applications.size > 0 -%}
+              <ul class="discounts list-unstyled" role="list" aria-label="{{ 'customer.order.discount' | t }}">
+                {%- for discount in cart.cart_level_discount_applications -%}
+                  <li class="discounts__discount discounts__discount--end">
+                    {%- render 'icon-discount' -%}
+                    {{ discount.title }}
+                    (-{{ discount.total_allocated_amount | money }})
+                  </li>
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+          </div>
+          {% comment %}
+            <small class="tax-note caption-large rte">
+              {%- if cart.taxes_included and shop.shipping_policy.body != blank -%}
+                {{ 'sections.cart.taxes_included_and_shipping_policy_html' | t: link: shop.shipping_policy.url }}
+              {%- elsif cart.taxes_included -%}
+                {{ 'sections.cart.taxes_included_but_shipping_at_checkout' | t }}
+              {%- elsif shop.shipping_policy.body != blank -%}
+                {{ 'sections.cart.taxes_and_shipping_policy_at_checkout_html' | t: link: shop.shipping_policy.url }}
+              {%- else -%}
+                {{ 'sections.cart.taxes_and_shipping_at_checkout' | t }}
+              {%- endif -%}
+            </small>
+          {% endcomment %}
+        </div>
+
+        {% comment %} klarna message code {% endcomment %}
+
+        {% if cart.total_price > 3500 %}
+          <!-- Trigger/Open The Modal -->
+          <p class="Klarna-afterpay">
+            or 4 payments of <span class="Klarna-cart-price">{{ cart.total_price | divided_by: 4 | money }}</span> with
+            <img
+              src="https://cdn.shopify.com/s/files/1/0216/8904/files/Klarna-Logo.wine_1_2fe0ead6-07a6-41b6-abf8-7a5290411531.png?v=1661546823"
+              class="lazy2"
+            >
+            <span id="myBtnkalnaMobile" onclick="showKalnapopup();"
+              ><a href="#productex1" rel="modal:open">
+                <svg
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  class="css-1n828gk eanm77i0"
+                  data-comp="Icon StyledComponent "
+                >
+                  <path d="M12 24C5.4 24 0 18.6 0 12S5.4 0 12 0s12 5.4 12 12-5.4 12-12 12zm0-1.1c6 0 10.9-4.9 10.9-10.9S18 1.1 12 1.1 1.1 6 1.1 12 6 22.9 12 22.9zM9.8 9.3h3.3V18h1.1v.5H9.8V18h1.1V9.8H9.8v-.5zm1.9-1.7c-.8 0-1.4-.6-1.4-1.4s.6-1.4 1.4-1.4c.8 0 1.4.6 1.4 1.4s-.6 1.4-1.4 1.4z"></path>
+                </svg></a
+            ></span>
+          </p>
+        {% else %}
+          <p class="Klarna-afterpay">
+            4 interest-free payments available for orders over $35.
+            <img
+              src="https://cdn.shopify.com/s/files/1/0216/8904/files/Klarna-Logo.wine_1_2fe0ead6-07a6-41b6-abf8-7a5290411531.png?v=1661546823"
+              class="lazy2"
+            >
+            <span id="myBtnkalnaMobile" onclick="showKalnapopup();"
+              ><a href="#productex1" rel="modal:open">
+                <svg
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  class="css-1n828gk eanm77i0"
+                  data-comp="Icon StyledComponent "
+                >
+                  <path d="M12 24C5.4 24 0 18.6 0 12S5.4 0 12 0s12 5.4 12 12-5.4 12-12 12zm0-1.1c6 0 10.9-4.9 10.9-10.9S18 1.1 12 1.1 1.1 6 1.1 12 6 22.9 12 22.9zM9.8 9.3h3.3V18h1.1v.5H9.8V18h1.1V9.8H9.8v-.5zm1.9-1.7c-.8 0-1.4-.6-1.4-1.4s.6-1.4 1.4-1.4c.8 0 1.4.6 1.4 1.4s-.6 1.4-1.4 1.4z"></path>
+                </svg></a
+            ></span>
+          </p>
+        {% endif %}
+        {% comment %} end of klarna message code {% endcomment %}
+
+        <!-- CTAs -->
+
+        <div class="cart__ctas sticky-button" {{ block.shopify_attributes }}>
+          <noscript>
+            <button type="submit" class="cart__update-button button button--secondary" form="CartDrawer-Form">
+              {{ 'sections.cart.update' | t }}
+            </button>
+          </noscript>
+
+          <button
+            type="submit"
+            id="CartDrawer-Checkout"
+            class="cart__checkout-button button"
+            name="checkout"
+            form="CartDrawer-Form"
+            {% if cart == empty %}
+              disabled
+            {% endif %}
+          >
+            {{ 'sections.cart.checkout' | t }}
+            <i class="fa-regular fa-lock"></i>
+          </button>
+        </div>
+
+        {% comment %} extra funactionality like cart page , or continue link {% endcomment %}
+        <div
+          class="cart__ctas"
+          {{ block.shopify_attributes }}
+          style="
+            width: 100%;
+            margin-top: 2px;
+            text-align: center;
+            display: inline-block;
+            margin: 0 0 15px;
+          "
+        >
+          {% assign last_item = cart.items | first %}
+          {% if last_item %}
+            {% if last_item.product.tags contains 'CASSALE' %}
+              <a href="https://ansonbelt.com/collections/cas-sale" class="link Continue" style="color:#5f497b"
+                >Continue Shopping</a
+              >
+            {% elsif last_item.product.tags contains 'complete-belts-early-bfcm' %}
+              <a
+                href="https://ansonbelt.com/products/complete-belts-early-bfcm"
+                class="link Continue"
+                style="color:#5f497b"
+                >Continue Shopping</a
+              >
+            {% elsif last_item.product.tags contains 'womens-complete-belts-early-bfcm' %}
+              <a
+                href="https://ansonbelt.com/products/womens-complete-belts-early-bfcm"
+                class="link Continue"
+                style="color:#5f497b"
+                >Continue Shopping</a
+              >
+            {% elsif last_item.product.tags contains 'anson-box-set-early-bfcm' %}
+              <a
+                href="https://ansonbelt.com/products/anson-box-set-early-bfcm"
+                class="link Continue"
+                style="color:#5f497b"
+                >Continue Shopping</a
+              >
+            {% elsif last_item.product.tags contains 'influencer' %}
+              <a href="https://ansonbelt.com/products/influencer" class="link Continue" style="color:#5f497b"
+                >Continue Shopping</a
+              >
+            {% elsif last_item.product.tags contains 'gentz' %}
+              <a href="https://ansonbelt.com/products/gentz" class="link Continue" style="color:#5f497b"
+                >Continue Shopping</a
+              >
+            {% elsif last_item.product.tags contains 'billieboxset' %}
+              <a href="https://ansonbelt.com/products/billie-box-set" class="link Continue" style="color:#5f497b"
+                >Continue Shopping</a
+              >
+            {% elsif last_item.product.tags contains 'alphamboxset' %}
+              <a href="https://ansonbelt.com/products/alpham-box-set" class="link Continue" style="color:#5f497b"
+                >Continue Shopping</a
+              >
+            {% elsif last_item.product.tags contains 'mostpopularcompletebelts' %}
+              <a
+                href="https://ansonbelt.com/collections/most-popular-complete-belts"
+                class="link Continue"
+                style="color:#5f497b"
+                >Continue Shopping</a
+              >
+            {% elsif last_item.product.tags contains 'rmrsboxset' %}
+              <a href="https://ansonbelt.com/collections/rmrs-box-set" class="link Continue" style="color:#5f497b"
+                >Continue Shopping</a
+              >
+            {% elsif last_item.product.tags contains 'mostpopulargiftboxes' %}
+              <a
+                href="https://ansonbelt.com/collections/most-popular-gift-boxes"
+                class="link Continue"
+                style="color:#5f497b"
+                >Continue Shopping</a
+              >
+            {% elsif last_item.product.tags contains 'Loops' %}
+              <a href="https://ansonbelt.com/collections/metal-loops" class="link Continue" style="color:#5f497b"
+                >Continue Shopping</a
+              >
+            {% elsif last_item.product.tags contains 'metal-loops-set-of-3' %}
+              <a
+                href="https://ansonbelt.com/products/1-25-metal-loops-set-of-3"
+                class="link Continue"
+                style="color:#5f497b"
+                >Continue Shopping</a
+              >
+            {% elsif last_item.product.tags contains 'women-box-set' %}
+              <a href="https://ansonbelt.com/products/women-box-set" class="link Continue" style="color:#5f497b"
+                >Continue Shopping</a
+              >
+            {% elsif last_item.product.tags contains 'mainBoxSetMen' %}
+              <a href="https://ansonbelt.com/products/box-set" class="link Continue" style="color:#5f497b"
+                >Continue Shopping</a
+              >
+            {% elsif last_item.product.tags contains 'women-complete-belts' %}
+              <a href="https://ansonbelt.com/products/women-complete-belts" class="link Continue" style="color:#5f497b"
+                >Continue Shopping</a
+              >
+            {% elsif last_item.product.tags contains 'menscompletebelts' %}
+              <a href="https://ansonbelt.com/products/complete-belts" class="link Continue" style="color:#5f497b"
+                >Continue Shopping</a
+              >
+            {% elsif last_item.product.tags contains 'newcompletebelts' %}
+              <a href="https://ansonbelt.com/products/new-complete-belts" class="link Continue" style="color:#5f497b"
+                >Continue Shopping</a
+              >
+            {% elsif last_item.product.tags contains 'invincibeltcompletebelt' %}
+              <a
+                href="https://ansonbelt.com/products/invincibelt-complete-belt"
+                class="link Continue"
+                style="color:#5f497b"
+                >Continue Shopping</a
+              >
+            {% elsif last_item.product.tags contains 'ecucompletebelts' %}
+              <a href="https://ansonbelt.com/products/ecu-complete-belts" class="link Continue" style="color:#5f497b"
+                >Continue Shopping</a
+              >
+            {% elsif last_item.product.tags contains 'womenbuckles' %}
+              <a href="https://ansonbelt.com/collections/women-buckles" class="link Continue" style="color:#5f497b"
+                >Continue Shopping</a
+              >
+
+            {% elsif last_item.product.tags contains 'womens-box-set-early-bfcm' %}
+              <a
+                href="https://ansonbelt.com/products/womens-box-set-early-bfcm"
+                class="link Continue"
+                style="color:#5f497b"
+                >Continue Shopping</a
+              >
+            {% elsif last_item.product.tags contains 'type_buckles' %}
+              {% if last_item.product.tags contains 'mens' %}
+                <a
+                  href="https://ansonbelt.com/collections/buckles/size_1-25"
+                  class="link Continue"
+                  style="color:#5f497b"
+                  >Continue Shopping</a
+                >
+              {% else %}
+                <a
+                  href="https://ansonbelt.com/collections/women-buckles/size_1-25"
+                  class="link Continue"
+                  style="color:#5f497b"
+                  >Continue Shopping</a
+                >
+              {% endif %}
+            {% elsif last_item.product.tags contains 'type_straps' %}
+              {% if last_item.product.tags contains 'mens' %}
+                <a href="https://ansonbelt.com/collections/straps/" class="link Continue" style="color:#5f497b"
+                  >Continue Shopping</a
+                >
+              {% endif %}
+              {% if last_item.product.tags contains 'girls' -%}
+                %}
+                <a href="https://ansonbelt.com/collections/women-straps/" class="link Continue" style="color:#5f497b"
+                  >Continue Shopping</a
+                >
+              {% endif %}
+            {% elsif last_item.product.tags contains 'womenstraps' %}
+              <a href="https://ansonbelt.com/collections/women-straps/" class="link Continue" style="color:#5f497b"
+                >Continue Shopping</a
+              >
+            {% else %}
+              <a href="/" class="link Continue" style="color:#5f497b">Continue Shopping</a>
+            {% endif %}
+          {% endif %}
+          <a href="/cart" class="link cartView" style="color:#5f497b">View Cart</a>
+        </div>
+        {% comment %} end of extra funactionality like cart page , or continue link {% endcomment %}
+
+        {% if hangerAnson != true and myhangerAnson != true %}
+          <h4 class="upsell-title">Organize Your Collection With:</h4>
+          <div class="upsell">
+            <div class="image">
+              <img
+                role="presentation"
+                alt=""
+                src="https://ansonbelt.com/cdn/shop/products/IMG_4409_0af7ae2c-4136-4b77-b4fd-8312a0dffa24.jpg?v=1605201717&amp;width=1426"
+                class="img lazy2"
+              >
+            </div>
+            <div class="product-form__quantity">
+              <h1>Anson Belt 4 Strap Hanger</h1>
+              <span class="price-item price-item--regular" data-uw-rm-sr=""> $24.99 </span>
+              <div class="product-form__buybtn">
+                <product-form class="product-form">
+                  <div class="product-form__error-message-wrapper" role="alert" hidden="">
+                    <svg
+                      aria-hidden="true"
+                      focusable="false"
+                      role="presentation"
+                      class="icon icon-error"
+                      viewBox="0 0 13 13"
+                    >
+                        <circle cx="6.5" cy="6.50049" r="5.5" stroke="white" stroke-width="2"></circle>
+                        <circle cx="6.5" cy="6.5" r="5.5" fill="#EB001B" stroke="#EB001B" stroke-width="0.7"></circle>
+                        <path d="M5.87413 3.52832L5.97439 7.57216H7.02713L7.12739 3.52832H5.87413ZM6.50076 9.66091C6.88091 9.66091 7.18169 9.37267 7.18169 9.00504C7.18169 8.63742 6.88091 8.34917 6.50076 8.34917C6.12061 8.34917 5.81982 8.63742 5.81982 9.00504C5.81982 9.37267 6.12061 9.66091 6.50076 9.66091Z" fill="white"></path>
+                        <path d="M5.87413 3.17832H5.51535L5.52424 3.537L5.6245 7.58083L5.63296 7.92216H5.97439H7.02713H7.36856L7.37702 7.58083L7.47728 3.537L7.48617 3.17832H7.12739H5.87413ZM6.50076 10.0109C7.06121 10.0109 7.5317 9.57872 7.5317 9.00504C7.5317 8.43137 7.06121 7.99918 6.50076 7.99918C5.94031 7.99918 5.46982 8.43137 5.46982 9.00504C5.46982 9.57872 5.94031 10.0109 6.50076 10.0109Z" fill="white" stroke="#EB001B" stroke-width="0.7">
+                      </path>
+                    </svg>
+                    <span class="product-form__error-message"></span>
+                  </div>
+                  <input type="hidden" name="id" value="32881698701397">
+
+                  <div class="product-form__buttons">
+                    <button
+                      type="button"
+                      name="add"
+                      class="product-form__submit button button--full-width button--primary"
+                      aria-haspopup="dialog"
+                      data-uw-rm-form="submit"
+                      onclick="upsellAddtoCart();"
+                    >
+                      <span id="upsellButton"> <u style="
+    text-decoration: underline;
+">Add to cart</u></span>
+                      <div class="loading-overlay__spinner hidden">
+                        <svg
+                          aria-hidden="true"
+                          focusable="false"
+                          role="presentation"
+                          class="spinner"
+                          viewBox="0 0 66 66"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <circle class="path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle>
+                        </svg>
+                      </div>
+                    </button>
+                  </div>
+                </product-form>
+
+                <link
+                  data-href="//ansonbelt.com/cdn/shop/t/624/assets/component-pickup-availability.css"
+                  rel="stylesheet"
+                  type="text/css"
+                  media="all"
+                >
+                <pickup-availability
+                  class="product__pickup-availabilities no-js-hidden quick-add-hidden"
+                  data-root-url="/"
+                  data-variant-id="32881698701397"
+                  data-has-only-default-variant="true"
+                >
+                  <template> </template>
+                </pickup-availability>
+              </div>
+            </div>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</cart-drawer>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    function isIE() {
+      const ua = window.navigator.userAgent;
+      const msie = ua.indexOf('MSIE ');
+      const trident = ua.indexOf('Trident/');
+
+      return (msie > 0 || trident > 0);
+    }
+
+    if (!isIE()) return;
+    const cartSubmitInput = document.createElement('input');
+    cartSubmitInput.setAttribute('name', 'checkout');
+    cartSubmitInput.setAttribute('type', 'hidden');
+    document.querySelector('#cart').appendChild(cartSubmitInput);
+    document.querySelector('#checkout').addEventListener('click', function(event) {
+      document.querySelector('#cart').submit();
+    });
+  });
+</script>

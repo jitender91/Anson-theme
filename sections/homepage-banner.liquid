@@ -1,0 +1,678 @@
+<!--sections/homepage-banner.liquid-->
+{%- style -%}
+  .page-width.small {
+    padding-top: 5px;
+}
+  div#shopify-section-template--14944267272277__8108cdac-eb3f-4ec6-b371-d20f27f2beea {
+    margin: 27px 0;
+}
+  div#shopify-section-template--14944267272277__623ab12c-20c9-4703-a505-99c2e16957b4 {
+    margin: 27px 0;
+}
+#mai ul.hero-feature 
+{
+width:100%;
+} 
+.hero-banner-wrap{
+position: relative;
+}
+.hero-banner-wrap img{
+vertical-align: top;
+} 
+.caption{
+bottom: 20px;
+position: absolute;
+right: 40px;
+max-width: 400px;
+text-align: center;
+}
+.caption h2{
+font-size: 2.7em;
+line-height: 1;
+color: var(--primary-color);
+text-transform: uppercase;
+letter-spacing: .1em;
+text-shadow: 0 1px 0 #fff;
+text-align: center;
+}
+ul.hero-feature {
+display: flex;
+list-style: none;
+justify-content: space-around;
+padding: 20px 0 0;
+}
+ul.hero-feature li {
+display: flex;
+align-items: center;
+justify-content: center;
+position: relative;
+}
+ul.hero-feature li .content{
+display: inherit;
+}
+ul.hero-feature li h6 {
+margin: 0 0 0 15px;
+font-size: 18px;
+font-weight: 400;
+color: #000;
+letter-spacing: 0;
+}
+ul.hero-feature li a {
+border-bottom: 1px solid;
+font-weight: 600;
+color: var(--primary-color);
+margin: 0 0 0 5px;
+font-size: 18px;
+letter-spacing: 0;
+}
+span.tooltip-content {
+position: absolute;
+left: 50%;
+width: 270px;
+font-size: 14px;
+letter-spacing: 0;
+background: #000;
+padding: 5px 10px;
+color: #fff;
+border-radius: 4px;
+text-align: center;
+bottom: 33px;
+transform: translate(-50%);
+transition: all .35s ease 0s;
+opacity: 0;
+text-shadow: none;
+visibility: hidden;
+}
+span.tooltip-content:after{
+content: "";
+width: 0;
+height: 0;
+border-left: 10px solid transparent;
+border-right: 10px solid transparent;
+border-top: 10px solid #000;
+position: absolute;
+bottom: -10px;
+left: 0;
+right: 0;
+margin: 0 auto;
+}
+ul.hero-feature li h6:hover + a + span.tooltip-content{
+opacity: 1;
+visibility: visible;
+}
+.video-modal{
+padding: 15px;
+max-width: 900px;
+}
+{% if template contains 'women' %}
+.caption{
+top: 50%;
+bottom: inherit;
+position: absolute;
+right: 40px;
+max-width: 400px;
+text-align: center;
+font-size: 16px;
+-webkit-transform: translateY(-50%);
+-moz-transform: translateY(-50%);
+-ms-transform: translateY(-50%);
+-o-transform: translateY(-50%);
+transform: translateY(-50%);
+}
+.caption h4{
+font-size: 1.42857em;
+}
+.caption h3{
+font-size: 1.57143em;
+font-weight: 400;
+margin: 0 auto;
+max-width: 400px;
+}
+{% endif %}
+@media screen and (max-width: 990px) {
+.hero-main-ft {
+background:#f0f0f0;
+}
+ul.hero-feature {
+width: 250px;
+margin: 0 auto;
+}
+.caption{
+background: var(--light-bg-color);
+width: 100%;
+position: initial;
+max-width: 100%;
+padding: 10px;
+font-size: 14px;
+transform: none;
+}
+.caption h2{
+font-size: 1.7em;
+}
+.caption h4,.caption h3{
+font-size: 1em;
+}
+.caption h2:last-child{
+margin: 0;
+}
+ul.hero-feature{
+background: #f0f0f0;
+padding: 0 15px 10px;
+flex-wrap: wrap;
+justify-content: flex-start;
+}
+ul.hero-feature li{
+justify-content: flex-start;
+width: 100%;
+margin: 0 0 15px;
+}
+ul.hero-feature li .content{
+margin: 0 0 0 15px;
+display: block;
+position: relative;
+}
+ul.hero-feature li h6{
+margin: 0;
+}
+ul.hero-feature li h6::after{
+content: '';
+}
+ul.hero-feature li a{
+font-size: 14px;
+margin: 0;
+border-bottom: 0;
+text-decoration: underline;
+text-underline-offset: 4px;
+}
+span.tooltip-content{
+bottom: 53px;
+width: 100%;
+}
+}
+      .featured-box.col-2{
+      width: 49%;
+      }
+      .featured-box.col-1{
+      width: 100%;
+      }
+      .featured-box {
+      background: var(--light-bg-color);
+      position: relative;
+      }
+      .featured-content{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 30px;
+      }
+      .featured-content .left{
+      width: 60%;
+      }
+      .featured-content .right {
+      width: 40%;
+      }
+      .featured-content h3 {
+      font-size: 2.1em;
+      color: var(--primary-color);
+      margin: 5px 0 5px;
+      text-transform: uppercase;
+      }
+      .featured-content span, .featured-content p{
+      font-size: 16px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: #262626;
+      }
+      .featured-content button{
+      background: #6fa76b;
+      color: #fff;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 300;
+      padding: 8px 15px;
+      cursor: pointer;
+      border: 0;
+      border-radius: 3px;
+      }
+      @media screen and (max-width: 990px){
+      .featured-box.col-2{
+      width: 100%;
+      margin-top: 15px;
+      }
+      .featured-box.col-2:first-child{
+      margin-top: 0;
+      }
+      .featured-content{
+      flex-wrap: wrap;
+      }
+      .featured-content .left,.featured-content .right{
+      width: 100%;
+      text-align: left;
+      }
+      .featured-content .right{
+      margin-top: 10px;
+      }
+      }
+
+{%- endstyle -%}
+  {% if template contains 'women' %}
+        <div class="page-width">
+      <div class="hero-banner-wrap">
+      
+      <a href="https://ansonbelt.com/products/women-box-set">
+        <img src="https://ansonbelt.com/cdn/shop/files/Women_2000x_247931c7-380a-4b79-9841-058a79d79056_2000x.png?v=1706816114" class="desktop-only ab-lazyloaded">
+        <img src="https://ansonbelt.com/cdn/shop/files/Women_2000x_247931c7-380a-4b79-9841-058a79d79056_2000x.png?v=1706816114" class="mobile-only ab-lazyloaded lazy3">
+        </a>
+        <a href="https://ansonbelt.com/products/gift-card" class="homepagelink"><button class="btn">SHOP NOW</button></a>   
+<div class="caption">
+                    <h2>WOMEN'S LINE</h2>
+                    <h3>MAKING THE BELT HOLE OBSOLETE®</h3>
+            </div>
+    </div>
+       <div class="hero-main-ft">
+          <ul class="hero-feature">
+             <li>
+                <img src="https://cdn.shopify.com/s/files/1/0216/8904/files/featuresicon1.png" alt="Mix and Match" data-uw-rm-alt-original="" data-uw-rm-alt="CT">
+                <div class="content">
+                   <h6 data-uw-rm-heading="level" role="heading" aria-level="3">Mix and Match</h6>
+                   <a href="#Mix-Match-Popup" rel="modal:open">(see how)</a>
+                   <span class="tooltip-content">Mix and Match buckles and straps within the same width.</span>
+                </div>
+             </li>
+             <li>
+                <img src="https://cdn.shopify.com/s/files/1/0216/8904/files/featuresicon2.png" alt="One size fits most" data-uw-rm-alt-original="" data-uw-rm-alt="CT">
+                <div class="content">
+                   <h6 data-uw-rm-heading="level" role="heading" aria-level="4">One size fits most</h6>
+                   <a href="#One-size-Popup" rel="modal:open">(see how)</a>
+                   <span class="tooltip-content">Trim-to-fit exact waist size- 16" to 50".</span>
+                </div>
+             </li>
+             <li>
+                <img src="https://cdn.shopify.com/s/files/1/0216/8904/files/featuresicon3.png" alt="Lifetime Guarantee" data-uw-rm-alt-original="" data-uw-rm-alt="CT">
+                <div class="content">
+                   <h6 data-uw-rm-heading="level" role="heading" aria-level="5">Lifetime Guarantee</h6>
+                   <a href="#Lifetime-Guarantee-Popup" rel="modal:open">(see how)</a>
+                   <span class="tooltip-content">Lifetime guarantee on all product functionality.</span>
+                </div>
+             </li>
+             <li class="mobile-only"><a href="https://ansonbelt.com/products/women-box-set" class="homepagelink mobile-only lazyload"><button class="btn">SHOP NOW</button></a></li>
+          </ul>
+       </div>
+      </div>
+   {% else %}
+      <div class="page-width">
+    <div class="hero-banner-wrap">
+   <a href="https://ansonbelt.com/products/box-set" aria-label="Move to top" data-uw-rm-empty-ctrl="">
+          <img src="https://cdn.shopify.com/s/files/1/0216/8904/files/hero_banner_0b4c252b-13fe-4204-8330-0c0295efab36.jpg" class="desktop-only ab-lazyloaded" data-uw-rm-alt-original="" data-uw-rm-alt="QU">
+        <img src="https://cdn.shopify.com/s/files/1/0216/8904/files/hero_banner_0b4c252b-13fe-4204-8330-0c0295efab36.jpg" class="mobile-only ab-lazyloaded lazy3" data-uw-rm-alt-original="" data-uw-rm-alt="QU">
+    
+        </a>
+       <a href="https://ansonbelt.com/products/box-set" class="homepagelink"><button class="btn">SHOP NOW</button></a>   
+       <div class="caption" style="
+    bottom: 70px;
+">
+           <span class="h2d">MAKING THE BELT HOLE OBSOLETE®</span>
+       </div>
+     </div>
+     <div class="hero-main-ft" id="mai">
+        <ul class="hero-feature">
+           <li>
+              <img data-src="https://cdn.shopify.com/s/files/1/0216/8904/files/featuresicon1.png" style="width:32px;height:32px;" alt="Mix and Match" class="lazy2" src="https://cdn.shopify.com/s/files/1/0216/8904/files/featuresicon1.png" data-uw-rm-alt-original="" data-uw-rm-alt="CT">
+              <div class="content">
+                 <span class="mini">Mix and Match</span>
+                 <a href="#Mix-Match-Popup" rel="modal:open">(see how)</a>
+                 <span class="tooltip-content">Mix and Match buckles and straps within the same width.</span>
+              </div>
+           </li>
+           <li>
+              <img data-src="https://cdn.shopify.com/s/files/1/0216/8904/files/featuresicon2.png" style="width:32px;height:32px;" alt="One size fits most" class="lazy2" src="https://cdn.shopify.com/s/files/1/0216/8904/files/featuresicon2.png" data-uw-rm-alt-original="" data-uw-rm-alt="CT">
+              <div class="content">
+                 <span class="mini">One size fits most</span>
+                 <a href="#One-size-Popup" rel="modal:open">(see how)</a>
+                 <span class="tooltip-content">Trim-to-fit exact waist size- 16" to 50".</span>
+              </div>
+           </li>
+           <li>
+              <img data-src="https://cdn.shopify.com/s/files/1/0216/8904/files/featuresicon3.png" style="width:32px;height:32px;" alt="Lifetime Guarantee" class="lazy2" src="https://cdn.shopify.com/s/files/1/0216/8904/files/featuresicon3.png" data-uw-rm-alt-original="" data-uw-rm-alt="CT">
+              <div class="content">
+                 <span class="mini">Lifetime Guarantee</span>
+                 <a href="#Lifetime-Guarantee-Popup" rel="modal:open">(see how)</a>
+                 <span class="tooltip-content">Lifetime guarantee on all product functionality.</span>
+              </div>
+           </li>
+           <li class="mobile-only"><a href="https://ansonbelt.com/products/box-set" class="homepagelink mobile-only lazyload"><button class="btn">SHOP NOW</button></a></li>
+        </ul>
+      </div>
+      </div>
+      <div id="shopify-section-template--14944267272277__623ab12c-20c9-4703-a505-99c2e16957b4" class="shopify-section featured-block">
+         <div class="page-width">
+            <div class="featured-block-wrap d-flex flex-wrap justify-content-between">
+               <div class="featured-box col-2">
+                  <a href="/products/box-set">
+                     <img class="lazy2" alt="$99.99" data-srcset="https://cdn.shopify.com/s/files/1/0216/8904/files/2.01-600x597-AnsonBelt_Buckle-JVD-295605.png?v=1745417176,https://cdn.shopify.com/s/files/1/0216/8904/files/2.01-600x597-AnsonBelt_Buckle-JVD-295605.png?v=1745417176," 
+                       data-mobsrc="https://cdn.shopify.com/s/files/1/0216/8904/files/2.01-600x597-AnsonBelt_Buckle-JVD-295605.png?v=1745417176" 
+                       data-src="https://cdn.shopify.com/s/files/1/0216/8904/files/2.01-600x597-AnsonBelt_Buckle-JVD-295605.png?v=1745417176" 
+                       style="width:auto;height:auto;" 
+                       src="https://cdn.shopify.com/s/files/1/0216/8904/files/2.01-600x597-AnsonBelt_Buckle-JVD-295605.png?v=1745417176" 
+                       data-uw-rm-alt-original="" data-uw-rm-alt="CT">
+                     
+                    <div class="featured-content" loading="lazy">
+                        <div class="left" loading="lazy">
+                           <span class="yhs2 title_top" data-uw-rm-sr=""><s data-uw-rm-sr="price" aria-label="Previous price was $124.95">$124.95</s> $99.99</span>
+                           <span class="yh2">our best value</span>
+                           <p class="paragph">save 20% when you build an anson box set (6 possible belt combinations)</p>
+                        </div>
+                        <div class="right" loading="lazy">
+                           <button class="btn">BUILD MY Box Set</button>
+                        </div>
+                     </div>
+                  </a>
+               </div>
+               <div class="featured-box col-2">
+                  <a href="/products/complete-belts">
+                     <img class="lazy2" alt="FROM $49.99" data-mobsrc="https://ansonbelt.com/cdn/shop/files/image_8_85b14489-e333-45b9-9fd6-8e071b6e88b2.jpg" data-src="https://ansonbelt.com/cdn/shop/files/image_8_85b14489-e333-45b9-9fd6-8e071b6e88b2.jpg" style="width:auto;height:auto;" src="https://ansonbelt.com/cdn/shop/files/image_8_85b14489-e333-45b9-9fd6-8e071b6e88b2.jpg" data-uw-rm-alt-original="" data-uw-rm-alt="CT">
+                     <span class="c-badge" loading="lazy" data-uw-rm-sr="">FROM $49.99</span>
+                     <div class="featured-content" loading="lazy">
+                        <div class="left" loading="lazy">
+                           <span class="yhs2 title_top" data-uw-rm-sr="">FROM $49.99</span>
+                           <span class="yh2">CREATE YOUR OWN</span>
+                           <p class="paragph" data-uw-rm-sr="">GET BELT & BUCKLE COMBOS FOR UNDER $50</p>
+                        </div>
+                        <div class="right" loading="lazy">
+                           <button class="btn">Create My Belt</button>
+                        </div>
+                     </div>
+                  </a>
+               </div>
+            </div>
+       
+         </div>
+      </div>
+
+<div id="shopify-section-template--14944267272277__8108cdac-eb3f-4ec6-b371-d20f27f2beea" class="shopify-section featured-block featured-block-1">
+   <!--sections/featured-block-1.liquid-->
+   <style type="lazyload2"
+      .section-template--14944267272277__8108cdac-eb3f-4ec6-b371-d20f27f2beea-padding {
+      padding-top: 0px;
+      padding-bottom: 0px;
+      }
+      .featured-block-1 .featured-box{
+      position: relative;
+      display: -ms-flexbox;
+      display: flex;
+      -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+      -ms-flex-align: end;
+      align-items: flex-end;
+      }
+      .featured-block-1 .featured-content{
+      width: 100%;
+      vertical-align: top;
+      display: inline-block;
+      text-align: center;
+      padding: 40px 15px 0;
+      }
+      .featured-block-1 .featured-content h5{
+      text-transform: uppercase;
+      font-size: 24px;
+      font-weight: 600;
+      margin: 0;
+      }
+      .featured-block-1 .featured-content h3{
+      font-size: 38px;
+      margin: 0;
+      }
+      .featured-block-1 .featured-content p{
+      font-size: 20px;
+      margin: 0;
+      text-transform: none;
+      letter-spacing: 0;
+      }
+      .featured-block-1 .featured-content ul{
+      list-style: none;
+      margin: 15px auto 0;
+      max-width: 100%;
+      width: 300px;
+      text-align: left;
+      padding: 0;
+      font-size: 20px;
+      }
+      .featured-block-1 .featured-content ul li{
+      margin: 5px 0;
+      padding: 0 0 0 30px;
+      position: relative;
+      color: #262626;
+      letter-spacing: 0;
+      }
+      .featured-block-1 .featured-content ul li:before{
+      content: "";
+      width: 20px;
+      height: 20px;
+      display: inline-block;
+      position: absolute;
+      left: 0;
+      top: 8px;
+      background: url(https://ansonbelt.com/cdn/shop/files/check-1_large.png) no-repeat left top / 100%;
+      }
+      .featured-block-1 .featured-box img{
+      vertical-align: top;
+      margin: 20px 0 0;
+      width: 100%;
+      }
+      @media screen and (min-width: 990px) {
+      .section-template--14944267272277__8108cdac-eb3f-4ec6-b371-d20f27f2beea-padding {
+      padding-top: 0px;
+      padding-bottom: 0px;
+      }
+      }
+   </style>
+   <div class="page-width section-template--14944267272277__8108cdac-eb3f-4ec6-b371-d20f27f2beea-padding">
+      <div class="featured-block-wrap d-flex flex-wrap justify-content-between">
+         <a class="featured-box col-2" href="/products/invincibelt-complete-belt">
+            <div class="featured-content">
+               <span class="yh2 title_top">INTRODUCING THE...</span>
+               <span class="yh2">INVINCIBELT COLLECTION</span>
+               <p>Made with a TPU coated webbing that is :</p>
+               <ul>
+                  <li>Waterproof</li>
+                  <li>Scratch &amp; Wear Resistant</li>
+                  <li>Anti-bacterial</li>
+                  <li>Non-color Transferring</li>
+               </ul>
+            </div>
+            <img class="lazy2" alt="INTRODUCING THE..." data-mobsrc="//ansonbelt.com/cdn/shop/files/banner-left-black-belt-min_1_550x.jpg?v=1713908695" data-src="//ansonbelt.com/cdn/shop/files/banner-left-black-belt-min_1_700x.jpg?v=1713908695" style="width:auto;height:auto;"  data-uw-rm-alt-original="" data-uw-rm-alt="CT">
+         </a>
+         <a class="featured-box col-2" href="/products/new-complete-belts">
+            <div class="featured-content">
+               <span class="yh2 title_top"></span>
+               <span class="yh2">PREMIER COLLECTION</span>
+               <p>HANDCRAFTED IN THE USA WITH:</p>
+               <ul>
+                  <li>Crocodile</li>
+                  <li>Italian Calfskin</li>
+               </ul>
+            </div>
+            <img class="lazy2" alt="PREMIER COLLECTION" data-mobsrc="//ansonbelt.com/cdn/shop/files/banner-right_c4f0063a-8977-409c-a1dd-4e7c0985d624_550x.jpg?v=1674153923" data-src="//ansonbelt.com/cdn/shop/files/banner-right_c4f0063a-8977-409c-a1dd-4e7c0985d624_700x.jpg?v=1674153923" style="width:auto;height:auto;"  data-uw-rm-alt-original="" data-uw-rm-alt="CT">
+         </a>
+      </div>
+   </div>
+</div>
+    <div id="shopify-section-template--14944267272277__af242dad-f38a-4f18-8be1-1c92cdf2115c" class="shopify-section featured-block">
+   <!--sections/featured-block.liquid-->
+   <style type="lazyload2"
+      .featured-box.col-2{
+      width: 49%;
+      }
+      .featured-box.col-1{
+      width: 100%;
+      }
+      .featured-box {
+      background: var(--light-bg-color);
+      position: relative;
+      }
+      .featured-content{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 30px;
+      }
+      .featured-content .left{
+      width: 60%;
+      }
+      .featured-content .right {
+      width: 40%;
+      }
+      .featured-content h3 {
+      font-size: 2.1em;
+      color: var(--primary-color);
+      margin: 5px 0 5px;
+      text-transform: uppercase;
+      }
+      .featured-content span, .featured-content p{
+      font-size: 16px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: #262626;
+      }
+      .featured-content button{
+      background: #6fa76b;
+      color: #fff;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 300;
+      padding: 8px 15px;
+      cursor: pointer;
+      border: 0;
+      border-radius: 3px;
+      }
+      @media screen and (max-width: 990px){
+      .featured-box.col-2{
+      width: 100%;
+      margin-top: 15px;
+      }
+      .featured-box.col-2:first-child{
+      margin-top: 0;
+    
+      }
+      .featured-content{
+      flex-wrap: wrap;
+      }
+      .featured-content .left,.featured-content .right{
+      width: 100%;
+      text-align: left;
+      }
+      .featured-content .right{
+      margin-top: 10px;
+      }
+      }
+
+   </style>
+   <div class="page-width">
+      <div class="featured-block-wrap d-flex flex-wrap justify-content-between">
+         <div class="featured-box col-2">
+            <a href="/collections/buckles">
+               <img class="lazy2" alt="MIX &amp; MATCH" data-mobsrc="//ansonbelt.com/cdn/shop/files/mbuckels_0e8eee59-7350-41f3-9487-53ede30e8abb_550x.png?v=1676306636" data-src="//ansonbelt.com/cdn/shop/files/mbuckels_0e8eee59-7350-41f3-9487-53ede30e8abb_700x.png?v=1676306636" style="width:auto;height:auto;"  data-uw-rm-alt-original="" data-uw-rm-alt="CT">
+               <div class="featured-content" loading="lazy">
+                  <div class="left" loading="lazy">
+                     <span class="yhs2 title_top">MIX &amp; MATCH</span>
+                     <span class="yh2">Buckles</span>
+                  </div>
+                  <div class="right" loading="lazy">
+                     <button class="btn">Explore BUCKLES</button>
+                  </div>
+               </div>
+            </a>
+         </div>
+         <div class="featured-box col-2">
+            <a href="/collections/straps">
+               <img class="lazy2" alt="MIX &amp; MATCH" data-mobsrc="//ansonbelt.com/cdn/shop/files/mstraps_3d1fd09a-0e36-4915-9552-bf262f449c86_550x.png?v=1676306636" data-src="//ansonbelt.com/cdn/shop/files/mstraps_3d1fd09a-0e36-4915-9552-bf262f449c86_700x.png?v=1676306636" style="width:auto;height:auto;" data-uw-rm-alt-original="" data-uw-rm-alt="CT">
+               <div class="featured-content" loading="lazy">
+                  <div class="left" loading="lazy">
+                     <span class="yhs2 title_top">MIX &amp; MATCH</span>
+                     <span class="yh2">Straps</span>
+                  </div>
+                  <div class="right" loading="lazy">
+                     <button class="btn">Explore Straps</button>
+                  </div>
+               </div>
+            </a>
+         </div>
+      </div>
+   </div>
+</div>
+<div id="shopify-section-template--14944267272277__94f3fbd1-1e17-4a0a-9b6c-aecd61604881" class="shopify-section index-section index-section--single-page-banners" style="margin-bottom:20px;">
+     <!--sections/single-banner.liquid-->
+     <div class="page-width banner_homepage12">
+        <a href="/products/american-bison-straps">
+            <img alt="anson" class="desktop-only lazy2" data-mobsrc="https://cdn.shopify.com/s/files/1/0216/8904/files/home_1.png?v=1729777975" data-src="https://cdn.shopify.com/s/files/1/0216/8904/files/home_1.png?v=1729777975" style="width:auto;height:auto;"  data-uw-rm-alt-original="" data-uw-rm-alt="QU">
+            <img alt="anson" class="mobile-only lazy2" data-mobsrc="https://cdn.shopify.com/s/files/1/0216/8904/files/Frame_26.png?v=1729787170" data-src="https://cdn.shopify.com/s/files/1/0216/8904/files/Frame_26.png?v=1729787170" style="width:auto;height:auto;"  data-uw-rm-alt-original="" data-uw-rm-alt="QU">
+        </a>
+     </div>
+</div>
+
+    <div id="shopify-section-template--14944267272277__94f3fbd1-1e17-4a0a-9b6c-aecd61604881" class="shopify-section index-section index-section--single-page-banners" >
+   <!--sections/single-banner.liquid-->
+   <div class="page-width banner_homepage12">
+      <a href="https://ansonbelt.com/products/ecu-complete-belts">
+      <img alt="anson" class="desktop-only bothimages lazy2" data-mobsrc="//ansonbelt.com/cdn/shop/files/Frame_2_600x.png?v=1668023168" data-src="//ansonbelt.com/cdn/shop/files/Frame-1_7d8c3bbc-824e-4ba9-ba31-0bf1c15137dd_1400x.png?v=1678724109" style="width:auto;height:auto;"  data-uw-rm-alt-original="" data-uw-rm-alt="QU">
+      </a>
+   </div>
+</div>
+
+  
+{% endif %}
+<div id="Mix-Match-Popup" class="modal video-modal">
+   <div style="padding:52.73% 0 0 0;position:relative;"><iframe title="video" data-src="https://player.vimeo.com/video/527823952" style="position:absolute;top:0;left:0;width:100%;height:100%;" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
+</div>
+<div id="One-size-Popup" class="modal video-modal">
+   <div style="padding:52.73% 0 0 0;position:relative;"><iframe title="video" data-src="https://player.vimeo.com/video/527813074" style="position:absolute;top:0;left:0;width:100%;height:100%;" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
+</div>
+<div id="Lifetime-Guarantee-Popup" class="modal video-modal">
+   <div style="padding:52.73% 0 0 0;position:relative;"><iframe title="video" data-src="https://player.vimeo.com/video/235094919" style="position:absolute;top:0;left:0;width:100%;height:100%;" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
+</div>
+{% schema %}
+{
+  "name": "Home Page Banners",
+  "class": "index-section index-section--home-page-banners hero-banner",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "hero_image_desktop",
+      "label": "Desktop Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image_mobile",
+      "label": "Mobile Image"
+    },
+    {
+      "type": "text",
+      "id": "hero_subtitle",
+      "label": "Sub Title"
+    },
+    {
+      "type": "text",
+      "id": "hero_title",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "hero_desc",
+      "label": "Description"
+    },
+     {
+        "type": "url",
+        "id": "url",
+        "label": "URL"
+      }
+  ],
+  "presets": [
+    {
+      "name": "Home Page Banners",
+      "category": "Banner"
+    }
+  ]
+}
+{% endschema %}

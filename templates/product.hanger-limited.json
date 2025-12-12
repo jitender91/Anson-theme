@@ -1,0 +1,297 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "limited_edition_hero_rbrcYV": {
+      "type": "limited-edition-hero",
+      "settings": {
+        "hero_caption": "Introducing the...",
+        "caption_color": "#000000",
+        "hero_heading": "<p>Limited Release <br/>Anson Belt 4 Strap Hangers</p>",
+        "heading_color": "#333333",
+        "hero_subheading": "New Finishes. Same Game-Changing Design. Get Yours Before They're Gone.",
+        "subheading_color": "#333333",
+        "hero_description": "Available in Stunning Limited Release Finishes: Matte Gold, Antiqued Gold and Smoked Gunmetal (plus Original Gunmetal)",
+        "description_color": "#333333",
+        "hero_img": "shopify://shop_images/P7xcP9Fc-removebg-preview.png",
+        "hero_img_mobile": "shopify://shop_images/P7xcP9Fc-removebg-preview.png",
+        "bg_color": "#ded9d6"
+      }
+    },
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "b0fa0960-97a2-45bf-be90-7cd0ad8828aa": {
+          "type": "custom_liquid",
+          "disabled": true,
+          "settings": {
+            "custom_liquid": "{% if product.metafields.stamped.reviews_count and product.metafields.stamped.reviews_count != \"0\" %} \n                <span class=\" stamped-product-reviews-badge\" data-product-sku=\"{{ product.handle }}\" data-id=\"{{ product.id }}\" data-product-type=\"{{product.type}}\" data-product-title=\"{{product.title}}\"  style=\"display:block;\">{{ product.metafields.stamped.badge }}</span>\n              {% endif %}"
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button"
+          }
+        },
+        "quantity_selector": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": false
+          }
+        },
+        "description": {
+          "type": "description",
+          "disabled": true,
+          "settings": {}
+        },
+        "9a751a5b-6cd7-4511-90af-63129602af4f": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "{% render 'productCustomDescription' %}"
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "b0fa0960-97a2-45bf-be90-7cd0ad8828aa",
+        "price",
+        "variant_picker",
+        "quantity_selector",
+        "buy_buttons",
+        "description",
+        "9a751a5b-6cd7-4511-90af-63129602af4f"
+      ],
+      "settings": {
+        "plus_enable_make_selection": false,
+        "plus_enable_make_selection_arrow": false,
+        "plus_make_selection_arrow_color": "#5f497b",
+        "plus_enable_variant_image_click": true,
+        "enable_sticky_info": true,
+        "media_position": "left",
+        "gallery_layout": "thumbnail_slider",
+        "media_size": "medium",
+        "mobile_thumbnails": "show",
+        "hide_variants": true,
+        "enable_video_looping": true,
+        "padding_top": 0,
+        "padding_bottom": 12
+      }
+    },
+    "limited_edition_product_info_FewhYj": {
+      "type": "limited-edition-product-info",
+      "blocks": {
+        "info_jHYmjn": {
+          "type": "Info",
+          "settings": {
+            "custom_class": "",
+            "info_img": "shopify://shop_images/Mask_group_1_81752d7c-e565-4c9a-9993-0a4c885b99a4.png",
+            "info_imgMobile": "shopify://shop_images/Mask_group_1_81752d7c-e565-4c9a-9993-0a4c885b99a4.png",
+            "info_title": "Why the Anson Belt 4 Strap Hanger is a Must-Have",
+            "info_title_color": "",
+            "info_description": "<ul><li><strong>Premium Craftsmanship:</strong> Made from the same durable, high-quality metal as our signature buckles.</li><li><strong>Space-Saving Design:</strong> Free up shelf and drawer space by hanging up to four straps neatly in your closet.</li><li><strong>Neat Organization:</strong> Securely stores your straps, keeping them accessible and ready to wear.</li><li><strong>Limited Release Finishes: </strong>Available in Matte Gold, Antiqued Gold, and Smoked Gunmetal.</li></ul>",
+            "padding_top": 0,
+            "padding_bottom": 0
+          }
+        },
+        "info_AHU8br": {
+          "type": "Info",
+          "settings": {
+            "custom_class": "new-section",
+            "info_img": "shopify://shop_images/Mask_group_2_e715ae33-c930-47c2-9fb8-b55fdce2ece4.png",
+            "info_imgMobile": "shopify://shop_images/Mask_group_2_e715ae33-c930-47c2-9fb8-b55fdce2ece4.png",
+            "info_title": "ANTIQUED GOLD",
+            "info_title_color": "#000000",
+            "info_description": "<p>With the same brassy, rustic look of our Antiqued Gold finish, this hanger is truly one of a kind. Produced in small batches with this limited-release finish, get yours while you can—they will go fast!</p>",
+            "padding_top": 0,
+            "padding_bottom": 0
+          }
+        },
+        "info_Naeyn3": {
+          "type": "Info",
+          "settings": {
+            "custom_class": "new-section",
+            "info_img": "shopify://shop_images/Mask_group_3_f226025c-db1b-4933-b779-de1180093c32.png",
+            "info_imgMobile": "shopify://shop_images/Mask_group_3_f226025c-db1b-4933-b779-de1180093c32.png",
+            "info_title": "SMOKED GUNMETAL",
+            "info_title_color": "#000000",
+            "info_description": "<p>Historically available only in our Matte Gunmetal finish, we are excited to introduce a Limited Release version of our Anson 4 Strap Hanger in Smoked Gunmetal. With the same beautiful Smoked Gunmetal finish as the body of our Formal Gunmetal Buckles, this hanger is truly one of a kind. </p>",
+            "padding_top": 0,
+            "padding_bottom": 0
+          }
+        },
+        "info_B6mxtD": {
+          "type": "Info",
+          "settings": {
+            "custom_class": "new-section",
+            "info_img": "shopify://shop_images/Mask_group_4_b280bf0f-4501-4ee7-bc0c-408ed99e0e8a.png",
+            "info_imgMobile": "shopify://shop_images/Mask_group_4_b280bf0f-4501-4ee7-bc0c-408ed99e0e8a.png",
+            "info_title": "MATTE GOLD",
+            "info_title_color": "#000000",
+            "info_description": "<p>With its beautiful Matte Gold finish matching our Matte Gold Buckles, this hanger stands out as both refined and unique. Available only in limited quantities, it’s a rare find you won’t want to miss.</p>",
+            "padding_top": 0,
+            "padding_bottom": 0
+          }
+        },
+        "info_Uj38Fa": {
+          "type": "Info",
+          "disabled": true,
+          "settings": {
+            "custom_class": "new-section",
+            "info_img": "shopify://shop_images/Mask_group_5_3095d89a-b67a-4ad1-9c84-6e63335ee851.png",
+            "info_imgMobile": "shopify://shop_images/Mask_group_5_3095d89a-b67a-4ad1-9c84-6e63335ee851.png",
+            "info_title": "Black Heritage Buffalo Leather",
+            "info_title_color": "#42342f",
+            "info_description": "<p>Classic and versatile, the Black Heritage strap delivers sleek sophistication with the signature rustic texture of this collection. It’s the perfect choice for any outfit.</p>",
+            "padding_top": 0,
+            "padding_bottom": 0
+          }
+        },
+        "info_JTttqG": {
+          "type": "Info",
+          "disabled": true,
+          "settings": {
+            "custom_class": "",
+            "info_img": "shopify://shop_images/1_510624767.png",
+            "info_imgMobile": "shopify://shop_images/1_510624767.png",
+            "info_img_icon": "shopify://shop_images/Group_43.svg",
+            "info_title": "Suggested Pairings",
+            "info_title_color": "",
+            "info_description": "<p>This is a strap only, so if you don't have any of our matching Anson buckles yet, we recommend that you grab one (or more) to complete your belt. Be sure to check out our top 10 suggested pairings above, in the drop-down selector above the \"Add to Cart\" button. You can also pick any other 1.5\" Buckle from our website.</p>",
+            "padding_top": 20,
+            "padding_bottom": 20
+          }
+        },
+        "info_4yxAfK": {
+          "type": "Info",
+          "settings": {
+            "custom_class": "",
+            "info_img": "shopify://shop_images/Mask_group_7_addc8979-5c8a-482b-92a1-7d0bddfaeb83.png",
+            "info_imgMobile": "shopify://shop_images/Mask_group_7_addc8979-5c8a-482b-92a1-7d0bddfaeb83.png",
+            "info_title": "Pro Tip: Match Your Hanger to Your Buckle",
+            "info_title_color": "",
+            "info_description": "<p>For the ultimate Anson fan, match your hanger to the buckle finish you wear most often. Love your Antiqued Gold buckle? Pair it with the Antiqued Gold Strap Hanger to keep your favorite straps beautifully displayed and ready to wear.</p>",
+            "padding_top": 20,
+            "padding_bottom": 0
+          }
+        },
+        "info_qjhGDE": {
+          "type": "Info",
+          "settings": {
+            "custom_class": "",
+            "info_img": "shopify://shop_images/Group_57_1.png",
+            "info_imgMobile": "shopify://shop_images/Group_57_1.png",
+            "info_title": "A Stylish Addition to Any Closet",
+            "info_title_color": "",
+            "info_description": "<p>The 4 Strap Hanger is not only functional but also a stylish addition to any wardrobe. Its compact design allows you to hang up to four straps neatly in your closet or on a hook, keeping your belts easily accessible and beautifully displayed.</p>",
+            "padding_top": 0,
+            "padding_bottom": 0
+          }
+        },
+        "info_AxdF4i": {
+          "type": "Info",
+          "disabled": true,
+          "settings": {
+            "custom_class": "",
+            "info_img": "shopify://shop_images/Group_57_1.png",
+            "info_imgMobile": "shopify://shop_images/Group_57_1.png",
+            "info_img_icon": "shopify://shop_images/Group_58.svg",
+            "info_title": "Mix & Match",
+            "info_title_color": "",
+            "info_description": "<p>Tired of your belt? No problem. Because our buckles and straps are detachable, you have the power to assemble any belt you can imagine.<br/><br/>You can match this strap with any of our 1.5\" or 1.25\" buckles as long as it’s the same width. You can find our full collection of buckles <a href=\"https://ansonbelt.com/collections/buckles\" target=\"_blank\">here</a>.</p>",
+            "padding_top": 0,
+            "padding_bottom": 0
+          }
+        }
+      },
+      "block_order": [
+        "info_jHYmjn",
+        "info_AHU8br",
+        "info_Naeyn3",
+        "info_B6mxtD",
+        "info_Uj38Fa",
+        "info_JTttqG",
+        "info_4yxAfK",
+        "info_qjhGDE",
+        "info_AxdF4i"
+      ],
+      "settings": {
+        "lef_info_bg": "#ded9d6"
+      }
+    },
+    "guarantee_XfaByz": {
+      "type": "guarantee",
+      "settings": {
+        "guarantee_title": "Lifetime Guarantee",
+        "guarantee_description": "<p>We believe a belt is for life, and for your trousers. Which is why we stand behind the quality of our belts with a lifetime guarantee.<br/><br/>If anything ever happens to the functionality of your belt, we’ll repair or replace it for as long as you have it.</p>",
+        "guarantee_img": "shopify://shop_images/guarantee_13b891dd-715d-49cf-a2a6-5e69059bac51.png",
+        "bg_color": "#5e477c"
+      }
+    },
+    "product-recommendations": {
+      "type": "product-recommendations",
+      "disabled": true,
+      "settings": {
+        "heading": "You may also like",
+        "heading_size": "h2",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "color_scheme": "background-1",
+        "image_ratio": "square",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "columns_mobile": "2",
+        "padding_top": 36,
+        "padding_bottom": 28
+      }
+    },
+    "4411f607-5dc3-4556-b4b6-2df3b96ae076": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "settings": {
+        "custom_liquid": "",
+        "color_scheme": "background-1",
+        "padding_top": 20,
+        "padding_bottom": 0
+      }
+    },
+    "custom_liquid_Hmi84b": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<script type=\"text/javascript\">\nvar _learnq = _learnq || [];\n  var classname = document.getElementsByClassName(\"product-form__submit button button--full-width button--primary\");\nvar addToCart = function() {\n_learnq.push(['track', 'Added to Cart', item]);\n}; for (var i = 0; i < classname.length; i++) {\nclassname[i].addEventListener('click', addToCart, false);\n}\n</script>",
+        "color_scheme": "background-1",
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    }
+  },
+  "order": [
+    "limited_edition_hero_rbrcYV",
+    "main",
+    "limited_edition_product_info_FewhYj",
+    "guarantee_XfaByz",
+    "product-recommendations",
+    "4411f607-5dc3-4556-b4b6-2df3b96ae076",
+    "custom_liquid_Hmi84b"
+  ]
+}

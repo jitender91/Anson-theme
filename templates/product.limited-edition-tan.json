@@ -1,0 +1,125 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "limited_edition_hero_i4z67n": {
+      "type": "limited-edition-hero",
+      "settings": {
+        "hero_caption": "Caption",
+        "caption_color": "#000",
+        "hero_heading": "",
+        "heading_color": "#000",
+        "hero_subheading": "Sub Heading",
+        "subheading_color": "#333333",
+        "hero_description": "Lorem ipsum dolor sit amet",
+        "description_color": "#fff",
+        "bg_color": "#60497b"
+      }
+    },
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "b0fa0960-97a2-45bf-be90-7cd0ad8828aa": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "{% if product.metafields.stamped.reviews_count and product.metafields.stamped.reviews_count != \"0\" %} \n                <span class=\" stamped-product-reviews-badge\" data-product-sku=\"{{ product.handle }}\" data-id=\"{{ product.id }}\" data-product-type=\"{{product.type}}\" data-product-title=\"{{product.title}}\"  style=\"display:block;\">{{ product.metafields.stamped.badge }}</span>\n              {% endif %}"
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "dropdown"
+          }
+        },
+        "quantity_selector": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": false
+          }
+        },
+        "description": {
+          "type": "description",
+          "disabled": true,
+          "settings": {}
+        },
+        "9a751a5b-6cd7-4511-90af-63129602af4f": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "<div class=\"product__description\"><ul class=\"tabs-nav\">\n    <li class=\"tab-active desc\"><a href=\"#tab-1\" rel=\"nofollow\">Description</a>\n    </li>\n    <li ><a href=\"#tab-2\" rel=\"nofollow\">Shipping &amp; Returns</a>\n    </li>\n  <li class=\"\"><a href=\"#tab-3\" rel=\"nofollow\">Lifetime Warranty</a>\n    </li>\n</ul>\n<div class=\"tabs-stage\">\n    <div id=\"tab-1\" style=\"display: block;\" class=\"description\">\n    {{ product.description }}    \n    </div>\n  <div id=\"tab-2\" style=\"display: none;\">\n    <p>FREE shipping on orders over $70 is offered for the USA and it takes 4-7 days, but it could be less depending on the destination. </p>\n    <p>We also have USPS Priority 2-3 day shipping, for an additional fee. We ship to your home or P.O. Box.</p>\n    <p>It takes 5-14 business days with USPS and 2-5 days with UPS, for the order to arrive in:</p>\n    <ul style=\"list-style: none;\">\n      <li>- Canada</li>\n      <li>- UK</li>\n      <li>- Australia</li>\n      <li>- Countries within the EU</li>\n    </ul>\n    <p>For the rest of the world, it takes approximately 7-21 days in transit for the USPS method and 2-5 days in transit for UPS.</p>\n    <p>International shipping amount is calculated at checkout and depends on the destination.</p>\n    <p>We have a 100% satisfaction guarantee; we just want you to be happy, it’s that simple.</p><p> If at any time you are not completely satisfied with your Anson Belt, you are more than welcome to return the item(s) for a refund.<p>\n    <p class=\"desktopview\">Please give us a call at <span style=\"color:#5e477c;\">843-409-4030</span> or email us at <span style=\"color:#5e477c;\"><a style=\"color:#5e477c;\" href=\"mailto:support@ansonbelt.com\">support@ansonbelt.com</a></span> to begin the return process.</p> \n    <p class=\"mobileview\">Please give us a call at <span><a style=\"color:#5e477c;\" href=\"tel:843-409-4030\">843-409-4030</a></span> or email us at <span><a style=\"color:#5e477c;\" href=\"mailto:support@ansonbelt.com\">support@ansonbelt.com</a></span> to begin the return process.</p> \n\n  </div>\n  <div id=\"tab-3\" style=\"display: none;\">\n   <p>We have a Lifetime Guarantee on the functionality of all of our products. </p>\n    <p> This means that if your Anson Belt ever quits functioning then we will repair or replace it for free, for the life that you own it. </p>\n    <p> No strings, no fine print, just a quality product backed by an honest guarantee. </p>\n    <p class=\"desktopview\">If you have any questions or doubts regarding the guarantee and would like to speak with one of the owners, please feel free to give us a call at <span style=\"color:#5e477c;\">843-409-4030</span> or by email at <span style=\"color:#5e477c;\"><a style=\"color:#5e477c;\" href=\"mailto:support@ansonbelt.com\">support@ansonbelt.com.</a></span></p>\n    <p class=\"mobileview\">If you have any questions or doubts regarding the guarantee and would like to speak with one of the owners, please feel free to give us a call at <span><a style=\"color:#5e477c;\" href=\"tel:843-409-4030\">843-409-4030</a></span> or by email at <span><a style=\"color:#5e477c;\" href=\"mailto:support@ansonbelt.com\">support@ansonbelt.com</a></span>.</p>\n    <p>We'd love to hear from you!</p>     \n  </div>\n</div>\n\n<script>$(\"#tab-1\").html($(\"#tab-1\").html().replace(/\\.myshopify\\.com\\/admin/g, 'belt.com/'));</script>\n<script>\n  // From http://learn.shayhowe.com/advanced-html-css/jquery\n\n// Change tab class and display content\n$('.tabs-nav a').on('click', function (event) {\n    event.preventDefault();\n    \n    $('.tab-active').removeClass('tab-active');\n    $(this).parent().addClass('tab-active');\n    $('.tabs-stage div').hide();\n    $($(this).attr('href')).show();\n});\n\n$('.tabs-nav a:first').trigger('click'); // Default\n</script></div>"
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "b0fa0960-97a2-45bf-be90-7cd0ad8828aa",
+        "price",
+        "variant_picker",
+        "quantity_selector",
+        "buy_buttons",
+        "description",
+        "9a751a5b-6cd7-4511-90af-63129602af4f"
+      ],
+      "settings": {
+        "enable_sticky_info": true,
+        "media_position": "left",
+        "gallery_layout": "thumbnail_slider",
+        "media_size": "medium",
+        "mobile_thumbnails": "show",
+        "hide_variants": false,
+        "enable_video_looping": true,
+        "padding_top": 0,
+        "padding_bottom": 12
+      }
+    },
+    "limited_edition_product_info_CRXzty": {
+      "type": "limited-edition-product-info",
+      "blocks": {
+        "info_fmDUK6": {
+          "type": "Info",
+          "settings": {
+            "info_title": "",
+            "info_description": ""
+          }
+        },
+        "info_AYyXNF": {
+          "type": "Info",
+          "settings": {
+            "info_title": "",
+            "info_description": ""
+          }
+        }
+      },
+      "block_order": [
+        "info_fmDUK6",
+        "info_AYyXNF"
+      ],
+      "settings": {
+        "lef_info_bg": "#f1f1f1"
+      }
+    }
+  },
+  "order": [
+    "limited_edition_hero_i4z67n",
+    "main",
+    "limited_edition_product_info_CRXzty"
+  ]
+}

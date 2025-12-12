@@ -1,0 +1,801 @@
+<link rel="stylesheet" data-href="{{ 'component-list-menu.css' | asset_url }}" media="print" onload="this.media='all'">
+<link rel="stylesheet" data-href="{{ 'component-search.css' | asset_url }}" media="print" onload="this.media='all'">
+<link rel="stylesheet" data-href="{{ 'component-menu-drawer.css' | asset_url }}" media="print" onload="this.media='all'">
+<link rel="stylesheet" data-href="{{ 'component-cart-notification.css' | asset_url }}" media="print" onload="this.media='all'">
+<link rel="stylesheet"data-href="{{ 'component-cart-items.css' | asset_url }}" media="print" onload="this.media='all'">
+{%- if settings.predictive_search_enabled -%}
+	<link rel="stylesheet" data-href="{{ 'component-price.css' | asset_url }}" media="print" onload="this.media='all'">
+	<link rel="stylesheet" data-href="{{ 'component-loading-overlay.css' | asset_url }}" media="print" onload="this.media='all'">
+{%- endif -%}
+{%- if section.settings.menu_type_desktop == 'mega' -%}
+	<link rel="stylesheet"data-href="{{ 'component-mega-menu.css' | asset_url }}" media="print" onload="this.media='all'">
+	<noscript>{{ 'component-mega-menu.css' | asset_url | stylesheet_tag }}</noscript>
+{%- endif -%}
+{%- if settings.cart_type == "drawer" -%}
+	{{ 'component-cart-drawer.css' | asset_url | stylesheet_tag }}
+	{{ 'component-cart.css' | asset_url | stylesheet_tag }}
+	{{ 'component-totals.css' | asset_url | stylesheet_tag }}
+	{{ 'component-price.css' | asset_url | stylesheet_tag }}
+	{{ 'component-discounts.css' | asset_url | stylesheet_tag }}
+	{{ 'component-loading-overlay.css' | asset_url | stylesheet_tag }}
+{%- endif -%}
+
+<noscript>{{ 'component-list-menu.css' | asset_url | stylesheet_tag }}</noscript>
+<noscript>{{ 'component-search.css' | asset_url | stylesheet_tag }}</noscript>
+<noscript>{{ 'component-menu-drawer.css' | asset_url | stylesheet_tag }}</noscript>
+<noscript>{{ 'component-cart-notification.css' | asset_url | stylesheet_tag }}</noscript>
+<noscript>{{ 'component-cart-items.css' | asset_url | stylesheet_tag }}</noscript>
+<style>
+  li.mobileLinks10 {
+    display: none;
+}
+	header-drawer {
+		justify-self: start;
+		margin-left: -1.2rem;
+	}
+	.header__heading-logo {
+		max-width: {{ section.settings.logo_width }}px;
+	}
+	@media screen and (min-width: 990px) {
+		header-drawer {
+			display: none;
+		}
+	}
+	.menu-drawer-container {
+		display: flex;
+	}
+	.list-menu {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+	}
+	.list-menu--inline {
+		display: inline-flex;
+		flex-wrap: wrap;
+	}
+	summary.list-menu__item {
+		padding-right: 2.7rem;
+	}
+	.list-menu__item {
+		display: flex;
+		align-items: center;
+		line-height: calc(1 + 0.3 / var(--font-body-scale));
+	}
+	.list-menu__item--link {
+		text-decoration: none;
+		padding-bottom: 1rem;
+		padding-top: 1rem;
+		line-height: calc(1 + 0.8 / var(--font-body-scale));
+	}
+	@media screen and (min-width: 750px) {
+		.list-menu__item--link {
+			padding-bottom: 0.5rem;
+			padding-top: 0.5rem;
+		}
+	}
+</style>
+
+{%- style -%}
+  .header {
+    padding-top: {{ section.settings.padding_top | times: 0.5 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.5 | round: 0 }}px;
+  }
+
+  .section-header {
+    margin-bottom: {{ section.settings.margin_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-header {
+      margin-bottom: {{ section.settings.margin_bottom }}px;
+    }
+  }
+
+  @media screen and (min-width: 990px) {
+    .header {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<script src="{{ 'details-disclosure.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'details-modal.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'cart-notification.js' | asset_url }}" defer="defer"></script>
+
+ {%- if settings.cart_type == 'drawer' and template.name != 'cart' -%}
+  <script src="{{ 'cart-drawer.js' | asset_url }}" defer="defer"></script>
+{% endif %}
+
+
+<svg xmlns="http://www.w3.org/2000/svg" class="hidden">
+  <symbol id="icon-search" viewbox="0 0 18 19" fill="none">
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M11.03 11.68A5.784 5.784 0 112.85 3.5a5.784 5.784 0 018.18 8.18zm.26 1.12a6.78 6.78 0 11.72-.7l5.4 5.4a.5.5 0 11-.71.7l-5.41-5.4z" fill="currentColor"/>
+  </symbol>
+
+  <symbol id="icon-close" class="icon icon-close" fill="none" viewBox="0 0 18 17">
+    <path d="M.865 15.978a.5.5 0 00.707.707l7.433-7.431 7.579 7.282a.501.501 0 00.846-.37.5.5 0 00-.153-.351L9.712 8.546l7.417-7.416a.5.5 0 10-.707-.708L8.991 7.853 1.413.573a.5.5 0 10-.693.72l7.563 7.268-7.418 7.417z" fill="currentColor">
+  </symbol>
+</svg>
+<{% if section.settings.enable_sticky_header %}sticky-header{% else %}div{% endif %} class="header-wrapper">
+  <header class="header page-width{% if section.settings.menu != blank %} header--has-menu{% endif %}">
+    {%- if section.settings.menu != blank -%}
+      <header-drawer data-breakpoint="tablet">
+        <details id="Details-menu-drawer-container" class="menu-drawer-container">
+          <summary class="header__icon header__icon--menu header__icon--summary link focus-inset" aria-label="{{ 'sections.header.menu' | t }}">
+            <span>
+            	<i class="icon icon-hamburger fa fa-bars"></i>
+            	<i class="icon icon-close fa fa-xmark"></i>
+                <span class="icon-text">Menu</span>
+            </span>
+          </summary>
+          <div id="menu-drawer" class="gradient menu-drawer motion-reduce" tabindex="-1">
+            <div class="menu-drawer__inner-container">
+              <div class="menu-drawer__navigation-container">
+                <div class="drawer__header">
+                    <div class="drawer__title h6">Anson Belt &amp; Buckle</div>
+                    <button type="button" class="icon-fallback-text" id="closeButton">
+                        <i class="icon icon-close fa fa-xmark"></i>
+                    </button>
+                </div>
+                <div class="header-search">
+                    <form action="{{ routes.search_url }}">
+                        <input type="text" placeholder="Search our store" name="q" value="{{ search.terms | escape }}" />
+                        <button type="submit"><i class="fa fa-search"></i></button>
+                    </form>
+                </div>
+                <nav class="menu-drawer__navigation">
+                  <ul class="menu-drawer__menu has-submenu list-menu" role="list">
+                    {%- for link in linklists.mobile-nav-2-0.links -%}
+                      <li class="mobileLinks{{ forloop.index }}">
+                        {%- if link.links != blank -%}
+                          <details id="Details-menu-drawer-menu-item-{{ forloop.index }}">
+                            <summary class="menu-drawer__menu-item list-menu__item link link--text focus-inset{% if link.child_active %} menu-drawer__menu-item--active{% endif %}">
+                              {{ link.title | escape }}
+                              <i class="icon icon-arrow fa fa-plus"></i>
+                              {% render 'icon-caret' %}
+                            </summary>
+                            <div id="link-{{ link.handle | escape }}" class="menu-drawer__submenu has-submenu gradient motion-reduce" tabindex="-1">
+                              <div class="menu-drawer__inner-submenu">
+                                <button class="menu-drawer__close-button link link--text focus-inset" aria-expanded="true">
+                                  {% render 'icon-arrow' %}
+                                  {{ link.title | escape }}
+                                </button>
+                                <ul class="menu-drawer__menu list-menu menu-level-1" role="list" tabindex="-1">
+                                  {%- for childlink in link.links -%}
+                                    <li>
+                                      {%- if childlink.links == blank -%}
+                                        <a href="{{ childlink.url }}" class="menu-drawer__menu-item link link--text list-menu__item focus-inset{% if childlink.current %} menu-drawer__menu-item--active{% endif %}"{% if childlink.current %} aria-current="page"{% endif %}>
+                                          {{ childlink.title | escape }}
+                                        </a>
+                                      {%- else -%}
+                                        <details id="Details-menu-drawer-submenu-{{ forloop.index }}">
+                                          <summary class="menu-drawer__menu-item link link--text list-menu__item focus-inset">
+                                            {{ childlink.title | escape }}
+                                            <i class="icon icon-arrow fa fa-plus"></i>
+                                            {% render 'icon-caret' %}
+                                          </summary>
+                                          <div id="childlink-{{ childlink.handle | escape }}" class="menu-drawer__submenu has-submenu gradient motion-reduce">
+                                            <button class="menu-drawer__close-button link link--text focus-inset" aria-expanded="true">
+                                              {% render 'icon-arrow' %}
+                                              {{ childlink.title | escape }}
+                                            </button>
+                                            <ul class="menu-drawer__menu list-menu menu-level-2" role="list" tabindex="-1">
+                                              {%- for grandchildlink in childlink.links -%}
+                                                <li>
+                                                  <a href="{{ grandchildlink.url }}" class="menu-drawer__menu-item link link--text list-menu__item focus-inset{% if grandchildlink.current %} menu-drawer__menu-item--active{% endif %}"{% if grandchildlink.current %} aria-current="page"{% endif %}>
+                                                    {{ grandchildlink.title | escape }}
+                                                  </a>
+                                                </li>
+                                              {%- endfor -%}
+                                            </ul>
+                                          </div>
+                                        </details>
+                                      {%- endif -%}
+                                    </li>
+                                  {%- endfor -%}
+                                </ul>
+                              </div>
+                            </div>
+                          </details>
+                        {%- else -%}
+                          <a href="{{ link.url }}" class="menu-drawer__menu-item list-menu__item link link--text focus-inset{% if link.current %} menu-drawer__menu-item--active{% endif %}"{% if link.current %} aria-current="page"{% endif %}>
+                            {{ link.title | escape }}
+                          </a>
+                        {%- endif -%}
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+                </nav>
+              </div>
+            </div>
+          </div>
+        </details>
+      </header-drawer>
+    {%- endif -%}
+
+<nav class="header__inline-menu desktop-only">
+  {% if template contains 'women' %}
+    	<ul class="list-menu list-menu--inline" role="list">
+			
+               <li><a href="https://ansonbelt.com/products/women-box-set" class="header__menu-item list-menu__item link link--text focus-inset">
+							<span>Box Set</span>
+						</a></li>
+				<li><a href="https://ansonbelt.com/products/women-complete-belts" class="header__menu-item list-menu__item link link--text focus-inset">
+							<span>Complete Belts</span>
+						</a></li>
+           <li>
+      <header-menu>
+        <details id="Details-HeaderMenu-1">
+          <summary class="header__menu-item list-menu__item link focus-inset" role="button" aria-expanded="false" aria-controls="HeaderMenu-MenuList-1">
+            <span>Loops</span>
+            <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-caret" viewBox="0 0 10 6">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M9.354.646a.5.5 0 00-.708 0L5 4.293 1.354.646a.5.5 0 00-.708.708l4 4a.5.5 0 00.708 0l4-4a.5.5 0 000-.708z" fill="currentColor"></path>
+            </svg>
+          </summary>
+          <ul id="HeaderMenu-MenuList-1" class="header__submenu list-menu list-menu--disclosure gradient caption-large motion-reduce global-settings-popup" role="list" tabindex="-1">
+            <li>
+              <a href="https://ansonbelt.com/products/1-25-metal-loops-set-of-3" class="header__menu-item list-menu__item link link--text focus-inset caption-large">Loops Set </a>
+            </li>
+            <li>
+              <a href="https://ansonbelt.com/collections/metal-loops" class="header__menu-item list-menu__item link link--text focus-inset caption-large">Single Loop</a>
+            </li>
+           
+           
+          </ul>
+        </details>
+      </header-menu>
+    </li>
+				
+        </ul>
+    {% else %}
+  <ul class="list-menu list-menu--inline" role="list">
+    <li>
+      <a href="https://ansonbelt.com/products/box-set" class="header__menu-item list-menu__item link link--text focus-inset">
+        <span>Box Set</span>
+      </a>
+    </li>
+    <li>
+      <header-menu>
+        <details id="Details-HeaderMenu-1">
+          <summary class="header__menu-item list-menu__item link focus-inset" role="button" aria-expanded="false" aria-controls="HeaderMenu-MenuList-1">
+            <span>Complete Belts</span>
+            <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-caret" viewBox="0 0 10 6">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M9.354.646a.5.5 0 00-.708 0L5 4.293 1.354.646a.5.5 0 00-.708.708l4 4a.5.5 0 00.708 0l4-4a.5.5 0 000-.708z" fill="currentColor"></path>
+            </svg>
+          </summary>
+          <ul id="HeaderMenu-MenuList-1" class="header__submenu list-menu list-menu--disclosure gradient caption-large motion-reduce global-settings-popup" role="list" tabindex="-1">
+            <li>
+              <a href="https://ansonbelt.com/products/complete-belts" class="header__menu-item list-menu__item link link--text focus-inset caption-large"> Standard Collection </a>
+            </li>
+            <li>
+              <a href="https://ansonbelt.com/products/new-complete-belts" class="header__menu-item list-menu__item link link--text focus-inset caption-large"> Premier Collection </a>
+            </li>
+             <li>
+              <a href="https://ansonbelt.com/products/anson-money-belts" class="header__menu-item list-menu__item link link--text focus-inset caption-large"> Money Belt </a>
+            </li>
+          </ul>
+        </details>
+      </header-menu>
+    </li>
+    <li>
+      <a href="https://ansonbelt.com/products/limited-release-anson-belt-4-strap-hanger" class="header__menu-item list-menu__item link link--text focus-inset">
+        <span>Hanger</span>
+      </a>
+    </li>
+  </ul>
+
+{% endif %}
+  
+</nav>
+
+
+      {% if template contains 'women' %}
+        <a href="https://ansonbelt.com/?view=women" class="header__heading-link link link--text focus-inset">
+        <img src="https://cdn.shopify.com/s/files/1/0216/8904/files/AnsonForHerLogo_feb8020b-bbf1-4cbf-98a0-e84db1e45cb9.svg?v=1731531391" class="desktop-only">
+
+        <img src="https://cdn.shopify.com/s/files/1/0216/8904/files/AnsonForHerLogo_horizontal_5eeff069-5405-47ac-882b-cd06e0a38da2.svg?v=1731531381" class="mobile-only">
+        </a>
+        {% else %}
+        	<a href="{{ routes.root_url }}" class="header__heading-link link link--text focus-inset">
+		<svg class="logo-svg desktop-only" xmlns="http://www.w3.org/2000/svg" version="1.0" width="100%" viewBox="0 0 1555.000000 2375.000000" preserveAspectRatio="xMidYMid meet">
+            <g transform="translate(0.000000,2375.000000) scale(0.100000,-0.100000)" stroke="none" fill="#000000">
+            <path xmlns="http://www.w3.org/2000/svg" style="fill:#5f477b" d="M1260 15895 l0 -7855 1470 0 1470 0 0 6483 c0 5029 -3 6486 -12 6495 -9 9 752 12 3425 12 l3437 0 0 -6492 0 -6493 1430 -3 1430 -2 0 7855 0 7855 -6325 0 -6325 0 0 -7855z"></path>
+            <path d="M7255 5001 c-189 -52 -325 -152 -403 -298 -46 -86 -62 -161 -62 -283 0 -177 41 -281 155 -395 89 -89 175 -137 412 -233 275 -110 323 -145 323 -235 0 -34 -6 -53 -26 -77 -107 -127 -373 -98 -589 65 -33 25 -67 45 -75 45 -32 0 -270 -271 -270 -307 0 -86 243 -255 457 -319 119 -36 329 -45 453 -20 261 53 452 209 519 421 40 127 36 297 -10 419 -70 189 -216 300 -539 411 -246 85 -320 134 -320 213 0 76 58 127 160 139 97 11 203 -23 352 -114 36 -22 63 -33 75 -28 16 5 193 219 236 286 23 36 15 52 -57 113 -84 72 -210 143 -315 178 -88 28 -109 31 -251 35 -129 2 -167 0 -225 -16z"></path>
+            <path d="M10057 5010 c-213 -38 -413 -146 -568 -307 -142 -147 -230 -313 -271 -513 -27 -129 -21 -365 11 -485 27 -96 93 -240 150 -323 135 -200 356 -355 597 -419 88 -23 118 -26 264 -26 147 -1 176 2 262 26 197 53 341 137 488 287 173 176 262 365 292 623 22 190 -14 383 -107 572 -131 268 -353 452 -650 541 -79 23 -110 27 -255 30 -91 1 -187 -1 -213 -6z m316 -495 c239 -62 397 -275 398 -536 0 -163 -51 -290 -161 -399 -105 -104 -217 -150 -371 -150 -299 0 -529 237 -529 545 0 160 53 290 164 401 73 72 143 114 233 139 66 18 197 18 266 0z"></path>
+            <path d="M1726 4968 c-25 -40 -707 -1950 -704 -1972 3 -21 7 -21 249 -24 189 -2 249 1 257 10 5 7 31 79 57 161 l47 147 330 -2 331 -3 46 -145 c25 -80 50 -151 54 -158 6 -9 69 -12 258 -12 l249 0 0 29 c0 30 -691 1953 -710 1977 -10 11 -53 14 -231 14 -216 0 -219 0 -233 -22z m332 -957 c51 -159 95 -296 98 -305 6 -14 -15 -16 -196 -16 -163 0 -201 3 -197 13 3 7 47 145 98 305 51 161 96 292 99 292 3 0 47 -130 98 -289z"></path>
+            <path d="M3936 4974 c-9 -24 -7 -1977 2 -1992 7 -9 63 -12 248 -10 l239 3 5 592 5 592 323 -583 c177 -320 328 -588 334 -594 9 -9 85 -12 274 -12 230 0 263 2 268 16 9 24 7 1977 -2 1992 -7 9 -63 12 -248 10 l-239 -3 -5 -593 -5 -593 -319 578 c-176 318 -326 586 -334 596 -14 15 -40 17 -277 17 -231 0 -264 -2 -269 -16z"></path>
+            <path d="M12386 4974 c-9 -24 -7 -1977 2 -1992 7 -9 63 -12 248 -10 l239 3 5 592 5 592 323 -583 c177 -320 328 -588 334 -594 9 -9 85 -12 274 -12 230 0 263 2 268 16 9 24 7 1977 -2 1992 -7 9 -63 12 -248 10 l-239 -3 -5 -593 -5 -593 -319 578 c-176 318 -326 586 -334 596 -14 15 -40 17 -277 17 -231 0 -264 -2 -269 -16z"></path>
+            <path d="M153 1413 c-10 -4 -13 -121 -13 -538 0 -477 2 -534 16 -539 24 -9 356 -7 470 4 228 20 323 100 332 281 4 72 1 93 -18 137 -24 55 -79 112 -135 139 l-34 16 26 20 c45 35 73 112 73 197 -1 161 -91 258 -263 280 -74 10 -432 12 -454 3z m409 -243 c43 -12 58 -34 58 -84 0 -57 -34 -76 -136 -76 l-84 0 0 85 0 85 63 0 c34 0 79 -5 99 -10z m31 -389 c66 -11 97 -42 97 -97 0 -85 -52 -113 -212 -114 l-78 0 0 110 0 110 73 -1 c39 0 93 -4 120 -8z"></path>
+            <path d="M1463 1413 c-10 -4 -13 -121 -13 -538 0 -477 2 -534 16 -539 20 -8 578 -8 598 0 13 5 16 25 16 120 l0 114 -185 0 -185 0 0 100 0 100 175 0 175 0 0 115 0 115 -175 0 -175 0 0 90 0 90 185 0 185 0 0 114 c0 95 -3 115 -16 120 -19 7 -583 7 -601 -1z"></path>
+            <path d="M3613 1413 c-9 -3 -13 -37 -13 -119 l0 -114 125 0 125 0 0 -420 0 -420 130 0 130 0 0 420 0 420 125 0 125 0 0 114 c0 95 -3 115 -16 120 -19 7 -713 7 -731 -1z"></path>
+            <path d="M5863 1403 c-55 -19 -136 -92 -162 -146 -31 -64 -29 -167 4 -233 14 -28 36 -61 49 -74 l25 -22 -63 -63 c-98 -96 -127 -200 -91 -323 22 -71 96 -150 177 -188 58 -27 72 -29 183 -29 114 0 123 1 188 32 38 18 81 42 98 53 l29 21 58 -55 c33 -31 68 -56 78 -56 27 0 147 122 139 141 -3 8 -33 39 -66 68 -54 48 -59 55 -46 70 35 39 117 166 117 181 0 17 -135 120 -157 120 -6 0 -37 -36 -68 -81 -31 -44 -60 -79 -65 -77 -5 2 -40 31 -78 65 l-69 62 63 64 c51 52 66 76 80 123 42 147 -31 290 -176 345 -61 23 -185 24 -247 2z m180 -220 c29 -27 22 -71 -19 -109 -19 -19 -42 -34 -49 -34 -16 0 -51 42 -60 72 -24 72 69 124 128 71z m6 -517 l84 -85 -57 -16 c-148 -43 -256 57 -162 151 19 19 38 34 43 34 5 0 46 -38 92 -84z"></path>
+            <path d="M7843 1413 c-10 -4 -13 -121 -13 -538 0 -477 2 -534 16 -539 24 -9 356 -7 470 4 228 20 323 100 332 281 4 72 1 93 -18 137 -24 55 -79 112 -135 139 l-34 16 26 20 c45 35 73 112 73 197 -1 161 -91 258 -263 280 -74 10 -432 12 -454 3z m409 -243 c43 -12 58 -34 58 -84 0 -57 -34 -76 -136 -76 l-84 0 0 85 0 85 63 0 c34 0 79 -5 99 -10z m31 -389 c66 -11 97 -42 97 -97 0 -85 -52 -113 -212 -114 l-78 0 0 110 0 110 73 -1 c39 0 93 -4 120 -8z"></path>
+            <path d="M10891 1404 c-181 -49 -338 -208 -385 -390 -20 -77 -20 -212 -1 -284 50 -190 205 -346 390 -395 123 -32 297 -15 403 39 55 28 142 102 142 121 0 15 -147 175 -161 175 -4 0 -28 -13 -52 -30 -58 -39 -156 -64 -216 -55 -90 14 -172 72 -218 158 -26 47 -25 208 1 257 85 161 286 208 434 100 23 -16 46 -30 51 -30 13 0 161 161 161 175 0 19 -83 91 -137 118 -84 43 -149 57 -257 56 -56 0 -125 -7 -155 -15z"></path>
+            <path d="M14483 1413 c-10 -4 -13 -121 -13 -538 0 -477 2 -534 16 -539 20 -8 578 -8 598 0 13 5 16 25 16 120 l0 114 -185 0 -185 0 0 100 0 100 175 0 175 0 0 115 0 115 -175 0 -175 0 0 90 0 90 185 0 185 0 0 114 c0 95 -3 115 -16 120 -19 7 -583 7 -601 -1z"></path>
+            <path d="M2630 876 c0 -478 2 -535 16 -540 20 -8 548 -8 568 0 13 5 16 25 16 120 l0 114 -170 0 -170 0 0 420 0 420 -130 0 -130 0 0 -534z"></path>
+            <path d="M9152 1013 c3 -390 3 -399 26 -456 33 -81 114 -166 194 -203 59 -27 71 -29 193 -29 122 0 134 2 193 29 80 37 161 122 194 203 23 57 23 66 26 456 l3 397 -130 0 -129 0 -4 -357 c-3 -337 -4 -360 -23 -392 -32 -55 -68 -75 -130 -75 -62 0 -98 20 -130 75 -19 32 -20 55 -23 392 l-4 357 -129 0 -130 0 3 -397z"></path>
+            <path d="M11940 875 l0 -535 130 0 130 0 0 155 0 156 38 41 39 41 138 -197 138 -196 154 0 c103 0 153 4 153 11 0 6 -87 137 -193 292 -106 155 -196 288 -201 295 -5 8 57 87 178 229 102 119 186 222 186 230 0 10 -33 13 -158 13 l-157 0 -158 -196 -157 -196 0 196 0 196 -130 0 -130 0 0 -535z"></path>
+            <path d="M13350 876 c0 -478 2 -535 16 -540 20 -8 548 -8 568 0 13 5 16 25 16 120 l0 114 -170 0 -170 0 0 420 0 420 -130 0 -130 0 0 -534z"></path>
+            </g>
+        </svg>
+        <svg class="logo-svg mobile-only " xmlns="http://www.w3.org/2000/svg" version="1.0" width="95%" viewBox="0 0 2100.000000 604.000000" preserveAspectRatio="xMidYMid meet">
+            <g transform="translate(0.000000,604.000000) scale(0.100000,-0.100000)" fill="#000" stroke="none">
+                <path bxmlns="http://www.w3.org/2000/svg" d="M0 3020 l0 -3020 570 0 570 0 0 2490 0 2490 1340 0 1340 0 0 -2490 0 -2490 555 0 555 0 0 3020 0 3020 -2465 0 -2465 0 0 -3020z" fill="#5f477b"></path>
+                <path d="M16795 5123 c-263 -13 -518 -122 -714 -307 -153 -145 -275 -371 -315 -586 -21 -106 -21 -323 -1 -427 84 -445 433 -794 878 -878 103 -19 311 -19 414 0 445 84 794 433 878 878 20 104 20 321 -1 427 -102 538 -588 919 -1139 893z m215 -543 c187 -55 340 -219 385 -415 89 -382 -173 -735 -545 -735 -257 0 -479 175 -545 428 -20 80 -21 220 0 307 74 319 391 506 705 415z"></path>
+                <path d="M13715 5105 c-228 -49 -405 -194 -482 -393 -35 -89 -44 -282 -19 -382 36 -141 114 -251 237 -336 98 -68 150 -94 368 -180 276 -110 329 -152 318 -258 -4 -44 -10 -55 -45 -86 -51 -46 -99 -60 -199 -60 -137 0 -258 44 -388 139 -43 31 -80 51 -96 51 -22 0 -50 -27 -158 -150 -76 -88 -131 -159 -131 -171 0 -29 102 -133 189 -192 92 -62 191 -108 307 -143 120 -36 339 -45 464 -20 220 45 389 150 489 305 64 100 83 166 88 316 7 192 -22 295 -119 423 -85 110 -220 187 -503 287 -251 89 -315 133 -315 218 0 95 70 146 201 147 101 0 182 -26 297 -95 50 -30 100 -55 111 -55 25 0 271 306 271 337 0 28 -69 89 -185 165 -163 106 -312 149 -517 147 -68 0 -150 -6 -183 -14z"></path>
+                <path d="M7865 5080 c-22 -36 -745 -2079 -743 -2099 l3 -26 265 0 265 0 22 65 c12 36 36 111 54 168 l32 102 348 0 348 0 53 -167 54 -168 266 -3 c253 -2 267 -1 273 16 6 22 -729 2076 -753 2105 -14 15 -39 17 -248 17 -141 0 -235 -4 -239 -10z m350 -1032 c54 -172 101 -319 103 -325 3 -10 -43 -13 -208 -13 -197 0 -212 1 -208 18 25 90 203 632 208 632 3 0 51 -141 105 -312z"></path>
+                <path d="M10200 5071 c-16 -31 -14 -2082 3 -2104 11 -16 36 -17 262 -15 l250 3 5 628 5 628 335 -607 c184 -334 343 -618 353 -631 l18 -23 274 0 c261 0 275 1 285 19 16 31 14 2082 -2 2104 -12 16 -37 17 -263 15 l-250 -3 -5 -629 -5 -629 -338 614 c-187 338 -346 622 -355 632 -14 15 -41 17 -288 17 -260 0 -274 -1 -284 -19z"></path>
+                <path d="M19110 5071 c-16 -31 -14 -2082 3 -2104 11 -16 36 -17 262 -15 l250 3 5 628 5 628 335 -607 c184 -334 343 -618 353 -631 l18 -23 274 0 c261 0 275 1 285 19 16 31 14 2082 -2 2104 -12 16 -37 17 -263 15 l-250 -3 -5 -629 -5 -629 -338 614 c-187 338 -346 622 -355 632 -14 15 -41 17 -288 17 -260 0 -274 -1 -284 -19z"></path>
+                <path d="M7123 1943 c-10 -4 -13 -121 -13 -538 0 -477 2 -534 16 -539 24 -9 356 -7 470 4 228 20 323 100 332 281 4 72 1 93 -18 137 -24 55 -79 112 -135 139 l-34 16 26 20 c45 35 73 112 73 197 -1 161 -91 258 -263 280 -74 10 -432 12 -454 3z m409 -243 c43 -12 58 -34 58 -84 0 -57 -34 -76 -136 -76 l-84 0 0 85 0 85 63 0 c34 0 79 -5 99 -10z m31 -389 c66 -11 97 -42 97 -97 0 -85 -52 -113 -212 -114 l-78 0 0 110 0 110 73 -1 c39 0 93 -4 120 -8z"></path>
+                <path d="M8343 1943 c-10 -4 -13 -121 -13 -538 0 -477 2 -534 16 -539 20 -8 578 -8 598 0 13 5 16 25 16 120 l0 114 -185 0 -185 0 0 100 0 100 175 0 175 0 0 115 0 115 -175 0 -175 0 0 90 0 90 185 0 185 0 0 114 c0 95 -3 115 -16 120 -19 7 -583 7 -601 -1z"></path>
+                <path d="M10303 1943 c-9 -3 -13 -37 -13 -119 l0 -114 125 0 125 0 0 -420 0 -420 130 0 130 0 0 420 0 420 125 0 125 0 0 114 c0 95 -3 115 -16 120 -19 7 -713 7 -731 -1z"></path>
+                <path d="M12383 1933 c-55 -19 -136 -92 -162 -146 -31 -64 -29 -167 4 -233 14 -28 36 -61 49 -74 l25 -22 -63 -63 c-98 -96 -127 -200 -91 -323 22 -71 96 -150 177 -188 58 -27 72 -29 183 -29 114 0 123 1 188 32 38 18 81 42 98 53 l29 21 58 -55 c33 -31 68 -56 78 -56 27 0 147 122 139 141 -3 8 -33 39 -66 68 -54 48 -59 55 -46 70 35 39 117 166 117 181 0 17 -135 120 -157 120 -6 0 -37 -36 -68 -81 -31 -44 -60 -79 -65 -77 -5 2 -40 31 -78 65 l-69 62 63 64 c51 52 66 76 80 123 42 147 -31 290 -176 345 -61 23 -185 24 -247 2z m180 -220 c29 -27 22 -71 -19 -109 -19 -19 -42 -34 -49 -34 -16 0 -51 42 -60 72 -24 72 69 124 128 71z m6 -517 l84 -85 -57 -16 c-148 -43 -256 57 -162 151 19 19 38 34 43 34 5 0 46 -38 92 -84z"></path>
+                <path d="M14173 1943 c-10 -4 -13 -121 -13 -538 0 -477 2 -534 16 -539 24 -9 356 -7 470 4 228 20 323 100 332 281 4 72 1 93 -18 137 -24 55 -79 112 -135 139 l-34 16 26 20 c45 35 73 112 73 197 -1 161 -91 258 -263 280 -74 10 -432 12 -454 3z m409 -243 c43 -12 58 -34 58 -84 0 -57 -34 -76 -136 -76 l-84 0 0 85 0 85 63 0 c34 0 79 -5 99 -10z m31 -389 c66 -11 97 -42 97 -97 0 -85 -52 -113 -212 -114 l-78 0 0 110 0 110 73 -1 c39 0 93 -4 120 -8z"></path>
+                <path d="M17041 1934 c-181 -49 -338 -208 -385 -390 -20 -77 -20 -212 -1 -284 50 -190 205 -346 390 -395 123 -32 297 -15 403 39 55 28 142 102 142 121 0 15 -147 175 -161 175 -4 0 -28 -13 -52 -30 -58 -39 -156 -64 -216 -55 -90 14 -172 72 -218 158 -26 47 -25 208 1 257 85 161 286 208 434 100 23 -16 46 -30 51 -30 13 0 161 161 161 175 0 19 -83 91 -137 118 -84 43 -149 57 -257 56 -56 0 -125 -7 -155 -15z"></path>
+                <path d="M20353 1943 c-10 -4 -13 -121 -13 -538 0 -477 2 -534 16 -539 20 -8 578 -8 598 0 13 5 16 25 16 120 l0 114 -185 0 -185 0 0 100 0 100 175 0 175 0 0 115 0 115 -175 0 -175 0 0 90 0 90 185 0 185 0 0 114 c0 95 -3 115 -16 120 -19 7 -583 7 -601 -1z"></path>
+                <path d="M9420 1406 c0 -478 2 -535 16 -540 20 -8 548 -8 568 0 13 5 16 25 16 120 l0 114 -170 0 -170 0 0 420 0 420 -130 0 -130 0 0 -534z"></path>
+                <path d="M15392 1543 c3 -390 3 -399 26 -456 33 -81 114 -166 194 -203 59 -27 71 -29 193 -29 122 0 134 2 193 29 80 37 161 122 194 203 23 57 23 66 26 456 l3 397 -130 0 -129 0 -4 -357 c-3 -337 -4 -360 -23 -392 -32 -55 -68 -75 -130 -75 -62 0 -98 20 -130 75 -19 32 -20 55 -23 392 l-4 357 -129 0 -130 0 3 -397z"></path>
+                <path d="M18000 1405 l0 -535 130 0 130 0 0 155 0 156 38 41 39 41 138 -197 138 -196 154 0 c103 0 153 4 153 11 0 6 -87 137 -193 292 -106 155 -196 288 -201 295 -5 8 57 87 178 229 102 119 186 222 186 230 0 10 -33 13 -158 13 l-157 0 -158 -196 -157 -196 0 196 0 196 -130 0 -130 0 0 -535z"></path>
+                <path d="M19320 1406 c0 -478 2 -535 16 -540 20 -8 548 -8 568 0 13 5 16 25 16 120 l0 114 -170 0 -170 0 0 420 0 420 -130 0 -130 0 0 -534z"></path>
+            </g>
+        </svg>
+        	</a>
+        {% endif %}
+
+
+    
+
+	<nav class="header__inline-menu desktop-only">
+		<ul class="list-menu list-menu--inline" role="list">
+			{% if template contains 'women' %}
+               <li><a href="https://ansonbelt.com/collections/women-buckles/size_1-25" class="header__menu-item list-menu__item link link--text focus-inset">
+							<span>Buckles</span>
+						</a></li>
+				<li><a href="https://ansonbelt.com/collections/women-straps/size_1-25" class="header__menu-item list-menu__item link link--text focus-inset">
+							<span>Straps</span>
+						</a></li>
+				<li>
+                <a href="https://ansonbelt.com/products/limited-release-anson-belt-4-strap-hanger" class="header__menu-item list-menu__item link link--text focus-inset">
+        <span>Hanger</span>
+      </a>
+                  
+                </li>
+				
+             {% else %}
+    <li>                
+      <header-menu>
+        <details id="Details-HeaderMenu-2" open="true">
+          <summary class="header__menu-item list-menu__item link focus-inset" role="button" aria-expanded="true" aria-controls="HeaderMenu-MenuList-2">
+            <span>MOST POPULAR BELTS</span>
+            <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-caret" viewBox="0 0 10 6">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M9.354.646a.5.5 0 00-.708 0L5 4.293 1.354.646a.5.5 0 00-.708.708l4 4a.5.5 0 00.708 0l4-4a.5.5 0 000-.708z" fill="currentColor"></path>
+            </svg>
+          </summary>
+          <ul id="HeaderMenu-MenuList-2" class="header__submenu list-menu list-menu--disclosure gradient caption-large motion-reduce global-settings-popup" role="list" tabindex="-1">
+            <li>
+              <a href="https://ansonbelt.com/collections/most-popular-gift-boxes" class="header__menu-item list-menu__item link link--text focus-inset caption-large"> MOST POPULAR GIFT BOXES </a>
+            </li>
+            <li>
+              <a href="https://ansonbelt.com/collections/most-popular-complete-belts" class="header__menu-item list-menu__item link link--text focus-inset caption-large">MOST POPULAR COMPLETE BELTS</a>
+            </li>
+          </ul>
+        </details>
+      </header-menu>
+    </li>
+          
+              <li><a href="https://ansonbelt.com/collections/buckles" class="header__menu-item list-menu__item link link--text focus-inset">
+							<span>Buckles</span>
+						</a></li>
+				<li><a href="https://ansonbelt.com/collections/all-straps/" class="header__menu-item list-menu__item link link--text focus-inset">
+							<span>Straps</span>
+						</a></li>
+				
+               {% endif %}
+           </ul>
+	</nav>
+
+    <div class="header__icons mobile-only">
+    	<a href="{{ routes.cart_url }}" class="cart-box" aria-expanded="false" id="cart-icon-bubble">
+            <span class="fa fa-cart-shopping" aria-hidden="true"></span>
+            <span class="icon-cart-text">Cart (<span id="CartCount">{{ cart.item_count }}</span>)</span>
+      	</a>
+    </div>
+
+    <div class="header-search desktop-only">
+        <form action="{{ routes.search_url }}">
+            <input type="text" placeholder="Search our store" name="q" value="{{ search.terms | escape }}" />
+            <button type="submit"><i class="fa fa-search"></i></button>
+        </form>
+  	</div>
+</header>
+<div class="header-info">
+	<div class="page-width">
+		<b class="est-text desktop-only">Est.2009</b>
+		<b class="shipping-text" style="text-transform: uppercase;">FREE SHIPPING ON ALL U.S. ORDERS OVER $70 - WORLDWIDE SHIPPING AVAILABLE</b>
+		<a class="star_link desktop-only" href="/a/review/all">
+		    <div id="stamped-reviews-widget" data-widget-type="site-badge" data-badge-type="minimal"></div>
+		</a>
+	</div>
+</div>
+{% unless collection.handle == 'castxtclub' or collection.handle == 'casemail' %}
+<div class="nav-tab-m mobile-only">
+	<ul>
+		<li {% unless template contains 'women' %} {% unless template contains 'common' %} class="active" {% endunless %} {% endunless %}>	
+			{% if canonical_url contains 'women-box-set' %}
+				<a href="https://ansonbelt.com/products/box-set">Men's</a>
+				{% elsif canonical_url contains 'women-complete-belts' %}
+				<a href="https://ansonbelt.com/products/complete-belts">Men's</a>
+				{% elsif canonical_url contains 'limited-release-anson-belt-4-strap-hanger' %}
+				<a href="https://ansonbelt.com/products/limited-release-anson-belt-4-strap-hanger">Men's</a>
+				{% elsif canonical_url contains 'collections/women-buckles/size_1-25' %}
+				<a href="https://ansonbelt.com/collections/buckles">Men's</a>
+				{% elsif canonical_url contains 'collections/women-straps/size_1-25' %}
+				<a href="https://ansonbelt.com/collections/all-straps/">Men's</a>
+				{% elsif canonical_url contains 'women-shirts' %}
+				<a href="https://ansonbelt.com/collections/shirts">Men's</a>
+			{% else %}
+				<a href="/">Men's</a>
+			{% endif %}
+		</li>
+		<li class="{% if template contains 'women' %}active{% endif %}">
+			{% if canonical_url contains 'products/box-set' %}
+				<a href="https://ansonbelt.com/products/women-box-set">Women's</a>
+				{% elsif canonical_url contains 'products/complete-belts' %}
+				<a href="https://ansonbelt.com/products/women-complete-belts">Women's</a>
+				{% elsif canonical_url contains 'limited-release-anson-belt-4-strap-hanger' %}
+				<a href="https://ansonbelt.com/products/limited-release-anson-belt-4-strap-hanger">Women's</a>
+				{% elsif canonical_url contains 'collections/buckles' %}
+				<a href="https://ansonbelt.com/collections/women-buckles/size_1-25">Women's</a>
+				{% elsif canonical_url contains 'collections/straps' %}
+				<a href="https://ansonbelt.com/collections/women-straps/size_1-25">Women's</a>
+				{% elsif canonical_url contains 'collections/shirts' %}
+				<a href="https://ansonbelt.com/collections/women-shirts">Women's</a>
+			{% else %}
+				<a href="/?view=women">Women's</a>
+			{% endif %}
+		</li>
+	</ul>
+	<a class="star_link hide-dekstop" href="/a/review/all">
+		<div id="stamped-reviews-widget" data-widget-type="site-badge" data-badge-type="minimal"></div>
+	</a>
+   <div class="header-search mobile-only" style="padding-top: 0px;">
+        <form action="{{ routes.search_url }}">
+            <input type="text" placeholder="Search our store" name="q" value="{{ search.terms | escape }}" style="
+    border: 2px solid #5f497b;"/>
+            <button type="submit"><i class="fa fa-search"></i></button>
+        </form>
+  	</div>
+</div>
+  {% endunless %}
+</{% if section.settings.enable_sticky_header %}sticky-header{% else %}div{% endif %}>
+
+{%- if settings.cart_type == "notification" -%}
+  {%- render 'cart-notification', color_scheme: section.settings.color_scheme -%}
+{%- endif -%}
+
+<script type="lazyload2">
+  let items = document.querySelector(".header__inline-menu").querySelectorAll("details");
+  console.log(items)
+  items.forEach(item => {
+    item.addEventListener("mouseover", () => {
+      item.setAttribute("open", true);
+      item.querySelector("ul").addEventListener("mouseleave", () => {
+        item.removeAttribute("open");
+      });
+    item.addEventListener("mouseleave", () => {
+      item.removeAttribute("open");
+    });
+  });
+  
+  });
+</script>
+
+{% javascript %}
+  class StickyHeader extends HTMLElement {
+    constructor() {
+      super();
+    }
+
+    connectedCallback() {
+      this.header = document.getElementById('shopify-section-header');
+      this.headerBounds = {};
+      this.currentScrollTop = 0;
+      this.preventReveal = false;
+      this.predictiveSearch = this.querySelector('predictive-search');
+
+      this.onScrollHandler = this.onScroll.bind(this);
+      this.hideHeaderOnScrollUp = () => this.preventReveal = true;
+
+      this.addEventListener('preventHeaderReveal', this.hideHeaderOnScrollUp);
+      window.addEventListener('scroll', this.onScrollHandler, false);
+
+      this.createObserver();
+    }
+
+    disconnectedCallback() {
+      this.removeEventListener('preventHeaderReveal', this.hideHeaderOnScrollUp);
+      window.removeEventListener('scroll', this.onScrollHandler);
+    }
+
+    createObserver() {
+      let observer = new IntersectionObserver((entries, observer) => {
+        this.headerBounds = entries[0].intersectionRect;
+        observer.disconnect();
+      });
+
+      observer.observe(this.header);
+    }
+
+    onScroll() {
+      const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+
+      if (this.predictiveSearch && this.predictiveSearch.isOpen) return;
+
+      if (scrollTop > this.currentScrollTop && scrollTop > this.headerBounds.bottom) {
+        if (this.preventHide) return;
+        requestAnimationFrame(this.hide.bind(this));
+      } else if (scrollTop < this.currentScrollTop && scrollTop > this.headerBounds.bottom) {
+        if (!this.preventReveal) {
+          requestAnimationFrame(this.reveal.bind(this));
+        } else {
+          window.clearTimeout(this.isScrolling);
+
+          this.isScrolling = setTimeout(() => {
+            this.preventReveal = false;
+          }, 66);
+
+          requestAnimationFrame(this.hide.bind(this));
+        }
+      } else if (scrollTop <= this.headerBounds.top) {
+        requestAnimationFrame(this.reset.bind(this));
+      }
+
+      this.currentScrollTop = scrollTop;
+    }
+
+    hide() {
+      this.header.classList.add('shopify-section-header-hidden', 'shopify-section-header-sticky');
+      this.closeMenuDisclosure();
+      this.closeSearchModal();
+    }
+
+    reveal() {
+      this.header.classList.add('shopify-section-header-sticky', 'animate');
+      this.header.classList.remove('shopify-section-header-hidden');
+    }
+
+    reset() {
+      this.header.classList.remove('shopify-section-header-hidden', 'shopify-section-header-sticky', 'animate');
+    }
+
+    closeMenuDisclosure() {
+      this.disclosures = this.disclosures || this.header.querySelectorAll('header-menu');
+      this.disclosures.forEach(disclosure => disclosure.close());
+    }
+
+    closeSearchModal() {
+      this.searchModal = this.searchModal || this.header.querySelector('details-modal');
+      this.searchModal.close(false);
+    }
+  }
+
+  customElements.define('sticky-header', StickyHeader);
+{% endjavascript %}
+
+<script type="lazyload2">
+ $(document).on("click","button#closeButton",function() {
+    $('details#Details-menu-drawer-container').click();
+    $('body').removeClass('overflow-hidden-tablet');
+});
+   </script>
+          
+<script type="application/ld+json">
+  {
+    "@context": "http://schema.org",
+    "@type": "Organization",
+    "name": {{ shop.name | json }},
+    {% if section.settings.logo %}
+      "logo": {{ section.settings.logo | image_url: width: section.settings.logo.width | prepend: "https:" | json }},
+    {% endif %}
+    "sameAs": [
+      {{ settings.social_twitter_link | json }},
+      {{ settings.social_facebook_link | json }},
+      {{ settings.social_pinterest_link | json }},
+      {{ settings.social_instagram_link | json }},
+      {{ settings.social_tiktok_link | json }},
+      {{ settings.social_tumblr_link | json }},
+      {{ settings.social_snapchat_link | json }},
+      {{ settings.social_youtube_link | json }},
+      {{ settings.social_vimeo_link | json }}
+    ],
+    "url": {{ request.origin | append: page.url | json }}
+  }
+</script>
+
+{%- if request.page_type == 'index' -%}
+  {% assign potential_action_target = request.origin | append: routes.search_url | append: "?q={search_term_string}" %}
+  <script type="application/ld+json">
+    {
+      "@context": "http://schema.org",
+      "@type": "WebSite",
+      "name": {{ shop.name | json }},
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {{ potential_action_target | json }},
+        "query-input": "required name=search_term_string"
+      },
+      "url": {{ request.origin | append: page.url | json }}
+    }
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.header.name",
+  "class": "section-header",
+  "settings": [
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "options": [
+        {
+          "value": "accent-1",
+          "label": "t:sections.all.colors.accent_1.label"
+        },
+        {
+          "value": "accent-2",
+          "label": "t:sections.all.colors.accent_2.label"
+        },
+        {
+          "value": "background-1",
+          "label": "t:sections.all.colors.background_1.label"
+        },
+        {
+          "value": "background-2",
+          "label": "t:sections.all.colors.background_2.label"
+        },
+        {
+          "value": "inverse",
+          "label": "t:sections.all.colors.inverse.label"
+        }
+      ],
+      "default": "background-1",
+      "label": "t:sections.all.colors.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "t:sections.header.settings.logo.label"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "min": 50,
+      "max": 250,
+      "step": 10,
+      "default": 100,
+      "unit": "t:sections.header.settings.logo_width.unit",
+      "label": "t:sections.header.settings.logo_width.label"
+    },
+    {
+      "type": "select",
+      "id": "logo_position",
+      "options": [
+        {
+          "value": "top-left",
+          "label": "t:sections.header.settings.logo_position.options__2.label"
+        },
+        {
+          "value": "top-center",
+          "label": "t:sections.header.settings.logo_position.options__3.label"
+        },
+        {
+          "value": "middle-left",
+          "label": "t:sections.header.settings.logo_position.options__1.label"
+        },
+        {
+          "value": "middle-center",
+          "label": "t:sections.header.settings.logo_position.options__4.label"
+        }
+      ],
+      "default": "middle-left",
+      "label": "t:sections.header.settings.logo_position.label"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "default": "main-menu",
+      "label": "t:sections.header.settings.menu.label"
+    },
+    {
+      "type": "select",
+      "id": "menu_type_desktop",
+      "options": [
+        {
+          "value": "dropdown",
+          "label": "t:sections.header.settings.menu_type_desktop.options__1.label"
+        },
+        {
+          "value": "mega",
+          "label": "t:sections.header.settings.menu_type_desktop.options__2.label"
+        }
+      ],
+      "default": "dropdown",
+      "label": "t:sections.header.settings.menu_type_desktop.label",
+      "info": "t:sections.header.settings.menu_type_desktop.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_line_separator",
+      "default": true,
+      "label": "t:sections.header.settings.show_line_separator.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sticky_header",
+      "default": true,
+      "label": "t:sections.header.settings.enable_sticky_header.label",
+      "info": "t:sections.header.settings.enable_sticky_header.info"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.header.settings.mobile_layout.content"
+    },
+    {
+      "type": "select",
+      "id": "mobile_logo_position",
+      "options": [
+        {
+          "value": "center",
+          "label": "t:sections.header.settings.mobile_logo_position.options__1.label"
+        },
+        {
+          "value": "left",
+          "label": "t:sections.header.settings.mobile_logo_position.options__2.label"
+        }
+      ],
+      "default": "center",
+      "label": "t:sections.header.settings.mobile_logo_position.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.spacing"
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.header.settings.margin_bottom.label",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 36,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 36,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 20
+    }
+  ]
+}
+{% endschema %}

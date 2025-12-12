@@ -1,0 +1,222 @@
+<div class="page-width">
+    <script src="https://player.vimeo.com/api/player.js"></script>
+    <script>
+        const iframe = document.querySelector('iframe');
+        const player = new Vimeo.Player(iframe);
+    
+        player.on('play', function() {
+            console.log('played the video!');
+        });
+    
+        player.getVideoTitle().then(function(title) {
+            console.log('title:', title);
+        });
+    </script>
+    <div class="video-wrap">
+        <div class="videowrap-inner">
+            <h1>Videos</h1>
+            <ul class="video-list">
+                {% for block in section.blocks %}
+                    <li>
+                        {% if block.type == "Text_Block" %}
+                            {{ block.settings.three_grid_text_block_title }}
+                            {{ block.settings.three_grid_text_block }}
+                        {% endif %}
+                        {% if block.type == "Video" %}
+                            {% if block.settings.video_title != blank %}
+                                <h3>{{ block.settings.video_title }}</h3>
+                            {% endif %}
+                                {% if block.settings.video.type == 'youtube' %}
+                                    <iframe width="560" height="315" src="https://www.youtube.com/embed/{{ block.settings.video.id }}" frameborder="0" allowfullscreen></iframe>
+                                {% elsif block.settings.video.type == 'vimeo' %}
+                                  <div class="video-wrapper">
+                                    <iframe src="https://player.vimeo.com/video/{{ block.settings.video.id }}" width="640" height="262" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe></div>
+                                {% endif %}
+                        {% endif %}
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</div>
+<style>
+  /* Code By Sagar */
+#videos .large--one-whole>h1,
+#videos .large--one-whole>.h1 {
+    display: none;
+}
+.video-wrap {
+    width: 100%;
+    display: inline-block;
+    vertical-align: top;
+    background: #EEEEEE;
+}
+.video-wrap .videowrap-inner {
+    padding: 70px 90px 50px 90px;
+    width: 100%;
+    display: inline-block;
+    vertical-align: top;
+}
+.video-wrap .videowrap-inner h1,
+.video-wrap .videowrap-inner .h1 {
+    text-align: center;
+    margin: 0 0 50px;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 2.57143em;
+}
+.video-wrap .videowrap-inner .video-list {
+    list-style: none;
+    margin: 0 -15px;
+    padding: 0;
+    display: block;
+}
+.video-wrap .videowrap-inner .video-list li {
+    width: 33.33%;
+    float: left;
+    margin: 0 0 30px;
+    padding: 0 15px;
+}
+.video-wrap .videowrap-inner .video-list li:first-child {
+    width: 100%;
+}
+.video-wrap .videowrap-inner .video-list li:first-child .video-wrapper iframe {
+    pointer-events: inherit;
+    background: white url("https://i.pinimg.com/originals/d9/93/3c/d9933c4e2c272f33b74ef18cdf11a7d5.gif") no-repeat center;
+}
+.video-wrap .videowrap-inner .video-list li h3,
+.video-wrap .videowrap-inner .video-list li .h3 {
+    font-size: 17px;
+}
+.video-wrap .videowrap-inner .video-list li .video-wrapper {
+    position: relative;
+    overflow: hidden;
+    max-width: 100%;
+    padding-bottom: 53.25%;
+    height: 0;
+    height: auto;
+}
+.video-wrap .videowrap-inner .video-list li .video-wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+.video-wrap .videowrap-inner .video-list li .video-wrapper {
+    cursor: pointer;
+}
+.video-wrap .videowrap-inner .video-list li .video-wrapper iframe {
+    pointer-events: none;
+}
+  
+@media screen and (max-width: 1024px) {
+    .video-wrap .videowrap-inner {
+        padding: 40px 40px 10px 40px;
+    }
+    .video-wrap .videowrap-inner h1,
+    .video-wrap .videowrap-inner .h1 {
+        margin: 0 0 30px;
+    }
+    .video-wrap .videowrap-inner .video-list li h3,
+    .video-wrap .videowrap-inner .video-list li .h3 {
+        font-size: 14px;
+    }
+}
+@media screen and (max-width: 900px) {
+    .video-wrap .videowrap-inner .video-list li {
+        width: 50%;
+    }
+}
+@media screen and (max-width: 767px) {
+    .video-wrap .videowrap-inner {
+        padding: 20px 15px 0px 15px;
+    }
+    .video-wrap .videowrap-inner .video-list li {
+        width: 100%;
+    }
+    .video-wrap .videowrap-inner .video-list li .video-wrapper iframe {
+        pointer-events: inherit;
+    }
+    .video-wrap .videowrap-inner .video-list li:last-child {
+        margin-bottom: 15px;
+    }
+}
+</style>
+{% schema %}
+{
+"name": "Multiple Videos",
+"class":"videos",
+"settings": [],
+"blocks": [
+{
+"type": "Text_Block",
+"name": "Text Block",
+"settings": [
+{
+"id": "three_grid_text_block_title",
+"type": "text",
+"label": "Text Block Title"
+},
+{
+"id": "three_grid_text_block",
+"type": "text",
+"label": "Three Grid Text Block"
+}
+]
+},
+{
+"type": "Video",
+"name": "Multiple Videos",
+"settings": [
+{
+"id": "video_title",
+"type": "text",
+"label": "Video Title"
+},
+{
+"id": "video",
+"type": "video_url",
+"label": "Video Link",
+"accept": ["youtube", "vimeo"]
+}
+]
+}
+],
+  "presets": [
+    {
+      "name": "Multiple Videos"
+    }
+  ]
+}
+{% endschema %}
+
+<script>
+	setTimeout(function() {
+        if (jQuery(window).width() >= 767) {
+
+			$('ul.video-list .video-wrapper').addClass("videobox");
+
+            $(".video-list li:first-child .video-wrapper").addClass("large-box").removeClass("videobox");
+            var videobox_large = $(".video-list li:first-child").find("iframe").attr('src');
+            var video_title_large = $(".video-list li:first-child").find("h3").text();
+            $(".video-list").append("<li class='last hide'><h3>"+video_title_large+"</h3><div class='video-wrapper videobox'><iframe src='"+videobox_large+"' width='640' height='262' frameborder='0' webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe></div></li>");
+
+            $(".videobox").on("click", function() {
+                var videobox = $(this).find("iframe").attr('src');
+                var video_title = $(this).parent("li").find("h3").text();
+                $(".large-box").find("iframe").attr('src', videobox + "?api=1&player_id=vimeo_id_1&autoplay=true");
+                $(".video-list li:first-child").find("h3").text(video_title);
+                $(".video-list li").removeClass("hide");
+                $(this).parent("li").addClass("hide");
+                $(".video-list li.last").removeClass("hide");
+                $('html, body').animate({
+                    scrollTop: $(".video-wrap").offset().top
+                }, 500);
+            });
+            $(".video-list li.last .videobox").on("click", function(){
+                $(".video-list li.last").addClass("hide");
+            });
+        }
+  }, 3000);
+</script>

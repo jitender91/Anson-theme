@@ -1,0 +1,322 @@
+  <div class="page-width" id="master-reviews-top">
+    <div class="slider-outer-div">
+    <div class="master-reviews-top">
+           {%- for block in section.blocks -%}
+                    <div class="text-color">
+                      {{ block.settings.richtext | replace: 'p>', 'span>' }}
+                    </div>
+           {%- endfor -%}
+     </div>
+      {%- if section.settings.url != blank -%}
+                    <div class="text-color-button">
+                      <a href="{{ section.settings.url}}">{{ section.settings.text }}</a>
+                    </div>
+          {%- endif -%}
+  </div>
+  </div>
+<style>
+.index-section-Review-home-page .page-width .slider-outer-div {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+.index-section-Review-home-page .page-width .slider-outer-div .text-color-button {
+    min-width: 142px;
+}
+.index-section-Review-home-page .page-width .slider-outer-div .text-color-button a {
+    padding: 5px 5px;
+    letter-spacing: 1px;
+    text-align: center;
+}
+.index-section-Review-home-page .page-width .slider-outer-div .master-reviews-top {
+    max-width: 730px;
+}
+
+  
+ .slider-outer-div {
+    display: flex;
+}
+  /* Slider */
+  .master-reviews-top-outer
+  {
+     display: flex;
+  flex-wrap: nowrap;
+  }
+  #master-reviews-top{
+    background:#5f497b;
+    padding:12px;
+  }
+  .text-color-button {
+    padding-top: 10px;
+}
+  .master-reviews-top
+  {
+    max-width:1000px;
+    margin:0px auto;
+  }
+  #master-reviews-top .text-color
+  {
+   color:white; 
+  }
+  .index-section-Review-home-page
+  {
+    padding-bottom:0px !important;
+    margin-top:0px !important;
+      margin-bottom:0px !important;
+     padding-top:0px !important;
+    max-width:1380px;
+    margin:0px auto !important;
+  }
+  .shopify-section.index-section.index-section--home-page-banners.hero-banner
+  {
+     padding:0px !important;
+    margin:0px !important;
+  }
+#master-reviews-top .slick-slider
+{
+    position: relative;
+
+    display: block;
+    box-sizing: border-box;
+
+    -webkit-user-select: none;
+       -moz-user-select: none;
+        -ms-user-select: none;
+            user-select: none;
+    -webkit-touch-callout: none;
+    -khtml-user-select: none;
+    -ms-touch-action: pan-y;
+        touch-action: pan-y;
+    -webkit-tap-highlight-color: transparent;
+}
+
+#master-reviews-top .slick-list
+{
+    position: relative;
+    display: block;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+}
+#master-reviews-top .slick-list:focus
+{
+    outline: none;
+}
+.header-wrapper {
+    padding: 0 0 10px !important;
+}
+#master-reviews-top .slick-list.dragging
+{
+    cursor: pointer;
+    cursor: hand;
+}
+.text-color-button a
+  {
+        padding: 9px 10px;
+  }
+#master-reviews-top .slick-slider .slick-track,
+#master-reviews-top .slick-slider .slick-list
+{
+    -webkit-transform: translate3d(0, 0, 0);
+       -moz-transform: translate3d(0, 0, 0);
+        -ms-transform: translate3d(0, 0, 0);
+         -o-transform: translate3d(0, 0, 0);
+            transform: translate3d(0, 0, 0);
+}
+
+#master-reviews-top .slick-track
+{
+    position: relative;
+    top: 0;
+    left: 0;
+
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+#master-reviews-top .slick-track:before,
+#master-reviews-top .slick-track:after
+{
+    display: table;
+
+    content: '';
+}
+#master-reviews-top .slick-track:after
+{
+    clear: both;
+}
+#master-reviews-top .slick-loading .slick-track
+{
+    visibility: hidden;
+}
+
+#master-reviews-top .slick-slide
+{
+    display: none;
+    float: left;
+
+    height: 100%;
+    min-height: 1px;
+}
+[dir='rtl'] .slick-slide
+{
+    float: right;
+}
+#master-reviews-top .slick-slide img
+{
+    display: block;
+}
+#master-reviews-top .slick-slide.slick-loading img
+{
+    display: none;
+}
+#master-reviews-top .slick-slide.dragging img
+{
+    pointer-events: none;
+}
+#master-reviews-top .slick-initialized .slick-slide
+{
+    display: block;
+}
+#master-reviews-top .slick-loading .slick-slide
+{
+    visibility: hidden;
+}
+#master-reviews-top .slick-vertical .slick-slide
+{
+    display: block;
+
+    height: auto;
+
+    border: 1px solid transparent;
+}
+#master-reviews-top .slick-arrow.slick-hidden {
+    display: none;
+}
+   .master-reviews-top-outer
+  {
+    display: flex !important;
+  }
+  .text-color-button a {
+    background: #6fa76b;
+    color: #fff;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 300;
+    padding: 9px 15px;
+    display: block;
+}
+  #master-reviews-top .text-color span {
+    font-size: 15px;
+}
+
+#master-reviews-top .text-color {
+    color: white;
+    width: 80%;
+    padding: 0px 25px;
+    text-align: center;
+}
+  
+  @media (max-width: 800px) {
+   .master-reviews-top-outer {
+    display: block !important;
+    }
+    #master-reviews-top .text-color {
+    color: white;
+    width: 100%;
+    padding: 0px 3px;
+    text-align: center;
+}
+      .text-color-button {
+        padding-top: 10px;
+        margin: 0px auto !important;
+        max-width: 300px;
+        width: auto !important;
+        text-align: center;
+    }
+    .header-wrapper {
+    padding: 0 0 0px !important;
+}
+     .text-color-button a {
+
+    display: inline-block;
+    width: auto;
+}
+  }
+ @media (max-width: 800px) {
+ #master-reviews-top .text-color span {
+    font-size: 11px;
+}
+   .slider-outer-div
+   {
+       display: block !important;
+   }
+   .text-color-button a {
+    background: #6fa76b;
+    color: #fff;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 300;
+    padding: 3px 6px;
+    display: inline-block;
+    width: auto;
+}
+  }
+</style>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+
+    <script type="text/javascript">
+   $('.master-reviews-top').slick({
+   dots: false,
+  infinite: true,
+   arrows: false,
+  slidesToShow: 1,
+  adaptiveHeight: true,
+     autoplay:true,
+  autoplaySpeed: 5000,
+       
+});
+  </script>
+{% schema %}
+{
+  "name": "Review Home Page",
+  "class": "index-section index-section-Review-home-page",
+  "settings": [
+         {
+          "type": "text",
+          "id": "text",
+          "label": "Button Text",
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Add Link There",
+        }
+  ],
+   "blocks": [
+    {
+      "type": "Text",
+      "name": "Review text",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "richtext",
+          "default": "<p>Talk about your brand</p>",
+          "label": "t:sections.rich-text.blocks.heading.settings.heading.label"
+        }
+      
+      ]
+    },
+   ],
+  "presets": [
+    {
+      "name": "Review Home Page",
+      "category": "Banner"
+    }
+  ]
+}
+{% endschema %}
+
+

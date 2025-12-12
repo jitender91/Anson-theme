@@ -1,0 +1,105 @@
+<div class="cart-item__quantity">
+  <quantity-popover>
+    <div class="cart-item__quantity-wrapper quantity-popover-wrapper">
+      {% if item.product.handle contains 'no-box'
+        or item.product.handle contains 'anson-travel-bags'
+        or item.product.handle contains 'anson-belt-4-strap-hanger-in-gunmetal-free'
+        or item.product.handle contains 'add-on-premium-leather-strap-test-only-pls-not-buy'
+      %}
+        <span class="quantity">Quantity:{{ item.quantity }}</span>
+      {% else %}
+        <div class="quantity-popover-container">
+          <button
+            type="button"
+            aria-expanded="false"
+            class="quantity-popover__info-button quantity-popover__info-button--icon-only button button--tertiary small-hide medium-hide"
+          >
+            {{- 'icon-info.svg' | inline_asset_content -}}
+          </button>
+          <quantity-input class="quantity cart-quantity">
+            <button
+              data-key="{{ item.key }}"
+              class="quantity__button"
+              name="minus"
+              type="button"
+              data-quantity-variant-id="{{ item.variant.id }}"
+              {%- for property in item.properties -%}
+                {%- if property.first == 'randomString' -%}
+                  data-randomString="{{ property.last }}"
+                {%- endif -%}
+              {%- endfor -%}
+            >
+              -
+            </button>
+            <input
+              class="quantity__input"
+              data-quantity-variant-id="{{ item.variant.id }}"
+              type="number"
+              name="updates[]"
+              value="{{ item.quantity }}"
+              {% # theme-check-disable %}
+              data-cart-quantity="{{ cart | item_count_for_variant: item.variant.id }}"
+              min="0"
+              step="{{ item.variant.quantity_rule.increment }}"
+              {% # theme-check-enable %}
+              aria-label="{{ 'products.product.quantity.input_label' | t: product: item.product.title | escape }}"
+              id="Quantity-{{ item.index | plus: 1 }}"
+              data-index="{{ item.index | plus: 1 }}"
+              {%- for property in item.properties -%}
+                {%- if property.first == 'randomString' -%}
+                  randomString="{{ property.last }}"
+                {%- endif -%}
+              {%- endfor -%}
+            >
+            <button
+              class="quantity__button"
+              name="plus"
+              type="button"
+              data-key="{{ item.key }}"
+              data-quantity-variant-id="{{ item.variant.id }}"
+              {%- for property in item.properties -%}
+                {%- if property.first == 'randomString' -%}
+                  data-randomString="{{ property.last }}"
+                {%- endif -%}
+              {%- endfor -%}
+            >
+              +
+            </button>
+          </quantity-input>
+        </div>
+      {% endif %}
+      <div class="remove-savelater">
+        <cart-remove-button
+          id="Remove-{{ item.index | plus: 1 }}"
+          data-index="{{ item.index | plus: 1 }}"
+        >
+          <a
+            href="#"
+            data-key="{{ item.key }}"
+            class="button button--tertiary"
+            aria-label="{{ 'sections.cart.remove_title' | t: title: item.title | escape }}"
+            {%- for property in item.properties -%}
+              {%- if property.first == 'randomString' -%}
+                data-randomString="{{ property.last }}"
+                id="remove"
+              {%- endif -%}
+            {%- endfor -%}
+          >
+            <span class="svg-wrapper"> Remove </span>
+          </a>
+        </cart-remove-button>
+        {% unless item.product.handle contains 'no-box'
+          or item.product.handle contains 'anson-travel-bags'
+          or item.product.handle contains 'box-set'
+          or item.product.handle contains 'women-box-set'
+          or item.product.handle contains 'complete-belts'
+          or item.product.handle contains 'anson-travel-bags'
+          or item.product.handle contains 'anson-belt-4-strap-hanger-in-gunmetal-free'
+          or item.product.handle contains 'add-on-premium-leather-strap-test-only-pls-not-buy'
+        %}
+          <span data-id="{{ item.variant.id }}" data-lineitem="{{ item.key }}" class="savelater"> Save For Later </span>
+        {% endunless %}
+      </div>
+    </div>
+  </quantity-popover>
+</div>

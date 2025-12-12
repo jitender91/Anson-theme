@@ -1,0 +1,172 @@
+<link rel="stylesheet" type="text/css" href="//cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css"/>
+<style>
+.review-section {
+    padding: 112px 0;
+}
+.review-section .container {
+    max-width: 946px;
+    margin: 0 auto;
+    padding: 0 15px;
+    text-align: center;
+}
+.review-slider .review-box .review-details {
+    padding: 32px 0 57px;
+    border: 2px solid #936ACD;
+    border-radius: 10px;
+    max-width: 712px;
+    margin: 0 auto 64px;
+    position: relative;
+}
+.review-slider .review-box .review-details img{
+    margin: 0 auto;
+}
+.review-slider .review-box h4 {
+    color: #392C4A;
+    font-size: 32px;
+    font-style: italic;
+    font-weight: 600;
+    line-height: 38.4px;
+    margin: 0;
+}
+.review-slider .review-box .review-details span.customer-name {
+    position: absolute;
+    bottom: 0;
+    width: 185px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    left: 0;
+    right: 0;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 36px;
+    color: #936ACD;
+    text-transform: uppercase;
+    padding: 6px 0;
+    margin: 0 auto;
+    bottom: -25px;
+    background-color: #fff;
+    border-right: 2px solid #936ACD;
+    border-left: 2px solid #936ACD;
+}
+.review-slider .review-box p {
+    font-size: 24px;
+    font-style: italic;
+    font-weight: 400;
+    line-height: 36px;
+    color: #392C4A;
+    letter-spacing: 0;
+    margin: 0 0 76px;
+}
+.review-slider ul.slick-dots {
+    list-style: none;
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    gap: 12px;
+}
+.review-slider ul.slick-dots li button {
+    width: 12px;
+    font-size: 0;
+    padding: 0;
+    border: 0;
+    height: 12px;
+    background-color: #EBE8E4;
+    cursor: pointer;
+}
+.review-slider ul.slick-dots li.slick-active button {
+    background-color: #BFB6CA;
+}
+@media screen and (max-width: 991px){
+    .review-section {
+        padding: 70px 0;
+    }
+}
+@media screen and (max-width: 767px){
+    .review-slider .review-box h4 {
+        font-size: 20px;
+        line-height: 30px;
+        margin: 10px 0 0;
+    }
+    .review-slider .review-box p{
+        font-size: 20px;
+        line-height: 30px;
+        margin: 0 0 30px;
+    }
+}
+</style>
+
+<section class="review-section">
+    <div class="container">
+        <div class="review-slider">
+            {% for block in section.blocks %}
+                <div class="review-box">
+                    <div class="review-details">
+                        <img src="{{ block.settings.review_star | img_url: 'master' }}">
+                        <h4>{{ block.settings.review_title }}</h4>
+                        <span class="customer-name">{{ block.settings.customer_name }}</span>
+                    </div>
+                    <p>{{ block.settings.review_details }}</p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<script type="text/javascript" src="//code.jquery.com/jquery-1.11.0.min.js"></script>
+<script type="text/javascript" src="//code.jquery.com/jquery-migrate-1.2.1.min.js"></script>
+<script type="text/javascript" src="//cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+<script>
+    $('.review-slider').slick({
+        slidesToShow: 1,
+        slidesToScroll: 1,
+        autoplay: true,
+        autoplaySpeed: 2000,
+        arrows: false,
+        dots: true,
+    });
+</script>
+
+{% schema %}
+{
+    "name": "Review Section",
+    "settings": [],
+    "blocks" : [
+        {
+            "type" : "review",
+            "name" : "Review",
+            "settings" : [
+                {
+                    "id" : "review_star",
+                    "type" : "image_picker",
+                    "label" : "Review Star"
+                },
+                {
+                    "id" : "review_title",
+                    "type" : "text",
+                    "label" : "Review Title"
+                },
+                {
+                    "id" : "customer_name",
+                    "type" : "text",
+                    "label" : "Customer Name"
+                },
+                {
+                    "id" : "review_details",
+                    "type" : "text",
+                    "label" : "Review Deatils"
+                }
+            ]
+        }
+    ],
+    "presets": [
+        {
+            "name": "Review Section"
+        }
+    ]
+}
+{% endschema %}

@@ -1,0 +1,11 @@
+<div id="popup">
+  {% comment %} test is a product in admin {% endcomment %}
+      {% assign product_test = all_products['test'] %}
+      {% assign current_variant = product_test.selected_or_first_available_variant %}
+<h1>Black Friday <span style="color:red">SALE!</span> <br>Add one more <span id="item">buckle</span> for <s style="color:#8b9098">$24.99</s> <span style="color:red">FREE!</span></h1>  <p class="myfont">(that will give you 9 possible combinations, instead of 6)</p>
+  <p><span id="true">Yes</span><span id="false">No</span></p>
+</div>
+<div id="pageoverlay"></div>
+
+
+

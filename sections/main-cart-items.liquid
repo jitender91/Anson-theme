@@ -1,0 +1,469 @@
+
+{{ 'component-cart.css' | asset_url | stylesheet_tag }}
+{{ 'component-cart-items.css' | asset_url | stylesheet_tag }}
+{{ 'component-totals.css' | asset_url | stylesheet_tag }}
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+{{ 'component-discounts.css' | asset_url | stylesheet_tag }}
+{{ 'component-loading-overlay.css' | asset_url | stylesheet_tag }}
+{% assign desiredTag = "disable-edit" %}
+{% assign productNames = "" %}
+{% for item in cart.items %}
+  {% if item.product.tags contains desiredTag %}
+    {% assign productNames = productNames | append: item.product.title | append: "," %}
+  {% endif %}
+{% endfor %}
+
+{% assign productNamesArray = productNames | split: "," | compact %}
+{% assign productNamesArray = productNamesArray | split: "," %}
+{% capture productNamesString %}{{ productNamesArray | join: ',' }}{% endcapture %}
+
+{%- style -%}
+  [data-handle="anson-belt-4-strap-hanger-in-gunmetal-free"] quantity-input.quantity {
+    display: none;
+}
+  [data-handle="anson-belt-4-strap-hanger-in-gunmetal-free"] .remove-savelater {
+    display: none !important;
+}
+
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+  del.h3.cart__subtotal.compare_price {
+    text-decoration: line-through;
+    font-weight: bolder;
+    font-size: 21px;
+}
+ del.h3.cart__subtotal.compare_price {
+    position: relative;
+    right: -35px;
+}
+  span.savelater {
+    display: block !important;
+}
+
+{%- endstyle -%}
+    <form action="{{ routes.cart_url }}" class="cart__contents critical-hidden" method="post" id="cart" >
+<script src="{{"cartPage.js" | asset_url }}" defer="defer"></script>
+		<div class="theiaStickySidebar">
+<cart-items class="{% if cart == empty %} is-empty{% else %} section-{{ section.id }}-padding{% endif %}">
+
+       <input type="hidden" name="discount" value=""/> 
+      
+      <div id="main-cart-items" data-id="{{ section.id }}">
+            <div class="js-contents">
+              {% if cart == empty %}
+        <div class="mobile-only call-text ">
+            <p>Questions? Call Us<br /><a href="tel:843-409-4030">843-409-4030</a></p>
+        </div>
+        <h2>Shopping Cart</h2>
+        <p class="pr">Your cart is currently empty.</p>
+        <p><a href="https://ansonbelt.com" class="button" id="contu">Continue Browsing </a></p>
+   {% endif %}
+                {%- if cart != empty -%}
+                    <div class="mobile-only call-text">
+                        <p>Questions? Call Us<br /><a href="tel:843-409-4030">843-409-4030</a></p>
+                        <h1 class="cart-title">Shopping cart</h1>
+                    </div>
+              {% assign maxCartprice = 0 %}
+                    {%- for item in cart.items -%}
+                       {% for p in item.properties %}  
+                                     {% if p.first contains "randomString" %}
+                                           {%  assign randomStringValue = p.last%}
+                                     {% endif %}
+                         {% endfor %}
+                         {% for variant in item.product.variants %}
+                              {% if item.id == variant.id %}
+                     {% assign CompareAtPriceWithQty = item.product.compare_at_price | times: item.quantity %} 
+                              {% endif %}
+                         {% endfor %}
+                       {% assign maxCartprice = allProductsCompareAtPrice| plus: CompareAtPriceWithQty %}
+                        <div class="cart-item-row" id="CartItem-{{ item.index | plus: 1 }}" data-handle="{{ item.product.handle }}">
+                      {% if item.product.handle contains 'complete' %}
+                       {% assign property_size = item.properties | size %}
+                      {% if property_size > 0 %}
+                            {% for p in item.properties %}  
+                                     {% if p.first contains "randomString" %}
+                                           {%  assign randomStringValue = p.last%}
+                                     {% endif %}
+                            		{% if p.first contains 'Width' %}
+                            			{% assign width = p.last | handleize %}
+                            		{% endif %}
+                              		{% if p.first contains 'Strap' %}
+                              			{% assign strap = p.first | handleize | remove: 'strap-1-' %}
+                              		{% endif %}
+                           			{% if p.first contains 'Buckle' %}
+                            			{% assign buckle = p.first | handleize | remove: 'buckle-1-' %}
+                                    {% endif %}
+                              		{% if strap and buckle %}
+                                           {% if item.product.handle == 'women-complete-belts' or item.product.handle == 'complete-belt-women-20' or item.product.handle == 'womens-complete-belts-early-bfcm' %}
+                                                {% capture CustomImage %}1-25-{{ strap }}-and-{{ buckle }}.jpg{% endcapture %}
+                                          {% elsif item.product.handle contains 'ecu-complete' %}
+                                               {% capture CustomImage %}1-5-{{ strap }}-and-{{ buckle }}.jpg{% endcapture %}
+                                          {% else %}
+                                			{% capture CustomImage %}{{width}}-{{ strap }}-and-{{ buckle }}.jpg{% endcapture %}
+                                          {% endif %}
+                              		{% endif %}
+                            {% endfor %}
+                      {% endif %}
+                           <div class="cart-item__media">
+                                    {% if item.image %}
+                                          {% comment %} Leave empty space due to a:empty CSS display: none rule {% endcomment %}
+                                          <a {% unless item.product.handle contains "no-box" or item.product.handle contains 'anson-travel-bags'%} href="{{ item.url | split: "?" | first }}" {% endunless %}class="cart-item__link" aria-hidden="true" tabindex="-1"> 
+                                            <div class="cart-item__image-container gradient global-media-settings">
+                                            <img src="{{ CustomImage | file_url }}" class="cart-item__image" alt="{{ item.image.alt | escape }}" loading="lazy" width="150" height="{{ 150 | divided_by: item.image.aspect_ratio | ceil }}" />
+                                          </div>
+                                        </a>
+                                    {% endif %}
+                              </div>
+                         {% else %}
+                                <div class="cart-item__media">
+                                  {% if productNamesString contains item.product.title %}
+                                       <div class="cart-item__image-container gradient global-media-settings">
+                                            <img src="{{ item.image | image_url: width: 300 }}" class="cart-item__image" alt="{{ item.image.alt | escape }}" loading="lazy" width="150" height="{{ 150 | divided_by: item.image.aspect_ratio | ceil }}" />
+                                          </div>
+                                    {% else %}
+                                    {% if item.image %}
+                                            {% comment %} Leave empty space due to a:empty CSS display: none rule {% endcomment %}
+                                          <a  {% unless item.product.handle contains "no-box" or item.product.handle contains 'anson-travel-bags' or item.product.handle contains 'anson-belt-4-strap-hanger-in-gunmetal-free'%} href="{{ item.url | split: "?" | first }}" {% endunless %}class="cart-item__link" aria-hidden="true" tabindex="-1"> 
+                                            <div class="cart-item__image-container gradient global-media-settings">
+                                                <img src="{{ item.image | image_url: width: 300 }}" class="cart-item__image" alt="{{ item.image.alt | escape }}" loading="lazy" width="150" height="{{ 150 | divided_by: item.image.aspect_ratio | ceil }}" />
+                                            </div>
+                                          </a>
+                                    {% endif %}
+                                {% endif %}
+                                </div>
+                           {% endif %}
+                            <div class="cart-item__desc">
+                       {% if productNamesString contains item.product.title %}
+                          <a {% unless item.product.handle contains "no-box" or item.product.handle contains 'anson-travel-bags'%}  href="javascript:void(0)"  {%  endunless %} class="cart-item__name h4 break">{{ item.product.title | escape }}</a>
+                         {% else %}
+                                <a {% unless item.product.handle contains "no-box" or item.product.handle contains 'anson-travel-bags' or item.product.handle contains 'anson-belt-4-strap-hanger-in-gunmetal-free'%} href="{{ item.url | split: "?" | first }}" {%  endunless %} class="cart-item__name h4 break">{{ item.product.title | escape }}</a>
+                          {% endif %}
+                               
+                              {%- if item.product.has_only_default_variant == false or item.properties.size != 0 or item.selling_plan_allocation != nil -%}
+                                    <dl class="item-variant">
+                                        {%- if item.product.has_only_default_variant == false -%}
+                                            {%- for option in item.options_with_values -%}
+                                                  <div class="product-option">
+                                                      {% if option.value contains 'Items' %}
+                                                          <small class="small"> Items : {{ option.value | split: 'Items' | first }}</small><br>
+                                                      {% endif %}
+                                                      {% if item.product.handle contains "macchiato-mico-suede-strap" or item.product.handle contains "basil-buffalo" or item.product.handle == "american-bison-straps" %}
+                                                            <dt>{{ option.name }}: </dt>
+                                                            <dd>{{ option.value }}{% unless forloop.last %}, {% endunless %}</dd>
+                                                       
+                                                     {%- endif -%}
+                                                  </div>
+                                            {%- endfor -%}
+                                        {%- endif -%}
+                                  
+                                        {% for p in item.properties %}
+                                             {% unless p.first contains "randomString" %}
+                                                  <input type='hidden' class="prop_{{item.variant.id}}" value="{{p.first}}" />
+                                                  <input type='hidden' class="prop_{{item.variant.id}}" value="{{p.last}}" />
+                                               {% endunless %}
+                                            {% unless p.last == blank %}
+                                              {% unless p.first contains "randomString" %}
+                                                   {% if p.last contains 'SKU:' %}
+                                                    {{ p.first }}
+                                                    {% else %}
+                                                    {{ p.first }}:
+                                                    {% endif %}
+                                             {% endunless %}
+                                              {% comment %}
+                                                Check if there was an uploaded file associated
+                                              {% endcomment %}
+                                              {% if p.last contains '/uploads/' %}
+                                                  <a href="{{ p.last }}">{{ p.last | split: '/' | last }}</a>
+                                              {% elsif p.last contains 'SKU:' or p.first contains "randomString" %}
+                                                   <span style="display:none">{{ p.last  | replace: '-', '.' }}</span>
+                                              {% else %}
+                                                {{ p.last  | replace: '-', '.' }}
+                                              {% endif %}
+                                              <br>
+                                            {% endunless %}
+                                        {% endfor %}
+                                    </dl>
+                                    <p class="product-option">{{ item.selling_plan_allocation.selling_plan.name }}</p>
+                                {%- endif -%}
+                                <ul class="discounts list-unstyled" role="list" aria-label="{{ 'customer.order.discount' | t }}">
+                                    {%- for discount in item.discounts -%}
+                                        <li class="discounts__discount">
+                                            {%- render 'icon-discount' -%}
+                                            {{ discount.title }}
+                                        </li>
+                                    {%- endfor -%}
+                                </ul>
+
+                                {%- if item.original_price != item.final_price -%}
+                                    <div class="cart-item__discounted-prices">
+                                        <span class="visually-hidden">{{ 'products.product.price.regular_price' | t }}</span>
+                                        <s class="cart-item__old-price product-option">{{- item.original_price | money -}}</s>
+                                        <span class="visually-hidden">{{ 'products.product.price.sale_price' | t }}</span>
+                                        <strong class="cart-item__final-price product-option">{{ item.final_price | money }}</strong>
+                                    </div>
+                                {%- else -%}
+                                   <div class="item-price">
+                         {% for variant in item.product.variants %}
+                              {% if item.id == variant.id %}
+                                {% if variant.compare_at_price > variant.price  %}
+                                    <del class="price price--end" style="color:#8b9098;text-decoration: line-through;font-size: 16px;margin-bottom: 2px;">{{variant.compare_at_price | times: item.quantity | money  }}</del>
+                              {% endif %}
+                                 {% endif %}
+                            {% endfor %}
+                                  {{ item.quantity | times: item.original_price | money }}
+                                    </div>
+                                {%- endif -%}
+                      {% assign matchingItemIds = '' %}
+                             {% assign checkey = '' %}
+                                {% for item in cart.items %}
+                                      {% for property in item.properties %}
+                                              {% if property.first == 'randomString' and property.last == randomStringValue %}
+                                                 {% assign matchingItemIds = matchingItemIds | append: '22195i00j55623' | append: item.key %}
+                                                  {% assign checkey = checkey | append: ',' | append: item.key %}
+                                                
+                                              {% endif %}
+                                      {% endfor %}
+                                {% endfor %}
+                                {%- for option in item.options_with_values -%}
+                                     {% if item.product.handle contains "macchiato-mico-suede-strap" or item.product.handle contains "basil-buffalo" or item.product.handle contains "graphite-micro-suede-strap" or item.product.handle == "blackened-blue-marbled-buffalo-leather-strap"%}
+                                           <div class="product-option" style="padding-bottom: 10px;">
+                                              <dt class="wdith">{{ option.name }}: </dt>
+                                              <dd>{{ option.value }}{% unless forloop.last %}, {% endunless %}</dd>
+                                           </div>
+                                      {%- endif -%}
+                                {%- endfor -%}
+                       {% if productNamesString contains item.product.title %}
+                           <span class="readonly" readonly style="font-size: 15px;">Quantity: <span class="qty2" data-randomString="{{ randomStringValue}}">{{ item.quantity }}</span></span>
+                           {% else %}
+                                {% unless item.product.handle contains "no-box" or item.product.handle contains 'anson-travel-bags'%}
+                                  <quantity-input class="quantity">
+                                        <button class="quantity__button no-js-hidden" name="minus" type="button"  onclick="Minus(this,{{ item.index | plus: 1 }},'{{ randomStringValue}}')" {% if checkey contains item.key %} {% if matchingItemIds != blank and matchingItemIds != empty %} data-ids="{{ matchingItemIds }}" {% endif %} {% else %}  data-ids="{{ item.key }}" {% endif %}>
+                                            <span class="visually-hidden">{{ 'products.product.quantity.decrease' | t: product: item.product.title | escape }}</span>
+                                            {% render 'icon-minus' %}
+                                        </button>
+                                        <input class="quantity__input"type="number"name="updates[]"value="{{ item.quantity }}"min="0"aria-label="{{ 'products.product.quantity.input_label' | t: product: item.product.title | escape }}"id="Quantity-{{ item.index | plus: 1 }}"data-index="{{ item.index | plus: 1 }}">
+                                        <button class="quantity__button no-js-hidden" name="plus" type="button"  onclick="Plus(this,{{ item.index | plus: 1 }},'{{ randomStringValue}}')" {% if checkey contains item.key %} {% if matchingItemIds != blank and matchingItemIds != empty %} data-ids="{{ matchingItemIds }}" {% endif %} {% else %}  data-ids="{{ item.key }}" {% endif %}>
+                                            <span class="visually-hidden">{{ 'products.product.quantity.increase' | t: product: item.product.title | escape }}</span>
+                                            {% render 'icon-plus' %}
+                                        </button >
+                                    </quantity-input>
+                                
+                                {% endunless %}
+                          {% endif %}
+                      
+                         <div class="remove-savelater">    
+                       {% unless productNamesString contains item.product.title %}
+                            <div class="RemoveButton" onclick="Delete(this)" {% if checkey contains item.key %} {% if matchingItemIds != blank and matchingItemIds != empty %} data-ids="{{ matchingItemIds }}" {% endif %} {% else %}  data-ids="{{ item.key }}" {% endif %} id="CartDrawer-Remove-{{ item.index | plus: 1 }}" data-index="{{ item.index | plus: 1 }}">
+                              <button type="button" class="button button--tertiary" aria-label="{{ 'sections.cart.remove_title' | t: title: item.title }}">
+                                Remove
+                              </button>
+                            </div> 
+                                {% unless item.product.handle contains "no-box" or item.product.handle contains 'anson-travel-bags' or item.product.handle contains 'box-set'or item.product.handle contains 'women-box-set'%}
+                                 <span data-id="{{ item.variant.id }}" data-lineitem="{{ item.key }}" class='savelater'> Save For Later </span>
+                                {% endunless %}
+                           {% endunless %}
+                   </div>
+                     
+                            </div>
+                        </div>
+                    {%- endfor -%}
+                {%- endif -%}
+            </div>
+        </div>
+
+        <p class="visually-hidden" id="cart-live-region-text" aria-live="polite" role="status"></p>
+        <p class="visually-hidden" id="shopping-cart-line-item-status" aria-live="polite" aria-hidden="true" role="status">{{ 'accessibility.loading' | t }}</p>
+    </form>
+</cart-items>
+
+<!-- PLEASE DO NOT REMOVE THESE DIVS WE ARE USING THESE DIVS FOR SAVE LATHER FUNCATIONALITY IN CART -->
+  <div class='saveditemtitle' id="savelathercontiner" style="display:none;">
+      Saved for later (<span class="save_later_count"></span>) 
+   </div>
+    <div class="savelather" id="savelather">
+    </div>
+    {% render "cart_popup_message_boxset" %}
+<!-- END OF SAVE LATHER FUNCTIONALITY -->  
+
+<script>
+window.onbeforeunload = function () {
+    window.scrollTo(0,0);
+};
+    
+</script>
+
+                </div>
+
+{% schema %}
+{
+  "name": "t:sections.main-cart-items.name",
+  "class": "cart__items-wrapper content box",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 36
+    }
+  ]
+}
+{% endschema %}
+
+
+<script>
+
+
+  $(document).on("click","#checkout_button", function()
+  {
+    $('#original_submit_button').click();
+  });
+    var items_collecion = [];
+  $.getJSON( "https://ansonbelt.com/collections/bucklesalls/products.json?limit=150", function( data)
+ {
+      $.each( data.products, function( key, val ) 
+      {
+        var primer = ["1-25-dark-brown-crocodile-strap","1-25-cognac-crocodile-strap","1-25-black-crocodile-strap","1-25-black-italian-calfskin-strap","1-25-cognac-italian-calfskin-strap","1-25-brown-italian-calfskin-strap","1-25-tan-italian-calfskin-strap","1-25-merlot-italian-calfskin-strap","1-25-dark-brown-calfskin-strap"];
+        var n = primer.indexOf(val.handle);
+        if(n<0)
+        {
+         items_collecion.push(val.handle);
+        }
+      });
+ });
+    $.getJSON( "https://ansonbelt.com/collections/strapsalls/products.json?limit=300", function( data)
+ {
+    $.each( data.products, function( key, val ) 
+    {
+      var primer = ["1-25-dark-brown-crocodile-strap","1-25-cognac-crocodile-strap","1-25-black-crocodile-strap","1-25-black-italian-calfskin-strap","1-25-cognac-italian-calfskin-strap","1-25-brown-italian-calfskin-strap","1-25-tan-italian-calfskin-strap","1-25-merlot-italian-calfskin-strap","1-25-dark-brown-calfskin-strap"];
+      var n = primer.indexOf(val.handle);
+      if(n<0)
+      {
+      items_collecion.push(val.handle);
+      }
+    });
+     discount_calculated();
+ });
+  
+function klarnaPriceUpdate(PriceUpdate)
+  {
+     var KlarnaPrice = parseFloat(PriceUpdate)/4;
+      console.log(KlarnaPrice.toFixed(2));
+     $('span.Klarna-cart-price').text('$'+KlarnaPrice.toFixed(2));
+      updateCartDisplay(qty);
+  }
+  
+    function discount_calculated()
+  {
+ 
+        //var total_price = {{ cart.total_price | money_without_currency }};
+        var cart_items = [];
+        $.getJSON( "https://ansonbelt.com/cart.json", function( cart_data)
+        {
+           check_no_box = false;
+              var qty = 0;
+            $.each( cart_data.items, function( cart_key, cart_val ) {
+                var check = items_collecion.includes(cart_val.handle);
+                if(check)
+                {
+                  qty=parseInt(qty)+parseInt(cart_val.quantity); 
+                }
+                 check_no_box = cart_val.handle.includes("no-box");
+            });
+       
+          if(qty==5)
+          {
+             var total_discount = (cart.total_discount);
+             if(total_discount < 1)
+              {            
+                     var total_price = '{{ cart.total_price | minus: 2496 | money_without_currency }}';
+                     $('p.totals__subtotal-value').text("$"+total_price);
+                   // $('span.cart__subtotal').text();
+                     $('del.h3.cart__subtotal.compare_price').text("$"+'{{ cart.total_price | money_without_currency }}');
+                     $('del.h3.cart__subtotal.compare_price').show();
+                      updateCartDisplay(qty);
+                      klarnaPriceUpdate(total_price,qty);
+              }
+              else
+             {
+                 var total_price = '{{ cart.total_price | money_without_currency }}';
+                     $('p.totals__subtotal-value').text("$"+total_price);
+                   // $('span.cart__subtotal').text();
+                     $('del.h3.cart__subtotal.compare_price').text("$"+'{{ cart.total_price | money_without_currency }}');
+                     $('del.h3.cart__subtotal.compare_price').show();
+                      updateCartDisplay(qty);
+                      klarnaPriceUpdate(total_price,qty);
+             }
+          }
+          else if(qty>5)
+          {
+               var total_discount = (cart.total_discount);
+                if(total_discount < 1)
+                  {     
+                       var total_price = '{{ cart.total_price | minus: 3496 | money_without_currency }}';
+                       $('p.totals__subtotal-value').text("$"+total_price);
+                       $('del.h3.cart__subtotal.compare_price').text("$"+'{{ cart.original_total_price | money_without_currency }}');
+                       $('del.h3.cart__subtotal.compare_price').show();
+                        updateCartDisplay(qty);
+                        klarnaPriceUpdate(total_price,qty);
+                  }
+                   else if(qty>5 && total_discount < 2497)
+                  {
+                 var total_price = '{{ cart.total_price | minus: 3496 | money_without_currency }}';
+                       $('p.totals__subtotal-value').text("$"+total_price);
+                       $('del.h3.cart__subtotal.compare_price').text("$"+'{{ cart.original_total_price | money_without_currency }}');
+                       $('del.h3.cart__subtotal.compare_price').show();
+                        updateCartDisplay(qty);
+                        klarnaPriceUpdate(total_price,qty);
+                 }
+                  else
+                    {
+                       var total_price = '{{ cart.total_price | money_without_currency }}';
+                       $('p.totals__subtotal-value').text("$"+total_price);
+                       $('del.h3.cart__subtotal.compare_price').text("$"+'{{ cart.original_total_price | money_without_currency }}');
+                       $('del.h3.cart__subtotal.compare_price').show();
+                        updateCartDisplay(qty);
+                        klarnaPriceUpdate(total_price,qty);
+                    }
+                
+              }
+                   });
+  }
+  function updateCartDisplay(qty)
+    {
+      if(qty>5)
+      {
+       $('input[name="discount"]').val('Box Set Combination (6-piece)');
+      }
+      else
+      {
+         $('input[name="discount"]').val('Box Set Combination');
+      }
+    }
+  </script>

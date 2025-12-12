@@ -1,0 +1,106 @@
+<!--   sections/featured-product-1.liquid -->
+{%- style -%}
+    .featured-product .product-card-wrapper{
+        max-width: 485px;
+        margin: 0 auto;
+    }
+{%- endstyle -%}
+{{ 'component-card.css' | asset_url | stylesheet_tag }}
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+{%- if section.settings.enable_quick_add -%}
+  <link rel="stylesheet" data-href="{{ 'quick-add.css' | asset_url }}" media="print" onload="this.media='all'">
+  <script data-src="{{ 'quick-add.js' | asset_url }}" defer="defer"  type="lazyload2">/script>
+    
+  <script data-src="{{ 'product-form.js' | asset_url }}" defer="defer"  type="lazyload2"></script>
+{%- endif -%}
+{%- assign product = all_products[section.settings.featured_product] -%}
+<div class="page-width">
+    <div class="title-wrapper title-wrapper--no-top-margin">
+        <h2 class="title center h3">{{ section.settings.heading  }}</h2>
+    </div>
+    <div class="featured-product">
+        {% render 'card-product',
+            card_product: product,
+            media_aspect_ratio: section.settings.image_ratio,
+            show_secondary_image: section.settings.show_secondary_image,
+            show_vendor: section.settings.show_vendor,
+            show_rating: section.settings.show_rating,
+            show_quick_add: section.settings.enable_quick_add,
+            section_id: section.id
+        %}
+    </div>
+</div>
+        
+{% schema %}
+{
+  "name": "Featured product 1",
+  "class": "index-section index-section--featured-product-1",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "product",
+      "id": "featured_product",
+      "label": "Product"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.featured-collection.settings.header.content"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "options": [
+        {
+          "value": "adapt",
+          "label": "t:sections.featured-collection.settings.image_ratio.options__1.label"
+        },
+        {
+          "value": "portrait",
+          "label": "t:sections.featured-collection.settings.image_ratio.options__2.label"
+        },
+        {
+          "value": "square",
+          "label": "t:sections.featured-collection.settings.image_ratio.options__3.label"
+        }
+      ],
+      "default": "adapt",
+      "label": "t:sections.featured-collection.settings.image_ratio.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_secondary_image",
+      "default": false,
+      "label": "t:sections.featured-collection.settings.show_secondary_image.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "default": false,
+      "label": "t:sections.featured-collection.settings.show_vendor.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_rating",
+      "default": false,
+      "label": "t:sections.featured-collection.settings.show_rating.label",
+      "info": "t:sections.featured-collection.settings.show_rating.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_quick_add",
+      "default": false,
+      "label": "t:sections.featured-collection.settings.enable_quick_buy.label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured product 1",
+      "category": "Product"
+    }
+  ]
+}
+{% endschema %}

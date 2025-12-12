@@ -1,0 +1,1271 @@
+<script type="lazyload2">
+  $(document).ready(function(){
+    
+    if($(window).width() < 768)
+      {
+            $(document).click(function() {
+
+                $(".tooltip_straps").hide();
+              $(".tooltip_buckles").hide();
+
+
+        });
+              $('div#play_holder0').on("click", function (e) {
+                'use strict';
+                
+                 
+             var item1 = $("#play_holder0").children().length;
+            var strips_items = item1;
+           var checkproduct =  $("#atc_btn1").attr('data-count');
+            var item2 = $("#play_holder0").children().length;
+              var bukels_imtems = item2;
+              $("#tooltip_straps").show();
+           
+            if(strips_items==0 && bukels_imtems==0 )
+            {
+
+               if( checkproduct==6 )    
+
+                  {
+                    var tooltip_straps = "please Select 3 straps ";
+                    
+                    $(".tooltip_straps").show();
+                     $(".tooltip_straps").html(tooltip_straps);
+                  }
+                 else
+                  {
+                    
+                   var tooltip_straps = "please Select 3 straps";
+                   
+                    $(".tooltip_straps").show();
+                     $(".tooltip_straps").html(tooltip_straps);
+                  }
+
+            }
+
+            else if( strips_items==1 && bukels_imtems==0)
+            {
+               if( checkproduct==6 )    
+
+                  {
+                   
+                    var tooltip_straps = "please Select 2 more straps";
+                    
+                    $(".tooltip_straps").show();
+                     $(".tooltip_straps").html(tooltip_straps);
+                  }
+                 else
+                  {
+                   
+                 var tooltip_straps = "please Select 2 More straps";
+                  
+                    $(".tooltip_straps").show();
+                     $(".tooltip_straps").html(tooltip_straps);
+
+                  }
+            }
+
+
+             else if( strips_items==0 && bukels_imtems==1)
+            {
+                if( checkproduct==6 )    
+
+                  {
+                    
+                    var tooltip_straps = "please Select 3 straps";
+                    
+                    $(".tooltip_straps").show();
+                     $(".tooltip_straps").html(tooltip_straps);
+                  }
+                 else
+                  {
+                    
+                  var tooltip_straps = "please Select 3 straps ";
+                   
+                    $(".tooltip_straps").show();
+                     $(".tooltip_straps").html(tooltip_straps);
+                  }
+            }
+
+
+
+              else if( strips_items==1 && bukels_imtems==1)
+            {
+                if( checkproduct==6 )    
+                  {
+                    
+                    var tooltip_straps = "please Select 2 more straps";
+                   
+                    $(".tooltip_straps").show();
+                     $(".tooltip_straps").html(tooltip_straps);
+                  }
+                 else
+                  {
+                  
+                 var tooltip_straps = "please Select 2 more straps";
+               
+                    $(".tooltip_straps").show();
+                     $(".tooltip_straps").html(tooltip_straps);
+                  }
+            } 
+
+
+
+
+               else if( strips_items==2 && bukels_imtems==0)
+            {
+                if( checkproduct==6 )    
+
+                  {
+                    
+                    var tooltip_straps = "please Select 1 more strap ";
+                    
+                    $(".tooltip_straps").show();
+                     $(".tooltip_straps").html(tooltip_straps);
+                    
+                  }
+                  else
+                  {
+                    
+                   var tooltip_straps = "please Select 1 more strap ";
+                
+                    $(".tooltip_straps").show();
+                     $(".tooltip_straps").html(tooltip_straps);
+                  }
+            }
+
+
+
+               else if( strips_items==2 && bukels_imtems==1)
+               {
+                if( checkproduct==6 )    
+
+                  {
+                     
+                    var tooltip_straps = "please Select 1 more strap";
+                    
+                    $(".tooltip_straps").show();
+                     $(".tooltip_straps").html(tooltip_straps);
+                  }
+                  else
+                  {
+                   
+                    var tooltip_straps = "please Select 1 more strap";
+                   
+                    $(".tooltip_straps").show();
+                     $(".tooltip_straps").html(tooltip_straps);
+                  }
+
+            }
+
+
+
+               else if( strips_items==2 && bukels_imtems==2)
+            {
+               if( checkproduct==6 )    
+
+                  {
+                     
+                    var tooltip_straps = "please Select 1 more strap ";
+                    
+                    $(".tooltip_straps").show();
+                     $(".tooltip_straps").html(tooltip_straps);
+                  }
+                  else
+                  {
+                     
+                    var tooltip_straps = "please Select 1 more strap";
+                   
+                    $(".tooltip_straps").show();
+                     $(".tooltip_straps").html(tooltip_straps);
+                  }
+            }
+
+
+
+               else if( strips_items==0 && bukels_imtems==2)
+            {
+                 if( checkproduct==6 )    
+
+                  {
+                    var tooltip_straps = "please Select 3 straps";
+                  
+                    $(".tooltip_straps").show();
+                     $(".tooltip_straps").html(tooltip_straps);
+                  }
+                  else
+                  {
+                  var tooltip_straps = "please Select 3 straps ";
+                    $(".tooltip_straps").show();
+                     $(".tooltip_straps").html(tooltip_straps);
+                  }
+            }
+
+
+
+               else if( strips_items==1 && bukels_imtems==2)
+              {
+                 if( checkproduct==6 )    
+
+                  {
+                    var tooltip_straps = "please Select 2 more straps";
+                    var tooltip_buckles = "please Select 1 more Buckle ";
+                    $(".tooltip_straps").show();
+                     $(".tooltip_straps").html(tooltip_straps);
+                  }
+                  else
+                  {
+                  var tooltip_straps = "please Select 2 more straps ";
+                    $(".tooltip_straps").show();
+                     $(".tooltip_straps").html(tooltip_straps);
+
+                  }
+               }
+
+
+
+               else if( strips_items==3 && bukels_imtems==0)
+            {
+
+              if( checkproduct==6 )    
+
+                  {
+                   var tooltip_straps = " please Select 3 Buckles";
+                    $(".tooltip_straps").show();
+                     $(".tooltip_straps").html(tooltip_straps);
+                  }
+               else
+                  {
+                   var tooltip_straps = " please Select 2 Buckles ";
+                    $(".tooltip_straps").show();
+                     $(".tooltip_straps").html(tooltip_straps);
+                  }
+            }
+               else if( strips_items==0 && bukels_imtems==3)
+            {
+
+               if( checkproduct==6 )    
+
+                  {
+                   var tooltip_straps = " please Select 3 straps";
+                    $(".tooltip_straps").show();
+                     $(".tooltip_straps").html(tooltip_straps);
+                  }
+                  else
+                  {
+                   var tooltip_straps = "please Select 2 straps ";
+                    $(".tooltip_straps").show();
+                     $(".tooltip_straps").html(tooltip_straps);
+                  }
+            }
+
+
+
+               else if( strips_items==3 && bukels_imtems==1)
+            {
+
+               if( checkproduct==6 )    
+
+                  {
+
+                     var tooltip_straps = " please Select 2 more Buckles";
+                    $(".tooltip_straps").show();
+                     $(".tooltip_straps").html(tooltip_straps);
+
+                  }
+                  else
+                  {
+                   var tooltip_straps = " please Select 1 more Buckle";
+                    $(".tooltip_straps").show();
+                     $(".tooltip_straps").html(tooltip_straps);
+                  }
+
+            }
+
+            else if( strips_items==1 && bukels_imtems==3)
+            {
+
+                if( checkproduct==6 )    
+
+                  {
+
+                     var tooltip_straps = " please Select 2 more straps";
+                    $(".tooltip_straps").show();
+                     $(".tooltip_straps").html(tooltip_straps);
+
+                  }
+                  else
+                  {
+                   var tooltip_straps = " please Select 1 more strap";
+                    $(".tooltip_straps").show();
+                     $(".tooltip_straps").html(tooltip_straps);
+                  }
+            }
+
+            else         
+            {
+                 if( checkproduct==6 )    
+
+                 {
+
+                     if( strips_items==3 && bukels_imtems==2)
+                     {
+                     var tooltip_straps = " please Select 1 more Buckle";
+                      
+                       $(".tooltip_straps").show();
+                     $(".tooltip_straps").html(tooltip_straps);
+                     }
+                     else if( strips_items==2 && bukels_imtems== 3)
+                     {
+                     var tooltip_straps = "please Select 1 more strap ";
+                       $(".tooltip_straps").show();
+                     $(".tooltip_straps").html(tooltip_straps);
+                     }
+                      else if( strips_items==3 && bukels_imtems== 3)
+                     {
+                     $(".tooltip_straps").hide();
+                     }
+                 }
+              else
+                {
+                      if( checkproduct==5 )    
+                      {
+                        if( strips_items==3 && bukels_imtems==2)
+                           {
+                            $(".tooltip_straps").hide();
+                           }
+                          else if( strips_items==2 && bukels_imtems== 3)
+                           {
+                            $(".tooltip_straps").hide();
+                           }
+
+                       }
+              }
+            }
+
+
+
+
+            
+
+               
+
+             //$(".tooltip_straps").hide();
+
+
+
+            e.stopPropagation();   
+
+          }                     
+          );
+        
+        
+        
+             $('div#play_holder1').on("click", function (e) {
+                'use strict';
+                
+                 
+             var item1 = $("#play_holder1").children().length;
+            var strips_items = item1;
+                var checkproduct =  $("#atc_btn1").attr('data-count');
+            var item2 = $("#play_holder1").children().length;
+              var bukels_imtems = item2;
+              $(".tooltip_buckles").show();
+           
+            if(strips_items==0 && bukels_imtems==0 )
+            {
+
+               if( checkproduct==6 )    
+
+                  {
+                    var tooltip_buckles = "please Select 3 Buckles ";
+                    $(".tooltip_buckles").show();
+                     $(".tooltip_buckles").html(tooltip_buckles);
+                  }
+                 else
+                  {
+                    
+                  
+                    var tooltip_buckles = "please Select 2 Buckles";
+                    $(".tooltip_buckles").show();
+                    $(".tooltip_buckles").html(tooltip_buckles);
+                  }
+
+            }
+
+            else if( strips_items==1 && bukels_imtems==0)
+            {
+               if( checkproduct==6 )    
+
+                  {
+                   
+                    
+                     var tooltip_buckles = "please Select 3 Buckles ";
+                    $(".tooltip_buckles").show();
+                     $(".tooltip_buckles").html(tooltip_buckles);
+                  }
+                 else
+                  {
+                   
+                 
+                  var tooltip_buckles = "please Select 2 Buckles";
+                    $(".tooltip_buckles").show();
+                     $(".tooltip_buckles").html(tooltip_buckles);
+
+                  }
+            }
+
+
+             else if( strips_items==0 && bukels_imtems==1)
+            {
+                if( checkproduct==6 )    
+
+                  {
+                    
+                    
+                    var tooltip_buckles = "please Select 2 more Buckles ";
+                    $(".tooltip_buckles").show();
+                     $(".tooltip_buckles").html(tooltip_buckles);
+                  }
+                 else
+                  {
+                    
+                  
+                   var tooltip_buckles = "please Select 1 more Buckle ";
+                    $(".tooltip_buckles").show();
+                     $(".tooltip_buckles").html(tooltip_buckles);
+                  }
+            }
+
+
+
+              else if( strips_items==1 && bukels_imtems==1)
+            {
+                if( checkproduct==6 )    
+                  {
+                    
+                    
+                    var tooltip_buckles = "please Select 2 more Buckles ";
+                    $(".tooltip_buckles").show();
+                     $(".tooltip_buckles").html(tooltip_buckles);
+                  }
+                 else
+                  {
+                  
+               
+                 var tooltip_buckles = "please Select 1 more Buckle ";
+                    $(".tooltip_buckles").show();
+                     $(".tooltip_buckles").html(tooltip_buckles);
+                  }
+            } 
+
+
+
+
+               else if( strips_items==2 && bukels_imtems==0)
+            {
+                if( checkproduct==6 )    
+
+                  {
+                    
+                    
+                    var tooltip_buckles = "please Select 3 Buckles";
+                    $(".tooltip_buckles").show();
+                     $(".tooltip_buckles").html(tooltip_buckles);
+                    
+                  }
+                  else
+                  {
+                    
+                   
+                    var tooltip_buckles = "please Select 2 Buckles ";
+                    $(".tooltip_buckles").show();
+                     $(".tooltip_buckles").html(tooltip_buckles);
+                  }
+            }
+
+
+
+               else if( strips_items==2 && bukels_imtems==1)
+               {
+                if( checkproduct==6 )    
+                  {
+                     
+                    var tooltip_buckles = "please Select 2 more Buckles ";
+                    $(".tooltip_buckles").show();
+                     $(".tooltip_buckles").html(tooltip_buckles);
+                  }
+                  else
+                  {
+                   
+                    var tooltip_buckles = "please Select 1 more Buckle";
+                    $(".tooltip_buckles").show();
+                     $(".tooltip_buckles").html(tooltip_buckles);
+                  }
+
+            }
+
+
+
+               else if( strips_items==2 && bukels_imtems==2)
+            {
+               if( checkproduct==6 )    
+
+                  {
+                     
+                    
+                    var tooltip_buckles = "please Select 1 more Buckle ";
+                    $(".tooltip_buckles").show();
+                     $(".tooltip_buckles").html(tooltip_buckles);
+                  }
+                  else
+                  {
+                    $(".tooltip_buckles").hide();
+                     $(".tooltip_buckles").html('');
+                  }
+            }
+
+
+
+               else if( strips_items==0 && bukels_imtems==2)
+            {
+                 if( checkproduct==6 )    
+                  {
+                    
+                    var tooltip_buckles = "please Select 1 more Buckle ";
+                    $(".tooltip_buckles").show();
+                     $(".tooltip_buckles").html(tooltip_buckles);
+                  }
+                   else
+                   {
+                       $(".tooltip_buckles").hide();
+                       $(".tooltip_buckles").html('');
+                     
+                   }
+            }
+
+
+
+               else if( strips_items==1 && bukels_imtems==2)
+              {
+                 if( checkproduct==6 )    
+
+                  {
+                    
+                    var tooltip_buckles = "please Select 1 more Buckle ";
+                    $(".tooltip_buckles").show();
+                     $(".tooltip_buckles").html(tooltip_buckles);
+                  }
+                  else
+                  {
+                     $(".tooltip_buckles").hide();
+                     $(".tooltip_buckles").html('');
+                    
+                  }
+               
+               }
+
+
+
+               else if( strips_items==3 && bukels_imtems==0)
+            {
+
+              if( checkproduct==6 )    
+
+                  {
+                   var tooltip_straps = " please Select 3 Buckles";
+                    $(".tooltip_buckles").show();
+                     $(".tooltip_buckles").html(tooltip_buckles);
+                  }
+               else
+                  {
+                   var tooltip_buckles = " please Select 2 Buckles ";
+                    $(".tooltip_buckles").show();
+                     $(".tooltip_buckles").html(tooltip_buckles);
+                  }
+            }
+            
+
+
+
+               else if( strips_items==3 && bukels_imtems==1)
+            {
+
+               if( checkproduct==6 )    
+
+                  {
+
+                     var tooltip_buckles = " please Select 2 more Buckles";
+                    $(".tooltip_buckles").show();
+                     $(".tooltip_buckles").html(tooltip_buckles);
+
+                  }
+                  else
+                  {
+                   var tooltip_buckles = " please Select 1 more Buckle";
+                    $(".tooltip_buckles").show();
+                     $(".tooltip_buckles").html(tooltip_buckles);
+                  }
+
+            }
+
+
+            else         
+            {
+                 if( checkproduct==6 )    
+
+                 {
+
+                     if( strips_items==3 && bukels_imtems==2)
+                     {
+                     var tooltip_buckles = " please Select 1 more Buckle";
+                       $(".tooltip_buckles").show();
+                     $(".tooltip_buckles").html(tooltip_buckles);
+                     }
+                    
+                      else if( strips_items==3 && bukels_imtems== 3)
+                     {
+                     $(".tooltip_straps").hide();
+                     }
+                 }
+              else
+                {
+                      if( checkproduct==5 )    
+                      {
+                        if( strips_items==3 && bukels_imtems==2)
+                           {
+                            $(".tooltip_buckles").hide();
+                           }
+                          else if( strips_items==2 && bukels_imtems== 3)
+                           {
+                            $(".tooltip_buckles").hide();
+                           }
+
+                       }
+              }
+            }
+
+
+             //$(".tooltip_straps").hide();
+
+
+
+            e.stopPropagation();   
+
+          }                     
+          );
+        
+        
+        
+        
+        
+}
+    
+else
+{
+    
+    
+    // desktop code 
+    
+  $("div#play_holder0").hover(function(){
+   // $("button#atc_btn, button#atc_btn1").on('hover',function(){
+    var item1 = $("#play_holder0").children().length;
+    var strips_items = item1;
+       var checkproduct =  $("#atc_btn").attr('data-count');
+    var item2 = $("#play_holder1").children().length;
+      var bukels_imtems = item2;
+    
+    if(strips_items==0 && bukels_imtems==0 )
+    {
+      
+       if( checkproduct==6 )    
+      
+          {
+            var tooltip_straps = "please Select 3 straps";
+             $(".tooltip_straps").html(tooltip_straps);
+             $(".tooltip_straps").show();
+          }
+         else
+          {
+           var tooltip_straps = "please Select 3 straps ";
+             $(".tooltip_straps").html(tooltip_straps);
+             $(".tooltip_straps").show();
+          }
+      
+    }
+    
+    else if( strips_items==1 && bukels_imtems==0)
+    {
+       if( checkproduct==6 )    
+      
+          {
+            var tooltip_straps = "please Select 2 more straps";
+             $(".tooltip_straps").html(tooltip_straps);
+             $(".tooltip_straps").show();
+          }
+         else
+          {
+         var tooltip_straps = "please Select 2 More straps";
+             $(".tooltip_straps").html(tooltip_straps);
+             $(".tooltip_straps").show();
+         
+          }
+    }
+    
+    
+     else if( strips_items==0 && bukels_imtems==1)
+    {
+        if( checkproduct==6 )    
+      
+          {
+            var tooltip_straps = "please Select 3 straps ";
+             $(".tooltip_straps").html(tooltip_straps);
+             $(".tooltip_straps").show();
+          }
+         else
+          {
+          var tooltip_straps = "please Select 3 straps";
+             $(".tooltip_straps").html(tooltip_straps);
+             $(".tooltip_straps").show();
+          }
+    }
+    
+    
+    
+      else if( strips_items==1 && bukels_imtems==1)
+    {
+        if( checkproduct==6 )    
+          {
+            var tooltip_straps = "please Select 2 more straps";
+             $(".tooltip_straps").html(tooltip_straps);
+             $(".tooltip_straps").show();
+          }
+         else
+          {
+         var tooltip_straps = "please Select 2 more straps ";
+             $(".tooltip_straps").html(tooltip_straps);
+             $(".tooltip_straps").show();
+          }
+    } 
+    
+    
+    
+    
+       else if( strips_items==2 && bukels_imtems==0)
+    {
+        if( checkproduct==6 )    
+      
+          {
+            var tooltip_straps = "please Select 1 more strap";
+             $(".tooltip_straps").html(tooltip_straps);
+             $(".tooltip_straps").show();
+          }
+          else
+          {
+      
+           var tooltip_straps = "please Select 1 more strap ";
+             $(".tooltip_straps").html(tooltip_straps);
+             $(".tooltip_straps").show();
+          }
+    }
+    
+    
+    
+       else if( strips_items==2 && bukels_imtems==1)
+       {
+        if( checkproduct==6 )    
+      
+          {
+            var tooltip_straps = "please Select 1 more strap";
+             $(".tooltip_straps").html(tooltip_straps);
+             $(".tooltip_straps").show();
+          }
+          else
+          {
+            var tooltip_straps = "please Select 1 more strap";
+             $(".tooltip_straps").html(tooltip_straps);
+             $(".tooltip_straps").show();
+          }
+       
+    }
+    
+    
+    
+       else if( strips_items==2 && bukels_imtems==2)
+    {
+       if( checkproduct==6 )    
+      
+          {
+            var tooltip_straps = "please Select 1 more strap";
+             $(".tooltip_straps").html(tooltip_straps);
+             $(".tooltip_straps").show();
+          }
+          else
+          {
+            var tooltip_straps = "please Select 1 more strap";
+             $(".tooltip_straps").html(tooltip_straps);
+             $(".tooltip_straps").show();
+          }
+    }
+    
+    
+     
+       else if( strips_items==0 && bukels_imtems==2)
+    {
+         if( checkproduct==6 )    
+      
+          {
+            var tooltip_straps = "please Select 3 straps";
+             $(".tooltip_straps").html(tooltip_straps);
+             $(".tooltip_straps").show();
+          }
+          else
+          {
+          var tooltip_straps = "please Select 3 straps ";
+             $(".tooltip_straps").html(tooltip_straps);
+             $(".tooltip_straps").show();
+     
+          }
+    }
+    
+    
+    
+       else if( strips_items==1 && bukels_imtems==2)
+      {
+         if( checkproduct==6 )    
+      
+          {
+            var tooltip_straps = "please Select 2 more straps";
+             $(".tooltip_straps").html(tooltip_straps);
+             $(".tooltip_straps").show();
+          }
+          else
+          {
+          var tooltip_straps = "please Select 2 more straps ";
+             $(".tooltip_straps").html(tooltip_straps);
+             $(".tooltip_straps").show();
+            
+            
+          }
+       }
+    
+
+       else if( strips_items==0 && bukels_imtems==3)
+    {
+      
+       if( checkproduct==6 )    
+      
+          {
+           var tooltip_straps = " please Select 3 straps";
+             $(".tooltip_straps").html(tooltip_straps);
+             $(".tooltip_straps").show();
+          }
+          else
+          {
+           var tooltip_straps = "please Select 3 straps ";
+             $(".tooltip_straps").html(tooltip_straps);
+             $(".tooltip_straps").show();
+          }
+    }
+
+    else if( strips_items==1 && bukels_imtems==3)
+    {
+      
+        if( checkproduct==6 )    
+      
+          {
+            
+             var tooltip_straps = " please Select 2 more straps";
+             $(".tooltip_straps").html(tooltip_straps);
+             $(".tooltip_straps").show();
+             
+          }
+          else
+          {
+           var tooltip_straps = " please Select 1 more strap";
+             $(".tooltip_straps").html(tooltip_straps);
+             $(".tooltip_straps").show();
+          }
+    }
+   
+    else         
+    {
+         if( checkproduct==6 )    
+      
+         {
+            
+            if( strips_items==2 && bukels_imtems== 3)
+             {
+             var tooltip_straps = "please Select 1 more strap ";
+                $(".tooltip_straps").html(tooltip_straps);
+                $(".tooltip_straps").show();
+             }
+              else if( strips_items==3 && bukels_imtems== 3)
+             {
+                $(".tooltip_straps").hide();
+                $(".tooltip_straps").html('');
+                $(".tooltip_straps").html(tooltip_straps);
+               
+             }
+         }
+      else
+      {
+              if( checkproduct==5 )    
+              {
+                if( strips_items==3 && bukels_imtems==2)
+                   {
+                     $(".tooltip_straps").hide();
+                     $(".tooltip_straps").html('');
+                      $(".tooltip_straps").html(tooltip_straps);
+                   }
+                    else if( strips_items==2 && bukels_imtems== 3)
+                   {
+                    var tooltip_straps = "please Select 1 more strap ";
+                     $(".tooltip_straps").show();
+                      $(".tooltip_straps").html(tooltip_straps);
+                   }
+
+             }
+      }
+    }
+    
+     
+    
+    
+    
+
+ 
+      },function(){
+
+       if($(window).width() < 768)
+          {
+            $(".tooltip_straps").hide();
+            $(".tooltip_straps").html('');
+
+          }
+          else
+          {
+              $(".tooltip_straps").hide();
+             $(".tooltip_straps").html('');
+
+          }   
+
+      });
+  
+  
+  
+  
+  
+      // desktop code 
+    
+  $("div#play_holder1").hover(function(){
+   // $("button#atc_btn, button#atc_btn1").on('hover',function(){
+    var item1 = $("div#play_holder1").children().length;
+    var strips_items = item1;
+      var checkproduct =  $("#atc_btn").attr('data-count');
+    var item2 = $("div#play_holder1").children().length;
+      var bukels_imtems = item2;
+    
+    if(strips_items==0 && bukels_imtems==0 )
+    {
+      
+       if( checkproduct==6 )    
+      
+          {
+            var tooltip_buckles = "please Select 3 Buckles ";
+             $(".tooltip_buckles").html(tooltip_buckles);
+             $(".tooltip_buckles").show();
+          }
+         else
+          {
+           var tooltip_buckles = "please Select 2 Buckles";
+             $(".tooltip_buckles").html(tooltip_buckles);
+             $(".tooltip_buckles").show();
+          }
+      
+    }
+    
+    else if( strips_items==1 && bukels_imtems==0)
+    {
+       if( checkproduct==6 )    
+      
+          {
+           var tooltip_buckles = "please Select 3 Buckles";
+             $(".tooltip_buckles").html(tooltip_buckles);
+             $(".tooltip_buckles").show();
+          }
+           else
+          {
+            var tooltip_buckles = "please Select 2 Buckles";
+             $(".tooltip_buckles").html(tooltip_buckles);
+             $(".tooltip_buckles").show();
+            
+          }
+    }
+    
+    
+     else if( strips_items==0 && bukels_imtems==1)
+    {
+        if( checkproduct==6 )    
+      
+          {
+            var tooltip_buckles = "please Select 2 more Buckles";
+             $(".tooltip_buckles").html(tooltip_buckles);
+             $(".tooltip_buckles").show();
+          }
+         else
+          {
+            var tooltip_buckles = "please Select 1 more Buckle";
+           
+             $(".tooltip_buckles").html(tooltip_buckles);
+             $(".tooltip_buckles").show();
+          }
+    }
+    
+    
+    
+      else if( strips_items==1 && bukels_imtems==1)
+    {
+        if( checkproduct==6 )    
+          {
+            var tooltip_buckles = "please Select 2 more Buckles ";
+             $(".tooltip_buckles").html(tooltip_buckles);
+             $(".tooltip_buckles").show();
+          }
+         else
+          {
+         var tooltip_buckles = "please Select 1 more Buckle  ";
+            
+             $(".tooltip_buckles").html(tooltip_buckles);
+             $(".tooltip_buckles").show();
+          }
+    } 
+    
+    
+    
+    
+       else if( strips_items==2 && bukels_imtems==0)
+    {
+        if( checkproduct==6 )    
+      
+          {
+            var tooltip_buckles = "please Select 3 Buckles";
+             $(".tooltip_buckles").html(tooltip_buckles);
+             $(".tooltip_buckles").show();
+          }
+          else
+          {
+      
+            var tooltip_buckles = "please Select 2 Buckles";
+             $(".tooltip_buckles").html(tooltip_buckles);
+             $(".tooltip_buckles").show();
+          }
+    }
+    
+    
+    
+       else if( strips_items==2 && bukels_imtems==1)
+       {
+        if( checkproduct==6 )    
+      
+          {
+           var tooltip_buckles = "please Select 2 more Buckles";
+             $(".tooltip_buckles").html(tooltip_buckles);
+             $(".tooltip_buckles").show();
+          }
+          else
+          {
+            var tooltip_buckles = "please Select 1 more Buckle";
+           
+             $(".tooltip_buckles").html(tooltip_buckles);
+             $(".tooltip_buckles").show();
+          }
+       
+    }
+    
+    
+    
+       else if( strips_items==2 && bukels_imtems==2)
+    {
+       if( checkproduct==6 )    
+      
+          {
+            var tooltip_buckles = "please Select 1 more Buckle";
+          
+             $(".tooltip_buckles").html(tooltip_buckles);
+             $(".tooltip_buckles").show();
+          }
+          else
+          {
+            $(".tooltip_buckles").hide();
+            $(".tooltip_buckles").html(''); 
+             $(".tooltip_buckles").html(tooltip_buckles);
+          }
+    }
+    
+    
+     
+       else if( strips_items==0 && bukels_imtems==2)
+    {
+         if( checkproduct==6 )    
+      
+          {
+            var tooltip_buckles = "please Select 1 more Buckle";
+            
+             $(".tooltip_buckles").html(tooltip_buckles);
+             $(".tooltip_buckles").show();
+          }else
+          {
+            $(".tooltip_buckles").hide();
+           $(".tooltip_buckles").html(''); 
+           $(".tooltip_buckles").html(tooltip_buckles);
+            
+          }
+          
+    }
+    
+    
+    
+       else if( strips_items==1 && bukels_imtems==2)
+      {
+         if( checkproduct==6 )    
+      
+          {
+            var tooltip_buckles = "please Select 1 more Buckle";
+            
+             $(".tooltip_buckles").html(tooltip_buckles);
+             $(".tooltip_buckles").show();
+          }
+          else
+          {
+            $(".tooltip_buckles").hide();
+           $(".tooltip_buckles").html('');   
+           $(".tooltip_buckles").html(tooltip_buckles);
+            
+          }
+          
+       }
+    
+    
+    
+       else if( strips_items==3 && bukels_imtems==0)
+    {
+      
+      if( checkproduct==6 )    
+      
+          {
+           var tooltip_buckles = " please Select 3 Buckles";
+             $(".tooltip_buckles").html(tooltip_buckles);
+             $(".tooltip_buckles").show();
+          }
+       else
+          {
+           var tooltip_buckles = " please Select 2 Buckles ";
+             $(".tooltip_buckles").html(tooltip_buckles);
+             $(".tooltip_buckles").show();
+          }
+    }
+
+    
+    
+    else if( strips_items==3 && bukels_imtems==1)
+    {
+        
+       if( checkproduct==6 )    
+      
+          {
+            
+             var tooltip_buckles = " please Select 2 more Buckles";
+             
+             $(".tooltip_buckles").html(tooltip_buckles);
+             $(".tooltip_buckles").show();
+             
+          }
+          else
+          {
+           var tooltip_buckles = " please Select 1 more Buckle";
+            
+             $(".tooltip_buckles").html(tooltip_buckles);
+             $(".tooltip_buckles").show();
+          }
+       
+    }
+   
+    else         
+    {
+         if( checkproduct==6 )    
+      
+         {
+            
+             if( strips_items==3 && bukels_imtems==2)
+             {
+              var tooltip_buckles = "please Select 1 more Buckle";
+              
+                $(".tooltip_buckles").html(tooltip_buckles);
+                $(".tooltip_buckles").show();
+             }
+              else if( strips_items==3 && bukels_imtems== 3)
+             {
+                $(".tooltip_buckles").hide();
+                $(".tooltip_buckles").html('');
+                $(".tooltip_buckles").html(tooltip_buckles);
+             }
+         }
+      else
+      {
+              if( checkproduct==5 )    
+              {
+                if( strips_items==3 && bukels_imtems==2)
+                   {
+                      $(".tooltip_buckles").hide();
+                      $(".tooltip_buckles").html('');
+                      $(".tooltip_buckles").html(tooltip_buckles);
+                   }
+                  else if( strips_items==2 && bukels_imtems== 3)
+                   {
+                    $(".tooltip_buckles").hide();
+                    $(".tooltip_buckles").html('');
+                      $(".tooltip_buckles").html(tooltip_buckles);
+                   }
+
+             }
+      }
+    }
+    
+     
+    
+    
+    
+
+ 
+      },function(){
+
+       if($(window).width() < 768)
+          {
+            $(".tooltip_buckles").hide();
+             $(".tooltip_buckles").html('');
+
+          }
+          else
+          {
+            $(".tooltip_buckles").hide();
+             $(".tooltip_buckles").html('');
+
+          }   
+
+      });
+  
+  
+  
+}
+  });
+  
+function tooltip()
+  {
+   setTimeout(function(){
+     $(".tooltip_straps").hide();
+     $(".tooltip_buckles").hide();
+}, 1000);
+  }
+  </script>
+ 

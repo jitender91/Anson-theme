@@ -1,0 +1,45 @@
+{% assign actual_total = 0 %}
+{% assign compare_total = 0 %}
+
+{%- for item in cart.items -%}
+  {% assign total_price = item.line_price %} 
+  {% assign total_compare_price = item.variant.compare_at_price | default: 0 | times: item.quantity %}
+
+  {% assign actual_total = actual_total | plus: total_price %}
+
+  {% if item.variant.compare_at_price and item.variant.compare_at_price > item.price %}
+      {% assign compare_total = compare_total | plus: total_compare_price %}
+  {% else %}
+      {% assign compare_total = compare_total | plus: total_price %}
+  {% endif %}
+{% endfor %}
+
+
+
+
+<div class="Free_Shipping_Text" style="display:none">
+  {% assign Free_Shipping_Text = 7000 | minus: cart.total_price %}
+  {% if Free_Shipping_Text >= 0 %}
+    {% capture shipping_text %}You are {{Free_Shipping_Text | money}} away from receiving FREE SHIPPING on your order!{% endcapture %}
+  {% else %}
+    {% assign shipping_text = 'Congratulations, you qualify for FREE SHIPPING on your order!' %}
+  {% endif %}
+  {{ shipping_text }}
+</div>
+<div class="totals">
+  <h2 class="totals__subtotal">{{ 'sections.cart.subtotal' | t }}:</h2>
+  <div class="total_right">
+    {% if compare_total != cart.original_total_price %}
+      <del class="h3 cart__subtotals compare_priceas del" style="color: #888;">
+          {% if cart.total_discount > 0 %}
+             {{ compare_total| plus: cart.total_discount| money }}
+          {% else %}
+          {{ compare_total | money }}
+       {% endif %}
+      </del>
+    {% endif %}
+    
+    <p class="totals__subtotal-value">{{ cart.total_price | money }}</p>
+     
+  </div>
+</div>

@@ -1,0 +1,191 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "limited_edition_hero_CdMc3x": {
+      "type": "limited-edition-hero",
+      "settings": {
+        "hero_caption": "Limited Edition Drop",
+        "caption_color": "#000000",
+        "hero_heading": "<p>BASIL BUFFALO<br/>FULL GRAIN-LEATHER STRAP</p>",
+        "heading_color": "#000000",
+        "hero_subheading": "Only 477 available, and we may never sell them again",
+        "subheading_color": "#333333",
+        "hero_description": "1.5\" & 1.25\" Vegetable Tanned Full Grain Buffalo Leather with matte finish. Features a durable, heavy grain that will age beautifully.",
+        "description_color": "#333333",
+        "hero_img": "shopify://shop_images/Mask_group_232c145e-ea64-4985-88e2-ea345fd43db8.png",
+        "hero_img_mobile": "shopify://shop_images/Mask_group.png",
+        "bg_color": "#d9decb"
+      }
+    },
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "b0fa0960-97a2-45bf-be90-7cd0ad8828aa": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "{% if product.metafields.stamped.reviews_count and product.metafields.stamped.reviews_count != \"0\" %} \n                <span class=\" stamped-product-reviews-badge\" data-product-sku=\"{{ product.handle }}\" data-id=\"{{ product.id }}\" data-product-type=\"{{product.type}}\" data-product-title=\"{{product.title}}\"  style=\"display:block;\">{{ product.metafields.stamped.badge }}</span>\n              {% endif %}"
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "dropdown"
+          }
+        },
+        "quantity_selector": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": false
+          }
+        },
+        "description": {
+          "type": "description",
+          "disabled": true,
+          "settings": {}
+        },
+        "9a751a5b-6cd7-4511-90af-63129602af4f": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "<script>\nfunction showMore()\n{\n$('div#short-descriptions').hide();\n$('div#full-description').show();\n}\nfunction lessMore()\n{\n$('div#full-description').hide();\n$('div#short-descriptions').show();\n}\n</script>\n<div class=\"product__description\"><ul class=\"tabs-nav\">\n    <li class=\"tab-active desc\"><a href=\"#tab-1\" rel=\"nofollow\">Description</a>\n    </li>\n    <li ><a href=\"#tab-2\" rel=\"nofollow\">Shipping &amp; Returns</a>\n    </li>\n  <li class=\"\"><a href=\"#tab-3\" rel=\"nofollow\">Lifetime Warranty</a>\n    </li>\n</ul>\n<div class=\"tabs-stage\">\n    <div id=\"tab-1\" style=\"display: block;\" class=\"description\">\n        {% assign word_count = product.description | strip_html | split: ' ' | size %}\n        {% if word_count > 100 %}\n            <div id=\"short-descriptions\">\n                 {{ product.description | truncatewords: 60, \" \" }}\n                  <div class=\"fadded\" style=\"display: block;\">\n                      <div class=\"a-expander-content-fade\" style=\"display: block;\"></div>\n                      <span class=\"showMore\" onclick=\"showMore();\"> Read More</span>\n                  </div>\n            </div>\n            <div id=\"full-description\" class=\"full-description\" style=\"display: none;\">\n                {{ product.description }}\n                      <span class=\"showMore\" onclick=\"lessMore();\">Read Less</span>\n            </div>\n      {% else %}\n      {{ product.description }}\n      {% endif %}\n   \n</div>\n    \n    \n  <div id=\"tab-2\" style=\"display: none;\">\n    <p>FREE shipping on orders over $70 is offered for the USA and it takes 4-7 days, but it could be less depending on the destination. </p>\n    <p>We also have USPS Priority 2-3 day shipping, for an additional fee. We ship to your home or P.O. Box.</p>\n    <p>It takes 5-14 business days with USPS and 2-5 days with UPS, for the order to arrive in:</p>\n    <ul style=\"list-style: none;\">\n      <li>- Canada</li>\n      <li>- UK</li>\n      <li>- Australia</li>\n      <li>- Countries within the EU</li>\n    </ul>\n    <p>For the rest of the world, it takes approximately 7-21 days in transit for the USPS method and 2-5 days in transit for UPS.</p>\n    <p>International shipping amount is calculated at checkout and depends on the destination.</p>\n    <p>We have a 100% satisfaction guarantee; we just want you to be happy, it’s that simple.</p><p> If at any time you are not completely satisfied with your Anson Belt, you are more than welcome to return the item(s) for a refund.<p>\n    <p class=\"desktopview\">Please give us a call at <span style=\"color:#5e477c;\">843-409-4030</span> or email us at <span style=\"color:#5e477c;\"><a style=\"color:#5e477c;\" href=\"mailto:support@ansonbelt.com\">support@ansonbelt.com</a></span> to begin the return process.</p> \n    <p class=\"mobileview\">Please give us a call at <span><a style=\"color:#5e477c;\" href=\"tel:843-409-4030\">843-409-4030</a></span> or email us at <span><a style=\"color:#5e477c;\" href=\"mailto:support@ansonbelt.com\">support@ansonbelt.com</a></span> to begin the return process.</p> \n\n  </div>\n  <div id=\"tab-3\" style=\"display: none;\">\n   <p>We have a Lifetime Guarantee on the functionality of all of our products. </p>\n    <p> This means that if your Anson Belt ever quits functioning then we will repair or replace it for free, for the life that you own it. </p>\n    <p> No strings, no fine print, just a quality product backed by an honest guarantee. </p>\n    <p class=\"desktopview\">If you have any questions or doubts regarding the guarantee and would like to speak with one of the owners, please feel free to give us a call at <span style=\"color:#5e477c;\">843-409-4030</span> or by email at <span style=\"color:#5e477c;\"><a style=\"color:#5e477c;\" href=\"mailto:support@ansonbelt.com\">support@ansonbelt.com.</a></span></p>\n    <p class=\"mobileview\">If you have any questions or doubts regarding the guarantee and would like to speak with one of the owners, please feel free to give us a call at <span><a style=\"color:#5e477c;\" href=\"tel:843-409-4030\">843-409-4030</a></span> or by email at <span><a style=\"color:#5e477c;\" href=\"mailto:support@ansonbelt.com\">support@ansonbelt.com</a></span>.</p>\n    <p>We'd love to hear from you!</p>     \n  </div>\n</div>\n\n<script>$(\"#tab-1\").html($(\"#tab-1\").html().replace(/\\.myshopify\\.com\\/admin/g, 'belt.com/'));</script>\n<script>\n  // From http://learn.shayhowe.com/advanced-html-css/jquery\n\n// Change tab class and display content\n$('.tabs-nav a').on('click', function (event) {\n    event.preventDefault();\n    \n    $('.tab-active').removeClass('tab-active');\n    $(this).parent().addClass('tab-active');\n    $('.tabs-stage div').hide();\n $('div#short-descriptions').show();   \n$('.fadded').show();\n$('.a-expander-content-fade').show();\n$($(this).attr('href')).show();\n});\n\n$('.tabs-nav a:first').trigger('click'); // Default\n</script></div>"
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "b0fa0960-97a2-45bf-be90-7cd0ad8828aa",
+        "price",
+        "variant_picker",
+        "quantity_selector",
+        "buy_buttons",
+        "description",
+        "9a751a5b-6cd7-4511-90af-63129602af4f"
+      ],
+      "settings": {
+        "plus_enable_make_selection": true,
+        "plus_enable_make_selection_arrow": true,
+        "plus_make_selection_arrow_color": "#5f497b",
+        "plus_enable_variant_image_click": false,
+        "enable_sticky_info": true,
+        "media_position": "left",
+        "gallery_layout": "thumbnail",
+        "media_size": "medium",
+        "mobile_thumbnails": "show",
+        "hide_variants": false,
+        "enable_video_looping": true,
+        "padding_top": 0,
+        "padding_bottom": 12
+      }
+    },
+    "limited_edition_product_info_LH66Ge": {
+      "type": "limited-edition-product-info",
+      "blocks": {
+        "info_G94i4L": {
+          "type": "Info",
+          "settings": {
+            "info_img": "shopify://shop_images/Mask_group.png",
+            "info_imgMobile": "shopify://shop_images/Mask_group.png",
+            "info_img_icon": "shopify://shop_images/Group_30.svg",
+            "info_title": "Limited Edition Drop",
+            "info_description": "<p>Discover the unique charm of our Basil Buffalo Vegetable Tanned Leather strap — a standout piece in our first Limited Edition Drop of the year.</p><p>With only 477 straps crafted, this popular earthy green accessory is as exclusive as it is stylish, so act swiftly before they’re all snapped up.</p>"
+          }
+        },
+        "info_iziP9N": {
+          "type": "Info",
+          "settings": {
+            "info_img": "shopify://shop_images/belt-img2.png",
+            "info_imgMobile": "shopify://shop_images/belt-image.png",
+            "info_img_icon": "shopify://shop_images/Group_43.svg",
+            "info_title": "Suggested Pairings",
+            "info_description": "<p>This is a strap only, so if you don’t have any of our matching Anson buckles yet, we recommend that you grab one (or more) to complete your belt.<br/><br/>Be sure to check out our top 6 suggested pairings above, in the drop-down selector above the “Add to Cart” button. You can also pick any other 1.25\" or 1.5\" buckles from our website to go with the corresponding strap.</p>"
+          }
+        },
+        "info_DAmbE4": {
+          "type": "Info",
+          "settings": {
+            "info_img": "shopify://shop_images/belt4_1.png",
+            "info_imgMobile": "shopify://shop_images/belt4_1.png",
+            "info_img_icon": "shopify://shop_images/Group_36.svg",
+            "info_title": "Premium Full Grain Buffalo Leather",
+            "info_description": "<p>This unique strap is crafted from durable, vegetable-tanned full-grain buffalo leather, ensuring a high-quality accessory that will develop a unique patina over time.<br/><br/>The solid basil finish provides both a consistent color and added resilience, making it a reliable and stylish choice for everyday wear.</p>"
+          }
+        },
+        "info_4J98FV": {
+          "type": "Info",
+          "settings": {
+            "info_img": "shopify://shop_images/belt2_1.png",
+            "info_imgMobile": "shopify://shop_images/belt2_1.png",
+            "info_img_icon": "shopify://shop_images/Group_37.svg",
+            "info_title": "One Size Fits Most",
+            "info_description": "<p>Since all of our Anson straps fit pant sizes up to 50\", you don't need to choose a size. As long as you or the recipient wears a pant size 50\" or less, you will be able to precisely size this strap to your waist.</p><p>You simply cut the excess leather from the raw end of the strap that inserts into the buckle.</p><p>This way it fits YOUR exact waist, with no guessing.</p>"
+          }
+        },
+        "info_A8bmx7": {
+          "type": "Info",
+          "settings": {
+            "info_img": "shopify://shop_images/IMG_5119_2_e0304c2c-ef4f-40d4-9a67-30384c0ac325.png",
+            "info_imgMobile": "shopify://shop_images/IMG_5119_2_e0304c2c-ef4f-40d4-9a67-30384c0ac325.png",
+            "info_img_icon": "shopify://shop_images/Group_38.svg",
+            "info_title": "Perfect Fit, Every Time",
+            "info_description": "<p>Every Anson strap is designed with Micradjust Technology® that allows you to adjust your belt in a 1/4 of an inch increments, instead of the traditional belt holes that are 1 inch apart.<br/><br/>This way you will enjoy a perfect fit every time. No more too tight or too loose, and no more punching additional holes through your belt.</p>"
+          }
+        },
+        "info_D3jpXK": {
+          "type": "Info",
+          "settings": {
+            "info_img": "shopify://shop_images/Group_57.png",
+            "info_imgMobile": "shopify://shop_images/Group_57.png",
+            "info_img_icon": "shopify://shop_images/Group_58.svg",
+            "info_title": "Mix & Match",
+            "info_description": "<p>Tired of your belt? No problem. Because our buckles and straps are detachable, you have the power to assemble any belt you can imagine.<br/><br/>You can match this strap with any of our 1.5\" or 1.25\" buckles as long as it’s the same width. You can also choose one of our 6 suggested pairings from the drop-down selector above, near the “Add to Cart” button.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "info_G94i4L",
+        "info_iziP9N",
+        "info_DAmbE4",
+        "info_4J98FV",
+        "info_A8bmx7",
+        "info_D3jpXK"
+      ],
+      "settings": {
+        "lef_info_bg": "#d9decb"
+      }
+    },
+    "guarantee_KG4yK7": {
+      "type": "guarantee",
+      "settings": {
+        "guarantee_title": "Lifetime Guarantee",
+        "guarantee_description": "<p>We believe a belt is for life, and for your trousers. Which is why we stand behind the quality of our belts with a lifetime guarantee.<br/><br/>If anything ever happens to the functionality of your belt, we’ll repair or replace it for as long as you have it.</p>",
+        "guarantee_img": "shopify://shop_images/guarantee_13b891dd-715d-49cf-a2a6-5e69059bac51.png",
+        "bg_color": "#5e477c"
+      }
+    }
+  },
+  "order": [
+    "limited_edition_hero_CdMc3x",
+    "main",
+    "limited_edition_product_info_LH66Ge",
+    "guarantee_KG4yK7"
+  ]
+}

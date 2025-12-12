@@ -1,0 +1,78 @@
+<style>
+.gift-upgrade-section{
+    background-color: #5F497B;
+    padding: 56px 0;
+}
+.gift-upgrade-section .section-content{
+    max-width: 1470px;
+    padding: 0 15px;
+    margin: 0 auto;
+    text-align: center;
+}
+.gift-upgrade-section .section-content h3{
+    font-size: 40px;
+    font-weight: 500;
+    line-height: 60px;
+    color: #C6A1F0;
+    margin: 0;
+}
+.gift-upgrade-section .section-content h2{
+    font-size: 48px;
+    font-weight: 400;
+    line-height: 62.4px;
+    color: #fff;
+    margin: 0 0 16px;
+}
+.gift-upgrade-section .section-content p{
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 27px;
+    color: #fff;
+    margin: 0 0 24px;
+}
+@media screen and (max-width: 991px){
+    .gift-upgrade-section .section-content h2{
+        font-size: 30px;
+        line-height: 40px;
+    }
+}
+</style>
+
+<section class="gift-upgrade-section">
+    <div class="section-content">
+        <h3>{{ section.settings.section_subtitle }}</h3>
+        <h2>{{ section.settings.section_title }}</h2>
+        <p>{{ section.settings.section_details }}</p>
+        <svg width="44" height="24" viewBox="0 0 44 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M43.4139 3.41573L23.4149 23.4135C23.2292 23.5994 23.0086 23.7469 22.7658 23.8476C22.5231 23.9482 22.2628 24 22 24C21.7372 24 21.4769 23.9482 21.2342 23.8476C20.9914 23.7469 20.7708 23.5994 20.5851 23.4135L0.586082 3.41573C0.21082 3.04049 0 2.53156 0 2.00089C0 1.47022 0.21082 0.961285 0.586082 0.586046C0.961345 0.210806 1.47031 0 2.00101 0C2.53171 0 3.04068 0.210806 3.41594 0.586046L22 19.1715L40.5841 0.586046C40.7699 0.400246 40.9905 0.252862 41.2332 0.152308C41.476 0.0517536 41.7362 0 41.999 0C42.2618 0 42.522 0.0517536 42.7647 0.152308C43.0075 0.252862 43.2281 0.400246 43.4139 0.586046C43.5997 0.771845 43.7471 0.992422 43.8477 1.23518C43.9482 1.47794 44 1.73813 44 2.00089C44 2.26365 43.9482 2.52384 43.8477 2.7666C43.7471 3.00935 43.5997 3.22993 43.4139 3.41573Z" fill="#936ACD"/>
+        </svg>
+    </div>
+</section>
+
+{% schema %}
+{
+    "name": "Gift Upgrade Section",
+    "settings": [
+        {
+            "id" : "section_subtitle",
+            "type" : "text",
+            "label" : "Section Subtitle"
+        },
+        {
+            "id" : "section_title",
+            "type" : "text",
+            "label" : "Section Title"
+        },
+        {
+            "id" : "section_details",
+            "type" : "text",
+            "label" : "Section Details"
+        }
+    ],
+    "presets": [
+        {
+            "name": "Gift Upgrade Section"
+        }
+    ]
+}
+{% endschema %}

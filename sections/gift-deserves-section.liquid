@@ -1,0 +1,130 @@
+<style>
+.gift-deserves-section {
+    padding: 80px 0;
+}
+.gift-deserves-section .container {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+.gift-deserves-section .section-content {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 80px;
+    align-items: center;
+}
+.gift-deserves-section .section-content .left-content h2 {
+    font-size: 40px;
+    font-weight: 400;
+    line-height: 48px;
+    color: #392C4A;
+    letter-spacing: 0;
+    margin: 0 0 40px;
+}
+.gift-deserves-section .section-content .left-content h2 strong {
+    font-weight: 600;
+}
+.gift-deserves-section .section-content .right-content h4 {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 28.8px;
+    text-transform: uppercase;
+    color: #936ACD;
+    margin: 40px 0 16px;
+}
+.gift-deserves-section .section-content .right-content h4:first-child {
+    margin-top: 0;
+}
+.gift-deserves-section .section-content .right-content p {
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 27px;
+    color: #392C4A;
+    margin: 0;
+    max-width: 596px;
+    letter-spacing: 0;
+}
+.gift-deserves-section .section-content .right-content .button {
+    margin: 40px 0 0;
+    padding: 9.5px 0 9.5px 14.5px;
+}
+.gift-deserves-section .section-content .right-content .button a {
+    background-color: #5F497B;
+    color: #fff;
+}
+@media screen and (max-width: 1024px){
+    .gift-deserves-section .section-content {
+        gap: 30px;
+    }
+}
+@media screen and (max-width: 767px){
+    .gift-deserves-section .section-content {
+        grid-template-columns: repeat(1, 1fr);
+    }
+    .gift-deserves-section .section-content .left-content h2 {
+        font-size: 30px;
+        line-height: 40px;
+    }
+    .gift-deserves-section .section-content .right-content h4 {
+        margin: 20px 0 10px;
+    }
+    .gift-deserves-section {
+        padding: 50px 0;
+    }
+}
+</style>
+
+<section class="gift-deserves-section">
+    <div class="container">
+        <div class="section-content">
+            <div class="left-content">
+                <h2>{{ section.settings.section_title }}</h2>
+                <img src="{{ section.settings.section_image | img_url: 'master' }}">
+            </div>
+            <div class="right-content">
+                {{ section.settings.section_details }}
+                <div class="button">
+                    <a href="{{ section.settings.button_link }}">{{ section.settings.button_text }}</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% schema %}
+{
+    "name": "Gift Deserves Section",
+    "settings": [
+        {
+            "id" : "section_title",
+            "type" : "richtext",
+            "label" : "Section Title"
+        },
+        {
+            "id" : "section_image",
+            "type" : "image_picker",
+            "label" : "Section Image"
+        },
+        {
+            "id" : "section_details",
+            "type" : "richtext",
+            "label" : "Section Details"
+        },
+        {
+            "id" : "button_text",
+            "type" : "text",
+            "label" : "Button Text"
+        },
+        {
+            "id" : "button_link",
+            "type" : "url",
+            "label" : "Button Link"
+        }
+    ],
+    "presets": [
+        {
+            "name": "Gift Deserves Section"
+        }
+    ]
+}
+{% endschema %}

@@ -1,0 +1,61 @@
+<div class="instagram" style="display: flow-root; text-align: center;text-transform: uppercase; padding-bottom: 3%;">
+     <link href="{{ 'lightbox.css' | asset_url }}" rel="stylesheet" type="text/css">
+
+  <style>
+
+    .multiple-items {
+    max-width: 98%;
+    margin: 0px auto !important;
+    display: flex !important;
+}
+ .multiple-items button {
+    background: none;
+    border: none;
+    min-width: 40px !important;
+    cursor: pointer;
+}
+    @media screen and (max-width:768px) {
+
+    .multiple-items {
+    max-width: 100%;
+    margin: 0px auto !important;
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(33%, 1fr));
+    gap: 0px;
+    padding: 0px;
+}
+    }
+  </style>
+   <h1 class="h2">ANSON LIFESTYLE</h1>
+   <section>
+ 
+   <link href="{{ 'slick-insta.css' | asset_url }}" rel="stylesheet" type="text/css">
+<script  type="lazyload2" data-src="{{ 'slick.min.js' | asset_url }}"></script>
+
+    <div class="multiple-items">
+      <a class="example-image-link" href="{{ 'insta3.jpg' | asset_url }}" data-lightbox="example-set" data-title="Click the right half of the image to move forward."><img class="example-image" src="{{ 'insta3.jpg' | asset_url }}" alt=""/></a>
+      <a class="example-image-link" href="{{ 'insta4.jpg' | asset_url  }}" data-lightbox="example-set" data-title="Click the right half of the image to move forward."><img class="example-image" src="{{ 'insta4.jpg' | asset_url }}" alt=""/></a>
+      <a class="example-image-link" href="{{ 'insta5.jpg' | asset_url }}" data-lightbox="example-set" data-title="Click the right half of the image to move forward."><img class="example-image" src="{{ 'insta5.jpg' | asset_url }}" alt=""/></a>
+      <a class="example-image-link" href="{{ 'insta6.jpg' | asset_url }}" data-lightbox="example-set" data-title="Click the right half of the image to move forward."><img class="example-image" src="{{ 'insta6.jpg' | asset_url }}" alt=""/></a>
+     <a class="example-image-link" href="{{ 'insta7.jpg' | asset_url  }}" data-lightbox="example-set" data-title="Click the right half of the image to move forward."><img class="example-image" src="{{ 'insta7.jpg' | asset_url }}" alt=""/></a>
+      <a class="example-image-link" href="{{ 'insta10.jpg' | asset_url  }}" data-lightbox="example-set" data-title="Click the right half of the image to move forward."><img class="example-image" src="{{ 'insta10.jpg' | asset_url }}" alt=""/></a>
+      <a class="example-image-link" href="{{ 'insta11.jpg' | asset_url }}" data-lightbox="example-set" data-title="Click the right half of the image to move forward."><img class="example-image" src="{{ 'insta11.jpg' | asset_url }}" alt=""/></a>
+      <a class="example-image-link" href="{{ 'insta12.jpg' | asset_url }}" data-lightbox="example-set" data-title="Click the right half of the image to move forward."><img class="example-image" src="{{ 'insta12.jpg' | asset_url }}" alt=""/></a>
+      <a class="example-image-link" href="{{ 'insta1.jpg' | asset_url }}" data-lightbox="example-set" data-title="Click the right half of the image to move forward."><img class="example-image" src="{{ 'insta1.jpg' | asset_url }}" alt=""/></a>
+
+    </div>
+  </section>
+
+</div>
+<script type="lazyload2" 
+if ($(window).width() > 768) { // Adjust breakpoint as needed
+  $('.multiple-items').slick({
+    infinite: true,
+    slidesToShow: 6,
+    slidesToScroll: 6,
+    prevArrow: "<button type='button' class='slick-prev pull-left'><img src='https://ansonbelt.com/cdn/shop/files/prev_6d6ecb86-1850-46ac-bdfa-989231289337.png?v=1738862939'></button>",
+    nextArrow: "<button type='button' class='slick-next pull-right'><img src='https://ansonbelt.com/cdn/shop/files/next_893b1881-9f36-46dd-ba68-e7a80a4fc578.png?v=1738862939'></button>",
+  });
+}
+
+</script>

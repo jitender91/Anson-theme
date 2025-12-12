@@ -1,0 +1,137 @@
+<style>
+img {
+    max-width: 100%;
+    vertical-align: top;
+}
+section.why-anson-section {
+    background: #563A7B;
+}
+.why-anson-section .container {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+.why-anson-section .section-content {
+    padding: 80px 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    align-items: center;
+}
+.why-anson-section .section-content .left-content h2 {
+    font-size: 40px;
+    font-weight: 400;
+    line-height: 48px;
+    color: #fff;
+    max-width: 469px;
+    margin: 0 0 64px;
+}
+.why-anson-section .section-content .left-content .icon-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 671px;
+    gap: 40px;
+}
+.left-content .icon-list .icon-box p {
+    margin: 16px 0 0;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 27px;
+    color: #CFC8D7;
+    letter-spacing: 0;
+}
+@media screen and (max-width: 1024px){
+    .why-anson-section .section-content .left-content h2 {
+        margin: 0 0 30px;
+    }
+    .why-anson-section .section-content {
+        gap: 30px;
+    }
+}
+@media screen and (max-width: 767px){
+    .why-anson-section .section-content {
+        grid-template-columns: repeat(1, 1fr);
+        padding: 50px 0;
+    }
+    .why-anson-section .section-content .left-content h2 {
+        font-size: 30px;
+        line-height: 40px;
+    }
+    .why-anson-section .section-content .left-content .icon-list {
+        gap: 20px;
+    }
+}
+</style>
+
+<section class="why-anson-section">
+    <img src="{{ section.settings.section_top_image | img_url: 'master' }}">
+    <div class="container">
+        <div class="section-content">
+            <div class="left-content">
+                <h2>{{ section.settings.section_title }}</h2>
+                <div class="icon-list">
+                    {% for block in section.blocks %}
+                        <div class="icon-box">
+                            <img src="{{ block.settings.icon | img_url: 'master' }}">
+                            <p>{{ block.settings.details }}</p>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="right-content">
+                <img src="{{ section.settings.section_image | img_url: 'master' }}">
+            </div>
+        </div>
+    </div>
+    <img src="{{ section.settings.section_bottom_image | img_url: 'master' }}">
+</section>
+
+{% schema %}
+{
+    "name": "Why Anson Section",
+    "settings": [
+        {
+            "id" : "section_title",
+            "type" : "text",
+            "label" : "Section Title" 
+        },
+        {
+            "id" : "section_image",
+            "type" : "image_picker",
+            "label" : "Section Image"
+        },
+        {
+            "id" : "section_top_image",
+            "type" : "image_picker",
+            "label" : "Section Top Image"
+        },
+        {
+            "id" : "section_bottom_image",
+            "type" : "image_picker",
+            "label" : "Section Botton Image"
+        }
+    ],
+    "blocks" : [
+        {
+            "type" : "icon",
+            "name" : "Icon",
+            "settings" : [
+                {
+                    "id" : "icon",
+                    "type" : "image_picker",
+                    "label" : "Icon"
+                },
+                {
+                    "id" : "details",
+                    "type" : "text",
+                    "label" : "Details"
+                }
+            ]
+        }
+    ],
+    "presets": [
+        {
+            "name": "Why Anson Section"
+        }
+    ]
+}
+{% endschema %}

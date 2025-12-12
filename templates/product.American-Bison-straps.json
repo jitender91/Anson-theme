@@ -1,0 +1,199 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "limited_edition_hero_hT48Ge": {
+      "type": "limited-edition-hero",
+      "settings": {
+        "hero_caption": "Introducing the ALL NEW…",
+        "caption_color": "#000000",
+        "hero_heading": "<p>American Bison Leather & Suede Leather Straps</p>",
+        "heading_color": "#000000",
+        "hero_subheading": "Handmade in the U.S.A in small batches",
+        "subheading_color": "#333333",
+        "hero_description": "Our 1.5\" American Bison straps feature thick, full-grain bison leather and suede leather—each as unique as it is beautiful. Available in three rich colors: Black, Cognac, and Brown, and two distinctive finishes. Every strap tells it’s owns story.",
+        "description_color": "#000000",
+        "hero_img": "shopify://shop_images/Mask_group_37.png",
+        "hero_img_mobile": "shopify://shop_images/Mask_group_37.png",
+        "bg_color": "#e4dad6"
+      }
+    },
+    "main": {
+      "type": "main-product-American-Bison",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "b0fa0960-97a2-45bf-be90-7cd0ad8828aa": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "{% if product.metafields.stamped.reviews_count and product.metafields.stamped.reviews_count != \"0\" %} \n                <span class=\" stamped-product-reviews-badge\" data-product-sku=\"{{ product.handle }}\" data-id=\"{{ product.id }}\" data-product-type=\"{{product.type}}\" data-product-title=\"{{product.title}}\"  style=\"display:block;\">{{ product.metafields.stamped.badge }}</span>\n              {% endif %}"
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button"
+          }
+        },
+        "quantity_selector": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": false
+          }
+        },
+        "description": {
+          "type": "description",
+          "disabled": true,
+          "settings": {}
+        },
+        "9a751a5b-6cd7-4511-90af-63129602af4f": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "<script>\nfunction showMore()\n{\n$('div#short-descriptions').hide();\n$('div#full-description').show();\n}\nfunction lessMore()\n{\n$('div#full-description').hide();\n$('div#short-descriptions').show();\n}\n</script>\n<div class=\"product__description\"><ul class=\"tabs-nav\">\n    <li class=\"tab-active desc\"><a href=\"#tab-1\" rel=\"nofollow\">Description</a>\n    </li>\n    <li ><a href=\"#tab-2\" rel=\"nofollow\">Shipping &amp; Returns</a>\n    </li>\n  <li class=\"\"><a href=\"#tab-3\" rel=\"nofollow\">Lifetime Warranty</a>\n    </li>\n</ul>\n<div class=\"tabs-stage\">\n     <div id=\"tab-1\" style=\"display: block;\" class=\"description\">\n        {% assign word_count = product.description | strip_html | split: ' ' | size %}\n        {% if word_count > 100 %}\n            <div id=\"short-descriptions\">\n                 {{ product.description | truncatewords: 60, \" \" }}\n                  <div class=\"fadded\" style=\"display: block;\">\n                      <div class=\"a-expander-content-fade\" style=\"display: block;\"></div>\n                      <span class=\"showMore\" onclick=\"showMore();\"> Read More</span>\n                  </div>\n            </div>\n            <div id=\"full-description\" class=\"full-description\" style=\"display: none;\">\n                {{ product.description }}\n                      <span class=\"showMore\" onclick=\"lessMore();\">Read Less</span>\n            </div>\n      {% else %}\n      {{ product.description }}\n      {% endif %}\n   \n</div>\n    \n    \n    \n  <div id=\"tab-2\" style=\"display: none;\">\n    <p>FREE shipping on orders over $70 is offered for the USA and it takes 4-7 days, but it could be less depending on the destination. </p>\n    <p>We also have USPS Priority 2-3 day shipping, for an additional fee. We ship to your home or P.O. Box.</p>\n    <p>It takes 5-14 business days with USPS and 2-5 days with UPS, for the order to arrive in:</p>\n    <ul style=\"list-style: none;\">\n      <li>- Canada</li>\n      <li>- UK</li>\n      <li>- Australia</li>\n      <li>- Countries within the EU</li>\n    </ul>\n    <p>For the rest of the world, it takes approximately 7-21 days in transit for the USPS method and 2-5 days in transit for UPS.</p>\n    <p>International shipping amount is calculated at checkout and depends on the destination.</p>\n    <p>We have a 100% satisfaction guarantee; we just want you to be happy, it’s that simple.</p><p> If at any time you are not completely satisfied with your Anson Belt, you are more than welcome to return the item(s) for a refund.<p>\n    <p class=\"desktopview\">Please give us a call at <span style=\"color:#5e477c;\">843-409-4030</span> or email us at <span style=\"color:#5e477c;\"><a style=\"color:#5e477c;\" href=\"mailto:support@ansonbelt.com\">support@ansonbelt.com</a></span> to begin the return process.</p> \n    <p class=\"mobileview\">Please give us a call at <span><a style=\"color:#5e477c;\" href=\"tel:843-409-4030\">843-409-4030</a></span> or email us at <span><a style=\"color:#5e477c;\" href=\"mailto:support@ansonbelt.com\">support@ansonbelt.com</a></span> to begin the return process.</p> \n\n  </div>\n  <div id=\"tab-3\" style=\"display: none;\">\n   <p>We have a Lifetime Guarantee on the functionality of all of our products. </p>\n    <p> This means that if your Anson Belt ever quits functioning then we will repair or replace it for free, for the life that you own it. </p>\n    <p> No strings, no fine print, just a quality product backed by an honest guarantee. </p>\n    <p class=\"desktopview\">If you have any questions or doubts regarding the guarantee and would like to speak with one of the owners, please feel free to give us a call at <span style=\"color:#5e477c;\">843-409-4030</span> or by email at <span style=\"color:#5e477c;\"><a style=\"color:#5e477c;\" href=\"mailto:support@ansonbelt.com\">support@ansonbelt.com.</a></span></p>\n    <p class=\"mobileview\">If you have any questions or doubts regarding the guarantee and would like to speak with one of the owners, please feel free to give us a call at <span><a style=\"color:#5e477c;\" href=\"tel:843-409-4030\">843-409-4030</a></span> or by email at <span><a style=\"color:#5e477c;\" href=\"mailto:support@ansonbelt.com\">support@ansonbelt.com</a></span>.</p>\n    <p>We'd love to hear from you!</p>     \n  </div>\n</div>\n\n<script>$(\"#tab-1\").html($(\"#tab-1\").html().replace(/\\.myshopify\\.com\\/admin/g, 'belt.com/'));</script>\n<script>\n  // From http://learn.shayhowe.com/advanced-html-css/jquery\n\n// Change tab class and display content\n$('.tabs-nav a').on('click', function (event) {\n    event.preventDefault();\n    \n    $('.tab-active').removeClass('tab-active');\n    $(this).parent().addClass('tab-active');\n    $('.tabs-stage div').hide();\n $('div#short-descriptions').show();   \n$('.fadded').show();\n$('.a-expander-content-fade').show();\n$($(this).attr('href')).show();\n});\n\n$('.tabs-nav a:first').trigger('click'); // Default\n</script></div>"
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "b0fa0960-97a2-45bf-be90-7cd0ad8828aa",
+        "price",
+        "variant_picker",
+        "quantity_selector",
+        "buy_buttons",
+        "description",
+        "9a751a5b-6cd7-4511-90af-63129602af4f"
+      ],
+      "settings": {
+        "plus_enable_make_selection": false,
+        "plus_enable_make_selection_arrow": false,
+        "plus_make_selection_arrow_color": "#5f497b",
+        "plus_enable_variant_image_click": true,
+        "enable_sticky_info": true,
+        "media_position": "left",
+        "gallery_layout": "thumbnail_slider",
+        "media_size": "medium",
+        "mobile_thumbnails": "show",
+        "hide_variants": false,
+        "enable_video_looping": true,
+        "padding_top": 0,
+        "padding_bottom": 12
+      }
+    },
+    "limited_edition_product_info_VQYx9F": {
+      "type": "limited-edition-product-info",
+      "blocks": {
+        "info_YLthqz": {
+          "type": "Info",
+          "settings": {
+            "info_img": "shopify://shop_images/Mask_group_38.png",
+            "info_imgMobile": "shopify://shop_images/Mask_group_38.png",
+            "info_img_icon": "shopify://shop_images/Group_30_2.svg",
+            "info_title": "Premier Collection",
+            "info_description": "<p>As the newest addition to our U.S.A.-made “Premier Collection”, the American Bison Leather and Suede Leather perfectly embodies both beauty and style. Meticulously handcrafted in small batches, these exclusive pieces are sure to sell out quickly. While we’ll restock as swiftly as possible, don’t miss the chance to secure one when they’re available!</p>"
+          }
+        },
+        "info_4DEXxR": {
+          "type": "Info",
+          "settings": {
+            "info_img": "shopify://shop_images/Mask_group_32.png",
+            "info_imgMobile": "shopify://shop_images/Mask_group_32.png",
+            "info_img_icon": "shopify://shop_images/Group_36.svg",
+            "info_title": "Full-Grain American Bison Leather",
+            "info_description": "<p>Our 1.5\" American Bison straps are crafted from premium, full-grain bison leather and soft bison suede, both renowned for their exceptional durability and unique texture. Each piece of bison leather is distinct, with natural grain patterns that tell a story of strength and resilience, making every strap one of a kind. The suede offers a supple, luxurious feel, complementing the rugged durability of the leather.</p><p>Available in three rich, sophisticated colors—Black, Cognac, and Brown—these straps come in two distinctive finishes, allowing you to choose the look that best suits your style. Whether you opt for the smooth, refined leather or the plush suede, each strap showcases the unmatched quality and character of American Bison, promising both beauty and longevity.</p>"
+          }
+        },
+        "info_TgKiNy": {
+          "type": "Info",
+          "settings": {
+            "info_img": "shopify://shop_images/Mask_group_39.png",
+            "info_imgMobile": "shopify://shop_images/Mask_group_39.png",
+            "info_img_icon": "shopify://shop_images/Group_37.svg",
+            "info_title": "One Size Fits Most",
+            "info_description": "<p>Our American Bison Collection is part of our Premier Collection and is available in a 50\" length, comfortably fitting up to a 44\" waist. Unlike our standard straps, which come in a 55\" length, these straps are slightly shorter. However, as long as you or the recipient wears a pant size of 50\" or less, you'll be able to precisely size the strap to your waist.</p><p>To adjust, simply cut the excess leather from the raw end of the strap that inserts into the buckle. This way, it fits YOUR exact waist with no guessing.</p>"
+          }
+        },
+        "info_c8yKg9": {
+          "type": "Info",
+          "settings": {
+            "info_img": "shopify://shop_images/Mask_group_34.png",
+            "info_imgMobile": "shopify://shop_images/Mask_group_34.png",
+            "info_img_icon": "shopify://shop_images/Group_38.svg",
+            "info_title": "Perfect Fit, Every Time",
+            "info_description": "<p>Every Anson strap is designed with Micradjust Technology® that allows you to adjust your belt in a 1/4 of an inch increments, instead of the traditional belt holes that are 1 inch apart.<br/><br/>This way you will enjoy a perfect fit every time. No more too tight or too loose, and no more punching additional holes through your belt.</p>"
+          }
+        },
+        "info_piV8xz": {
+          "type": "Info",
+          "settings": {
+            "info_img": "shopify://shop_images/Mask_group_36.png",
+            "info_imgMobile": "shopify://shop_images/Mask_group_36.png",
+            "info_img_icon": "shopify://shop_images/Group_58.svg",
+            "info_title": "Mix & Match",
+            "info_description": "<p>As with all of our 1.5” straps, these are fully compatible with any of our 1.5” buckles, allowing you to create a custom combination that suits your personal style. To explore how each strap pairs with our selection of buckles, visit our Premier Collection - Complete Belt Builder. This tool lets you visualize the perfect pairing, so you can see exactly how these straps look when matched with one of our premium buckles. Create a belt that’s as unique and versatile as you are!</p>"
+          }
+        }
+      },
+      "block_order": [
+        "info_YLthqz",
+        "info_4DEXxR",
+        "info_TgKiNy",
+        "info_c8yKg9",
+        "info_piV8xz"
+      ],
+      "settings": {
+        "lef_info_bg": "#e4dad6"
+      }
+    },
+    "guarantee_C4Jjmx": {
+      "type": "guarantee",
+      "settings": {
+        "guarantee_title": "Lifetime Guarantee",
+        "guarantee_description": "<p>We believe a belt is for life, and for your trousers. Which is why we stand behind the quality of our belts with a lifetime guarantee.<br/><br/>If anything ever happens to the functionality of your belt, we’ll repair or replace it for as long as you have it.</p>",
+        "guarantee_img": "shopify://shop_images/guarantee_13b891dd-715d-49cf-a2a6-5e69059bac51.png",
+        "bg_color": "#5e477c"
+      }
+    },
+    "product-recommendations": {
+      "type": "product-recommendations",
+      "disabled": true,
+      "settings": {
+        "heading": "You may also like",
+        "heading_size": "h2",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "color_scheme": "background-1",
+        "image_ratio": "square",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "columns_mobile": "2",
+        "padding_top": 36,
+        "padding_bottom": 28
+      }
+    }
+  },
+  "order": [
+    "limited_edition_hero_hT48Ge",
+    "main",
+    "limited_edition_product_info_VQYx9F",
+    "guarantee_C4Jjmx",
+    "product-recommendations"
+  ]
+}

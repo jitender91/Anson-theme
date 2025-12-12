@@ -1,0 +1,140 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "limited_banner_section_dxNTd4": {
+      "type": "limited-banner-section",
+      "settings": {
+        "sale_image": "shopify://shop_images/Vector_3.svg",
+        "sale_text": "father’s day sale!",
+        "free_text": "buy 2, get 1 free",
+        "anson_belt": "Anson complete belt",
+        "section_title": "<p>buy 2, <br/>get 1 <strong>free</strong></p>",
+        "limited_text": "limited time offer",
+        "banner_img": "shopify://shop_images/Placeholder_Image_c06f178b-c52c-437d-a07d-b6e984787b1a.png",
+        "button_link": "shopify://products/complete-belts",
+        "button_text": "shop the perfect belt"
+      }
+    },
+    "gift_upgrade_section_pg9RbN": {
+      "type": "gift-upgrade-section",
+      "settings": {
+        "section_subtitle": "Upgrade Dad's Look This Father's Day:",
+        "section_title": "5 Ways An Anson Belt Can Elevate His Style",
+        "section_details": "Making the belt hole obsolete one belt at a time"
+      }
+    },
+    "image_and_text_section_Hq8gb7": {
+      "type": "image-and-text-section",
+      "blocks": {
+        "text_tqYnVC": {
+          "type": "text",
+          "settings": {
+            "section_background_color": "#dcd8e1",
+            "text_color": "#392c4a",
+            "title_image": "shopify://shop_images/number-1.svg",
+            "section_title": "Perfect Fit Every Time:",
+            "section_details": "Say goodbye to the dreaded \"dad bod shuffle\" in the morning. With Anson belts' micro-adjustability, dad can bid farewell to the days of awkwardly squeezing into too-tight belts or risking a wardrobe malfunction with ones that are too loose.",
+            "section_image": "shopify://shop_images/banner-1.png",
+            "left_image": false
+          }
+        },
+        "text_9Kjw9M": {
+          "type": "text",
+          "settings": {
+            "section_background_color": "#5f497b",
+            "text_color": "#ffffff",
+            "title_image": "shopify://shop_images/number-2.svg",
+            "section_title": "Versatile Style:",
+            "section_details": "Who says dads can't have a fashion identity crisis too? With Anson belts' interchangeable buckles and straps, dad can effortlessly switch between \"Weekend Warrior\" and \"Business Casual Bob\" without missing a beat.",
+            "section_image": "shopify://shop_images/banner-2.png",
+            "left_image": true
+          }
+        },
+        "text_8VzXWD": {
+          "type": "text",
+          "settings": {
+            "section_background_color": "#dcd8e1",
+            "text_color": "#392c4a",
+            "title_image": "shopify://shop_images/number-3.svg",
+            "section_title": "Timeless Elegance:",
+            "section_details": "Because dad's fashion sense should age like fine wine—not like his 15-year-old Hawaiian shirt collection. Anson belts add a touch of sophistication to dad's wardrobe, ensuring he'll look more \"distinguished gentleman\" than \"lost tourist\" this Father's Day.",
+            "section_image": "shopify://shop_images/banner-3.png",
+            "left_image": false
+          }
+        },
+        "text_NNDG8B": {
+          "type": "text",
+          "settings": {
+            "section_background_color": "#5f497b",
+            "text_color": "#ffffff",
+            "title_image": "shopify://shop_images/number-4.svg",
+            "section_title": "Practicality Meets Style:",
+            "section_details": "Dad's got enough on his plate without having to worry about his belt failing him mid-\"dad dance\" at the family barbecue. Anson belts' practical yet stylish design means dad can focus on perfecting his grill skills without any wardrobe malfunctions.",
+            "section_image": "shopify://shop_images/banner-2.png",
+            "left_image": true
+          }
+        },
+        "text_GXq77x": {
+          "type": "text",
+          "settings": {
+            "section_background_color": "#dcd8e1",
+            "text_color": "#392c4a",
+            "title_image": "shopify://shop_images/number-5.svg",
+            "section_title": "A Practical Dad Move:",
+            "section_details": "Dad's got enough to worry about without his pants joining the fray. Anson Belt & Buckle isn't just a gift—it's a tactical advantage. From impromptu DIY projects to mastering the art of the \"dad bod,\" Anson belts keep dad's pants where they belong, so he can focus on what really matters: being the best dad he can be.",
+            "section_image": "shopify://shop_images/banner-5.png",
+            "left_image": false
+          }
+        }
+      },
+      "block_order": [
+        "text_tqYnVC",
+        "text_9Kjw9M",
+        "text_8VzXWD",
+        "text_NNDG8B",
+        "text_GXq77x"
+      ],
+      "settings": {}
+    },
+    "free_gift_section_9nXVg4": {
+      "type": "free-gift-section",
+      "settings": {
+        "section_background_image": "shopify://shop_images/Listicle_1_1.png",
+        "section_image": "shopify://shop_images/Placeholder_Image_1.png",
+        "deal_title": "DEAL ENDS IN:",
+        "timer_date": "June 1, 2024",
+        "section_title": "buy 2, get 1 free",
+        "section_subtitle": "for a limited time only!",
+        "section_details": "This limited-time deal is in high demand and stock keeps selling out.",
+        "risk_text": "<p>Sell-Out Risk: <strong>High</strong></p>",
+        "icon": "shopify://shop_images/Vector_1.svg",
+        "details": "free shipping",
+        "button_text": "get your anson belt now!",
+        "button_link": "shopify://products/complete-belts"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "limited_banner_section_dxNTd4",
+    "gift_upgrade_section_pg9RbN",
+    "image_and_text_section_Hq8gb7",
+    "free_gift_section_9nXVg4"
+  ]
+}

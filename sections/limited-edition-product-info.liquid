@@ -1,0 +1,216 @@
+<div class="le-info-section">
+  {% for block in section.blocks %}
+    <div class="le-info-row {{ block.settings.custom_class }}" style="padding-top: {{ block.settings.padding_top }}px;padding-bottom: {{ block.settings.padding_bottom }}px;">
+      <div class="page-width">
+        <div class="le-info">
+          <div class="le-info-img">
+            {% if block.settings.info_img != blank %}
+              <img src="{{ block.settings.info_img | img_url: 'master' }}" class="desktop-only"/>
+               {% else %}
+              {{ 'product-1' | placeholder_svg_tag }}
+            {% endif %}
+             {% if block.settings.info_imgMobile != blank %}
+              <img src="{{ block.settings.info_imgMobile | img_url: 'master' }}" class="mobile-only"/>
+            {% else %}
+              {{ 'product-1' | placeholder_svg_tag }}
+            {% endif %}
+          </div>
+          <div class="le-info-content">
+            {% if block.settings.info_img_icon != blank %}
+              <img src="{{ block.settings.info_img_icon | img_url: 'master' }}" />
+            {% endif %}
+            <h3 style="{% if block.settings.info_title_color !=blank %}color: {{ block.settings.info_title_color }};{% else %}color: #000;{% endif %}">{{ block.settings.info_title }}</h3>
+            {{ block.settings.info_description }}
+          </div>
+        </div>
+      </div>
+    </div>
+  {% endfor %}
+</div>
+<style>
+.le-info-row:nth-child(even) .le-info-img {
+    text-align: right;
+}
+.info-s{
+  margin: 0!important;
+}
+.le-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.le-info-img {
+  width: 55%;
+}
+.le-info-img img {
+  vertical-align: top;
+}
+.le-info-content {
+    width: 44%;
+  }
+  .le-info-content img,.le-info-content svg{
+    max-width: 100px;
+    vertical-align: top;
+  }
+  .le-info-content h3 {
+    font-size: 28px;
+    font-weight: 600;
+    color: #000;
+    margin: 20px 0;
+  }
+  .le-info-content p,
+  .le-info-content ul li{
+    color: #000;
+    font-size: 18px;
+    font-weight: 400; 
+  }
+  .le-info-row:nth-child(odd){
+    background: {{ section.settings.lef_info_bg }};
+  }
+  .le-info-row:nth-child(odd) .le-info-content{
+    padding-left: 50px;
+  }
+  .le-info-row:nth-child(even) .le-info-content{
+    order: -1;
+    padding-right: 50px;
+  }
+  #shopify-section-template--15025780326485__limited_edition_product_info_VQYx9F .le-info-img {
+      text-align: right;
+  }
+  #shopify-section-template--15025780326485__limited_edition_product_info_VQYx9F .le-info-row:nth-child(2) {
+      padding: 20px 0;
+  }
+  .le-info-row.new-section .le-info-content h3 {
+      font-size: 38px;
+      font-weight: bold;
+      letter-spacing: 0;
+  }
+  @media screen and (max-width: 767px){
+    .le-info-row:nth-child(odd) .le-info-content{
+      padding-left: 0;
+    }
+    .le-info-row:nth-child(even) .le-info-content{
+      order: 0;
+      padding-right: 0;
+    }
+    .le-info-img, .le-info-content {
+      width: 100%;
+    }
+    .le-info-content {
+      margin: 20px 0 20px;
+    }
+    .le-info-content img {
+      width: 50px;
+    }
+    .le-guarantee{
+      padding: 30px 0;
+    }
+    .guarantee-img {
+      margin-bottom: 20px;
+      order: -1;
+    }
+    #shopify-section-template--15025780326485__limited_edition_hero_hT48Ge .le-hero-wrap {
+        flex-direction: column-reverse;
+    }
+    #shopify-section-template--15025780326485__limited_edition_hero_hT48Ge .le-hero-wrap .hero-img {
+        margin: 0;
+    }
+    #shopify-section-template--15025780326485__limited_edition_hero_hT48Ge .le-hero {
+        padding-bottom: 0;
+    }
+    #shopify-section-template--15025780326485__limited_edition_product_info_VQYx9F .le-info {
+        flex-direction: column-reverse;
+    }
+    .le-info-content p{
+      font-size: 16px;
+    }
+    .le-info-row.new-section .le-info-content h3 {
+        font-size: 30px;
+    }
+  }
+</style>
+
+{% schema %}
+  {
+    "name": "Product Info",
+    "tag": "section",
+    "class": "section info-s",
+    "settings": [
+        {
+          "type": "color",
+          "id": "lef_info_bg",
+          "label": "Background Color",
+          "default": "#f1f1f1"
+        }
+    ],
+    "blocks": [
+      {
+        "type": "Info",
+        "name": "Product Info",
+        "settings": [
+          {
+              "id" : "custom_class",
+              "type": "text",
+              "label" : "Custom Class"
+          },
+          {
+            "type": "image_picker",
+            "id": "info_img",
+            "label": "Desktop Image"
+          },
+            {
+            "type": "image_picker",
+            "id": "info_imgMobile",
+            "label": "Mobile Image"
+          },
+          {
+            "type": "image_picker",
+            "id": "info_img_icon",
+            "label": "Icon Image"
+          },
+          {
+            "type": "text",
+            "id": "info_title",
+            "label": "Title"
+          },
+          {
+              "id" : "info_title_color",
+              "type": "color",
+              "label": "Info Title Color"
+          },
+          {
+            "type": "richtext",
+            "id": "info_description",
+            "label": "Description"
+          },
+          {
+            "type": "range",
+            "id": "padding_top",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "px",
+            "label": "Padding Top",
+            "default": 0
+          },
+          {
+            "type": "range",
+            "id": "padding_bottom",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "px",
+            "label": "Padding Bottom",
+            "default": 0
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Product Info"
+      }
+    ]
+  }
+{% endschema %}
